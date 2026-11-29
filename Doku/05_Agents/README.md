@@ -1,6 +1,6 @@
 > **Thema:** Rubrik 05 – KI-Agenten (Erstellen, Ausrüsten, Trainieren/Primen & Orchestrieren)
 > **Autor:** Michael Stürmer
-> **Datum:** 28.11.2026
+> **Datum:** 29.11.2026
 
 # 05 – KI-Agenten: Erstellen, Ausrüsten, Trainieren & Orchestrieren
 
@@ -17,7 +17,9 @@ Diese Rubrik ist das **Herzstück für den Bau und die Führung deiner KI-Agente
 | **Modul 5.4** | [04_agenten-trainieren-primen-und-orchestrieren.md](./04_agenten-trainieren-primen-und-orchestrieren.md) | Agenten-Training (Priming, Evaluierung, Memory-System), Remote Extension Host &amp; Headless-Agenten (Arch/Pi 4), Privacy-First Observability &amp; KI-Traffic-Analyse (On-Premise Matomo) sowie getrennte General-Rollen (`@cyborg` Laptop vs. `@general-sim` StrikerPi `LIVE`). |
 | **Modul 5.5** | [05_workspace-schnittstelle-simracer-und-agenten-terminals.md](./05_workspace-schnittstelle-simracer-und-agenten-terminals.md) | Workspace-Schnittstelle zwischen Git-Labor, SimRacer &amp; StrikerPi: kanonische Agent-IDs (`0.1`), Task-Queue (`inbox/` -> `outbox/`), Legacy-Freigabe-Gate (`@rig`/`@light` ↔ `@general`), SSH-Launcher (`Agent-Terminals.ps1` / `-ClientMode`), Agent `@rick` (`simrig.git`), Policy `pitwall_control_policy.json`, XOR-Mutex &amp; `sim_agent_bridge.py`. |
 | **Modul 5.6** | [05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md) | 5-Knoten-Topologie (Laptop, SimRacer, Sandbox, Archibald, StrikerPi), Multi-Root-Workspace, Port-Matrix, 7-Rollen-Verbund &amp; Dual-GPU-Ollama-Stand, Handshake mit Pre-Flight-Check und SSH-Terminalprofile. |
-| **Modul 5.12 (Letztstand 28.11.)** | [SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md) | **Labs 06 (`.kn5`) &amp; 07 (VR)**, GP-2025-`.kn5`-Reparatur (`runner.ps1`), VR-Startlog-Auswertung (`AcquireSync`/`0xc0000374`), Workspace-Cleanup (`10+10` Tasks, direkter `-ClientMode`, `79` Altlasten entfernt, `26` Backups archiviert, `D3` aktiv). |
+| **Modul 5.13 (Letztstand 29.11.)** | [SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md) | **Archibald Chromium-Fix**, **NVMe `C:\OllamaModels`**, **DECSTBM + 50-ms-Handshake**, **Sandbox UTF-8 &amp; CM-Replay-Stufen (`step0`–`step3`)**, **Hot-Reload vs. Neustart** &amp; **Doku-Schnittstelle `/api/docs/*` + `lookup_system_docs`**. |
+| **NotebookLM Audio-Bericht (29.11.)** | [NOTEBOOKLM_AUDIO_BERICHT_2026-11-29.md](./NOTEBOOKLM_AUDIO_BERICHT_2026-11-29.md) | Flacher Gesamtsitzungsbericht vom **29.11.2026** für **Gemini NotebookLM Audio Overview** über alle 5 Knoten. |
+| **Modul 5.12 (Stand 28.11.)** | [SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md) | **Labs 06 (`.kn5`) &amp; 07 (VR)**, GP-2025-`.kn5`-Reparatur (`runner.ps1`), VR-Startlog-Auswertung (`AcquireSync`/`0xc0000374`), Workspace-Cleanup (`10+10` Tasks, direkter `-ClientMode`, `79` Altlasten entfernt, `26` Backups archiviert, `D3` aktiv). |
 | **Modul 5.11 (Stand 27.11.)** | [SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-27.md](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-27.md) | Dark-Sandbox-Fixes, **Host-vs.-Sandbox-Trennung (`@light`+`@rig` = Host)**, Light/Rig-Koordinationsprotokoll, Pitwall SQLite/Tool-Swap/Touch-Terminals/Sandbox-Schutz, `systemd`-Timer, **Auto-Dual-GPU-Routing** &amp; **Nachmittags-Härtung** (Timeouts, `:2222`-SSH/WebSocket, Token-Budgets, `@light`-Executors, `@dark`-Clock/Grafik/Replay/`SkipIfPresent`). |
 | **NotebookLM Audio-Bericht (27.11.)** | [NOTEBOOKLM_AUDIO_BERICHT_2026-11-27.md](./NOTEBOOKLM_AUDIO_BERICHT_2026-11-27.md) | Flacher Sitzungsbericht vom 27.11.2026 für Gemini NotebookLM Audio Overview (alle Fehlerbehebungen, Architektur- &amp; UI-Updates). |
 | **Modul 5.10 (Stand 26.11.)** | [SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md) | Dual-GPU Ollama (`SimRacer 5070 Ti` &rarr; `Cyborg 5060` Fallback), **KI-Schaltweiche (`ollama` / `auto` / `gemini`)**, Pitwall `🧠 GPU-Modelle`, kanonische 7-Rollen-Registry (`LIVE` auf StrikerPi), NetBird-Mesh, VS Code Agents Window/MCP-Tool-Budget &amp; **StrikerPi SQLite Leitstand-DB (Werkzeug-Bibliothek)**. |
@@ -109,7 +111,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Letztstand 28.11.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="../01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -156,7 +158,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
 <li>├─ <a href="../05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">06 • Multi-Workspace Netzwerk &amp; 7-Rollen-Verbund</a></li>
-<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Letztstand 28.11. (Labs 06/07, Cleanup &amp; KN5-Fix)</a></li>
+<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Stand 28.11. (Labs 06/07, Cleanup &amp; KN5-Fix)</a></li>
+<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11. (Sandbox step0–3, Doku-API &amp; Terminals)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">

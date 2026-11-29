@@ -273,6 +273,10 @@ Alle Endpunkte laufen über FastAPI/Uvicorn in `/opt/telemetry-relay/telemetry_r
 | `GET /api/llm/status` | Query: `refresh` | Liefert Status der KI-Schaltweiche (`llm_backend`, `llm_gemini_model`, `agent_llm_backends`, `gemini_key_present`, `gemini_ready`) *(Live auf StrikerPi)*. |
 | `POST /api/llm/gemini` | JSON (`GeminiProxyRequest`), LAN &amp; NetBird (`100.64.0.0/10`) | LAN- &amp; Mesh-geschützte Gemini-Interactions-Bridge (`_is_lan_client_ip()`, `HTTP 403` außerhalb privater LAN-/NetBird-Netze, blockiert bei `agents_paused=true`) *(Live auf StrikerPi)*. |
 | `GET /api/agents/registry` | — | Liefert kanonische 7-Rollen-Registry, Alias `general -> general-sim`, `tool_governance` (`download_enabled: false`) und Deploy-Status (`general-sim`: `available`) *(Live auf StrikerPi)*. |
+| `POST /api/agents/ensure` | JSON (`target`, `targets`, `reason`, `force`) | Prüft und weckt gezielt Worker (`general`, `light`, `rig`, `dark`, `sarah`, `rick`) vor Auftragsverarbeitung *(Update 29.11.2026)*. |
+| `GET /api/docs/index` | Query: `category`, `limit` | Liefert den kompakten Dokumentations-Index über `Doku/`, `docs/`, `memories/` und `strikerpi-hub` für Agenten *(Update 29.11.2026)*. |
+| `GET /api/docs/search` | Query: `q`, `category`, `limit` | Gewichtete Stichwortsuche über Kapitelüberschriften, Tags und Abschnitte (`doc_knowledge_interface.py`) *(Update 29.11.2026)*. |
+| `GET /api/docs/read` | Query: `doc`, `section`, `max_chars` | Lädt gezielt genau einen angeforderten Doku-Abschnitt (`s1`..`sN` oder Überschrift) kontextschonend nach *(Update 29.11.2026)*. |
 | `WS /ws/terminal/general-sim` | — | Getrenntes Terminal für StrikerPi General Sim (`/opt/general-sim/start_general_sim_terminal.sh`); Altstrecke `/ws/terminal/general` bleibt bis zur Migration Legacy *(Live auf StrikerPi)*. |
 
 *(Hinweis zu `GET /api/logs/history`: Auf StrikerPi live um lokale General-Sim-Logs `/opt/general-sim/{outbox,logs}` und explizite `source_errors` erweitert.)*
