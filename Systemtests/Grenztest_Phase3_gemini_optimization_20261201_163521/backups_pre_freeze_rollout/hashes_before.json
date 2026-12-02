@@ -1,0 +1,44 @@
+﻿[
+    {
+        "rel_path":  "agents\\light\\start_light_terminal.ps1",
+        "backup_file":  "agents__light__start_light_terminal.ps1",
+        "bytes":  131934,
+        "sha256_before":  "2D3FB9F4E570A2A1A8F074C5489932BE81E765BB9DD6FBA98A17F557D4988D15"
+    },
+    {
+        "rel_path":  "agents\\dark\\runner.ps1",
+        "backup_file":  "agents__dark__runner.ps1",
+        "bytes":  160839,
+        "sha256_before":  "7217AED1805037E78CF8AF9A6A05E1A5F81CF4F46FD11AAB051057AB8F64FBD1"
+    },
+    {
+        "rel_path":  "scripts\\light_verifier.py",
+        "backup_file":  "scripts__light_verifier.py",
+        "bytes":  31103,
+        "sha256_before":  "9CB86E8281CAE14DC6A886F8F0F31B20D2476486CFA71316D86746A7BEA05C36"
+    },
+    {
+        "rel_path":  "memories\\host\\light\\priming_profile.md",
+        "backup_file":  "memories__host__light__priming_profile.md",
+        "bytes":  15834,
+        "sha256_before":  "9A664D27A4A07DC003B37B41E345980F212EE4B4FEA7B0552CF2EA42B2DB40D0"
+    },
+    {
+        "rel_path":  "memories\\host\\rig\\priming_profile.md",
+        "backup_file":  "memories__host__rig__priming_profile.md",
+        "bytes":  13882,
+        "sha256_before":  "EFB60267A8CA9AE1856DFB312E370E3FFF14D72E0D9CF2A8278BD0973AC49F1C"
+    },
+    {
+        "rel_path":  "memories\\sandbox\\priming_profile.md",
+        "backup_file":  "memories__sandbox__priming_profile.md",
+        "bytes":  2486,
+        "sha256_before":  "9A87CEE5BB30FD29C95C0AA887851234188D88341A65EBC35C98593223030C68"
+    },
+    {
+        "rel_path":  "memories\\characters\\character_manifest.sha256.json",
+        "backup_file":  "memories__characters__character_manifest.sha256.json",
+        "bytes":  4684,
+        "sha256_before":  "6AACAE81C03A815C7DB91C3FB9AD274DC2348ECA9178F7C5C825A883225A9D85"
+    }
+]

@@ -5,7 +5,7 @@
 # 5.9 System-Letztstand (25.11.2026): Agenten-Neuarchitektur v5, Werkzeugkoffer & Pitwall v2.1
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ 06 • Multi-Workspace Netzwerk & 6-Rollen-Verbund](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md) · **Nächstes:** [Praxis-Referenz 25.11. (Hisense 4K-TV & ClearType) ➡️](./HISENSE_TV_DISPLAY_OPTIMIERUNG_2026-11-25.md)
@@ -44,7 +44,7 @@ Nach dem Durcharbeiten dieses Protokolls kannst du:
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>
@@ -88,11 +88,11 @@ flowchart LR
 <details>
 <summary><b>3. Agenten-Werkzeugkoffer (<code>toolbox.json</code> + <code>TOOLBOX.md</code>) &amp; lokale Ollama-Tool-Runtime</b></summary>
 
-Über [`toolbox_manager.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/toolbox_manager.py) wurde für alle `6` Agenten unter `shared/memories/` jeweils ein dualer Werkzeugkoffer erzeugt (inkl. Gesamtübersicht `AGENT_TOOLBOX_OVERVIEW.md`):
+Über [`toolbox_manager.py`](file://192.168.178.68/ac-sandbox/shared/scripts/toolbox_manager.py) wurde für alle `6` Agenten unter `shared/memories/` jeweils ein dualer Werkzeugkoffer erzeugt (inkl. Gesamtübersicht `AGENT_TOOLBOX_OVERVIEW.md`):
 
 - **`toolbox.json`:** Maschinenlesbare Fähigkeiten-Regeln (`operating_instructions`), aktive Werkzeuge mit Risikoklasse (`read_only` vs. `mutating`), Light-Prüf-Spezifikation und Ollama-JSON-Schema für `qwen3.5:9b`.
 - **`TOOLBOX.md`:** Menschenlesbare Übersicht für Administration und Priming-Kontrolle.
-- **Pflicht-Werkzeug `report_capability_gap`:** Findet das Modell in [`agent_ollama_tool_runtime.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/agent_ollama_tool_runtime.py) kein passendes aktives Werkzeug oder fehlen Rechte/SDKs, meldet es sauber `MissingCapability` oder `Unsupported` inkl. `error_code`, geprüfter Werkzeuge und strukturiertem `ollama_extension_proposal` statt Schein-`Success`.
+- **Pflicht-Werkzeug `report_capability_gap`:** Findet das Modell in [`agent_ollama_tool_runtime.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/agent_ollama_tool_runtime.py) kein passendes aktives Werkzeug oder fehlen Rechte/SDKs, meldet es sauber `MissingCapability` oder `Unsupported` inkl. `error_code`, geprüfter Werkzeuge und strukturiertem `ollama_extension_proposal` statt Schein-`Success`.
 - **Harte Schutzschranken:** `0 %` Ollama-Last bei aktivem `acs.exe`/`vrserver.exe` (`LIVE_RACE`) oder Pitwall-GPU-Sperre sowie strikter Change-Freeze.
 
 </details>
@@ -100,12 +100,12 @@ flowchart LR
 <details>
 <summary><b>4. Unabhängige 2-Stufen-QA (<code>light_verifier.py</code>) &amp; Leitstand-Protokoll (<code>leitstand_protocol.py</code>)</b></summary>
 
-1. **Stufe A — Real-State- &amp; Wirkungsprüfung:** [`light_verifier.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/light_verifier.py) liest eigenständig Systemzustand (z. B. `HKCU:\Control Panel\Desktop` ClearType, `nvidia-smi`, `race.ini`, `vr_tweaks.ini`-Invariante, `dark-status.json`) nach und vergleicht gegen die Worker-Angaben.
+1. **Stufe A — Real-State- &amp; Wirkungsprüfung:** [`light_verifier.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/light_verifier.py) liest eigenständig Systemzustand (z. B. `HKCU:\Control Panel\Desktop` ClearType, `nvidia-smi`, `race.ini`, `vr_tweaks.ini`-Invariante, `dark-status.json`) nach und vergleicht gegen die Worker-Angaben.
 2. **Stufe B — Sauberer Pfad &amp; Anti-Workaround:** Verwirft Dummy-Echos (`"Auftrag mit General-Freigabe ausgefuehrt:"`), verlangt registrierte Handler aus `toolbox.json` sowie `before`/`after`/`changes` bei `mutating`-Tools.
 3. **Kanonische Status &amp; Fehlercodes:**
    - Status: `Executed`, `VerifiedSuccess`, `VerificationFailed`, `MissingCapability`, `Unsupported`, `Blocked`, `Rejected`, `Failed`.
    - Fehlercodes: `NONE`, `PROMPT_UNIDENTIFIED`, `TOOL_MISSING`, `COMPETENCY_MISSING`, `VERIFICATION_FAILED`, `EXECUTION_ERROR`.
-4. **Leitstand-Persistenz (`General SIM`):** [`leitstand_protocol.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/leitstand_protocol.py) pflegt `leitstand_protocol.jsonl`, `LEITSTAND_PROTOKOLL.md`, `capability_gaps.jsonl`, `capability_gaps_summary.json`, `MISSING_TOOLS_REPORT.md` sowie `doc_handoffs/handoff_<task_id>.json|.md` (damit `General SIM` ohne Schreibrecht-Konflikt auf dem SimRacer nach `Doku/` übernehmen kann).
+4. **Leitstand-Persistenz (`General SIM`):** [`leitstand_protocol.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/leitstand_protocol.py) pflegt `leitstand_protocol.jsonl`, `LEITSTAND_PROTOKOLL.md`, `capability_gaps.jsonl`, `capability_gaps_summary.json`, `MISSING_TOOLS_REPORT.md` sowie `doc_handoffs/handoff_<task_id>.json|.md` (damit `General SIM` ohne Schreibrecht-Konflikt auf dem SimRacer nach `Doku/` übernehmen kann).
 
 </details>
 
@@ -154,7 +154,7 @@ In `/opt/telemetry-relay/telemetry_relay.py` auf `StrikerPi` (gespiegelt in [`te
   - `Ollama allocated a 4K context window for qwen3.5:9b; at least 64K is recommended.`
   - `Prompt (51328 tokens) exceeded Ollama context (4096). Retrying qwen3.5:9b with num_ctx=56320...`
   - `Prompt (62709 tokens) exceeded Ollama context (56320). Retrying qwen3.5:9b with num_ctx=67584...`
-- **Ursache (Server-Seite):** [`start-ollama-simracer.ps1`](file:///192.168.178.68/ac-sandbox/shared/scripts/start-ollama-simracer.ps1) (Scheduled Task `Ollama-Server-SimRacer`, User `Mike`, RunLevel `Highest`) setzte weder `OLLAMA_CONTEXT_LENGTH` noch `OLLAMA_KV_CACHE_TYPE`. Auch die User-/Machine-Umgebung des SimRacer enthielt beide Variablen nicht. Ollama fiel deshalb auf `4096` Tokens zurück. Die Erweiterung lud das Modell bei jedem großen Agent-Prompt mit größerem `num_ctx` neu.
+- **Ursache (Server-Seite):** [`start-ollama-simracer.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/start-ollama-simracer.ps1) (Scheduled Task `Ollama-Server-SimRacer`, User `Mike`, RunLevel `Highest`) setzte weder `OLLAMA_CONTEXT_LENGTH` noch `OLLAMA_KV_CACHE_TYPE`. Auch die User-/Machine-Umgebung des SimRacer enthielt beide Variablen nicht. Ollama fiel deshalb auf `4096` Tokens zurück. Die Erweiterung lud das Modell bei jedem großen Agent-Prompt mit größerem `num_ctx` neu.
 - **VS-Code-Seite:** Die Erweiterung setzt selbst kein festes Limit. Sie meldet ab `< 64K` (`minimumMachineContextLength = 64 * 1024`) eine Warnung und erhöht `num_ctx` nur per Retry.
 - **Nebenbefund:** `settings.json` verwies alle Chat-Modelle auf `gemma4:e4b` am lokalen Ollama (`127.0.0.1:11434`). Der lokale Ollama-Dienst startet aber nicht (`Failed to start: Unable to init instance: Unspecified error`). Der Copilot-Chat-Log meldete deshalb dauerhaft `No model matched chat.utilityModel override 'ollama-models/gemma4:e4b'; falling back to default.`
 
@@ -204,8 +204,8 @@ In `/opt/telemetry-relay/telemetry_relay.py` auf `StrikerPi` (gespiegelt in [`te
 
 - **Vorgänger-Protokoll (24.11.2026):** [`SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-24.md`](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-24.md)
 - **Pitwall v2.1 Referenz:** [`PITWALL_STEUERUNG_UND_FUNKTIONSREFERENZ_NOTEBOOKLM.md`](./PITWALL_STEUERUNG_UND_FUNKTIONSREFERENZ_NOTEBOOKLM.md)
-- **Leitstand-Ledger &amp; Missing-Tools-Report:** [`LEITSTAND_PROTOKOLL.md`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/logs/LEITSTAND_PROTOKOLL.md) · [`MISSING_TOOLS_REPORT.md`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/logs/MISSING_TOOLS_REPORT.md) · [`AGENT_TOOLBOX_OVERVIEW.md`](file:///192.168.178.68/ac-sandbox/shared/memories/AGENT_TOOLBOX_OVERVIEW.md)
-- **SimRacer Core-Skripte:** [`leitstand_protocol.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/leitstand_protocol.py) · [`toolbox_manager.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/toolbox_manager.py) · [`rig_display_tuner.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/rig_display_tuner.py) · [`agent_ollama_tool_runtime.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/agent_ollama_tool_runtime.py) · [`light_verifier.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/light_verifier.py)
+- **Leitstand-Ledger &amp; Missing-Tools-Report:** [`LEITSTAND_PROTOKOLL.md`](file://192.168.178.68/ac-sandbox/shared/agents/general-SIM/logs/LEITSTAND_PROTOKOLL.md) · [`MISSING_TOOLS_REPORT.md`](file://192.168.178.68/ac-sandbox/shared/agents/general-SIM/logs/MISSING_TOOLS_REPORT.md) · [`AGENT_TOOLBOX_OVERVIEW.md`](file://192.168.178.68/ac-sandbox/shared/memories/AGENT_TOOLBOX_OVERVIEW.md)
+- **SimRacer Core-Skripte:** [`leitstand_protocol.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/leitstand_protocol.py) · [`toolbox_manager.py`](file://192.168.178.68/ac-sandbox/shared/scripts/toolbox_manager.py) · [`rig_display_tuner.py`](file://192.168.178.68/ac-sandbox/shared/scripts/rig_display_tuner.py) · [`agent_ollama_tool_runtime.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/agent_ollama_tool_runtime.py) · [`light_verifier.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/light_verifier.py)
 - **Bridge &amp; Pitwall:** [`Send-SimAgentTask.ps1`](../../labs/Send-SimAgentTask.ps1) · [`sim_agent_bridge.py`](../../labs/03_python/sim_agent_bridge.py) · [`telemetry_relay.py`](file:///c:/Users/strik/strikerpi-hub/telemetry-relay/telemetry_relay.py)
 
 </details>

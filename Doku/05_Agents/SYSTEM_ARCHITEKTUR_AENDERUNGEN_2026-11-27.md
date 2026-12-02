@@ -25,7 +25,7 @@ Nach dem Durcharbeiten dieses Protokolls kannst du:
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

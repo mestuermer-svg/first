@@ -1,173 +1,218 @@
-> **Thema:** Konsolidierte MCP-Server, Ollama (`:11434`), Port-Architektur &amp; Archiv entfernter Proxy-Altlasten in VS Code
-> **Autor:** Michael Stürmer
-> **Datum:** 24.11.2026 *(Altlasten-Abgleich, Qwen 3.5 &amp; Single-Source-of-Truth)*
+# Modul 2.3: MCP-Server, Ollama (:11434) & Ports (Archiv: Localhost-Proxy)
+
+- **Thema:** Model Context Protocol (MCP) in VS Code & Copilot CLI, 128-Tool-Budget-Throttling (`"tools": []`), Ollama-Routing (`:11434`, SimRacer `C:\OllamaModels` vs. Cyborg `.ollama\models`), dynamischer Antigravity-Port (`serverPort: 0`), StrikerPi/SimRacer-Ports & Proxy-Archiv
+- **Autor:** Michael Stürmer
+- **Datum:** 02.12.2026
 
 <!-- DOKU-SUBNAV-START -->
-<details>
-<summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (02 VS Code & MCP)</b></summary>
+<details open>
+<summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (02 VS Code &amp; MCP)</b></summary>
 
-**Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 02 VS Code & MCP](./README.md) · **Vorheriges:** [⬅️ 02 • Git, GitHub Workflow & Multi-Root Workspaces](./02_git-github-und-multi-root-workspaces.md) · **Nächstes:** [04 • Gemini Ökosystem, Google AI Studio & API-Keys ➡️](./04_gemini-oekosystem-ai-studio-und-api-keys.md)
+**Zentrale:** [🏠 Startseite](../../README.md) › [📚 Doku-Index](../README.md) › [🧩 02_VSCode_Env](./README.md) · **Vorheriges:** [02 • Git, GitHub Workflow & Multi-Root Workspaces](./02_git-github-und-multi-root-workspaces.md) · **Nächstes:** [04 • Gemini Ökosystem, Google AI Studio & API-Keys](./04_gemini-oekosystem-ai-studio-und-api-keys.md)
 
 **Alle Module in `02_VSCode_Env/`:**
 - [01 • VS Code Architektur, Sprachserver (LSP) & Remote](./01_vscode-architektur-lsp-und-remote.md)
 - [02 • Git, GitHub Workflow & Multi-Root Workspaces](./02_git-github-und-multi-root-workspaces.md) · `Workspace`
-- 👉 **[03 • MCP-Server, Ollama (:11434) & Ports (Archiv: Proxy)](./03_mcp-server-localhost-proxy-und-ports.md)** *(aktuell)* · `mcp.json`
+- 👉 **[03 • MCP-Server, Ollama (:11434) & Ports (Archiv: Proxy)](./03_mcp-server-localhost-proxy-und-ports.md)** · [`mcp.json`](../../.vscode/mcp.json) *(aktuell)*
 - [04 • Gemini Ökosystem, Google AI Studio & API-Keys](./04_gemini-oekosystem-ai-studio-und-api-keys.md)
-- [05 • 5-Knoten-Verbund, Parity & Parallel-Limits](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
+- [05 • 5-Knoten-Verbund, 7-Rollen-Registry & Parity](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
 
 **Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🏎️ 06 AC KN5 Modding](../06_AC_KN5_Modding/README.md) · [🥽 07 VR Engineering](../07_VR_Engineering/README.md)
 
 </details>
 <!-- DOKU-SUBNAV-END -->
 
+---
+
 <details>
 <summary><b>Lernziele</b></summary>
 
-* Die **ToS-konforme Hybrid-Architektur** verstehen: Lokale LLM-Inferenz über **Ollama (`:11434`)** auf `VanstrikeCyborg` und `SimRacer` sowie offizielle Cloud-SDKs (`google-genai`, `@google/genai`, Vertex AI ADC) und lokale/remote **MCP-Server**.
-* Die **aktuelle Port-Zuordnung** sicher beherrschen (**`11434`** Ollama, **`8317`** legitimer Google Antigravity IDE Hub `agy.exe`, **`13508`** NVIDIA App MCP, **`8080`** StrikerPi Pitwall Hub).
-* Die **bereinigte MCP-Single-Source-of-Truth** (`4` globale Server in `User/mcp.json` + `2` exklusive Workspace-Server in `.vscode/mcp.json`) von den am **23.11.2026 entfernten Proxy-Altlasten** (`CLIProxyAPI`, `llm-gateway` `:8420`, `mcp_proxy.js`) abgrenzen und typische MCP-Fehler diagnostizieren können.
+Nach der Durcharbeitung dieses Moduls kannst du:
+1. Die vier Konfigurationsebenen des **Model Context Protocol (MCP)** auf `VanstrikeCyborg` (`User/mcp.json`, `.vscode/mcp.json`, `.mcp.json`, `~/.copilot/mcp-config.json`) sauber voneinander abgrenzen.
+2. Das **128-Tool-Budget** des VS Code `ByokLmProxyService` sowie Token-Overflows über gezieltes Tool-Whitelisting (`"tools": ["*"]` vs. `"tools": []`) und **NTFS-`0600`-ACLs** beherrschen.
+3. Das **Ollama-Direct-Routing (`:11434`)** über `ollama.ollama` (`vendor: "ollama-models"`), die getrennte Modellablage (`C:\OllamaModels` auf `SimRacer` vs. `C:\Users\strik\.ollama\models` auf `VanstrikeCyborg`) und `OLLAMA_KEEP_ALIVE="-1"` inklusive VR-Entladungsregel korrekt konfigurieren.
+4. Die produktive Verbund-Port-Matrix (`:11434`, `:13508`, `:8080`, `:80`/`:8085`, `:8092`, `:2222`, `:3390`, `:8006`, `antigravity.serverPort: 0`) mit PowerShell diagnostizieren und vom stillgelegten **Localhost-Proxy-Archiv (`8317`/`8318`)** abgrenzen.
 
 </details>
 
-<details>
+---
+
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
-<details>
-<summary>1.1 Aktuelle Architektur: Ollama (:11434), offizielle SDKs &amp; konsolidierte MCP-Server (Stand: 24.11.2026)</summary>
+In der industriellen Automatisierungstechnik dient ein Feldbus (wie OPC UA oder PROFINET) als einheitliche Schnittstelle zwischen SPS und Sensorik/Aktorik. Genau diese Rolle übernimmt das **Model Context Protocol (MCP)** zwischen einem KI-Client (VS Code, Antigravity, Copilot CLI) und spezialisierten Werkzeug-Servern — ergänzt durch lokale und LAN-verteilte Inferenz-, Telemetrie- und Hardware-Schnittstellen auf definierten TCP-Ports.
 
-In der bereinigten Entwicklungsumgebung auf `VanstrikeCyborg` und `SimRacer` greifen lokale GPUs, offizielle Cloud-APIs und verschlankte MCP-Werkzeuge direkt ohne inoffizielle Drittanbieter-Proxys ineinander:
+<details>
+<summary><b>1.1 MCP-Grundprinzip, reales 4-Ebenen-Inventar & 128-Tool-Budget</b></summary>
+
+Das **Model Context Protocol (MCP)** standardisiert über JSON-RPC 2.0 zwei Transportwege:
+- **`stdio`:** VS Code oder die CLI startet einen lokalen Subprozess (z. B. `node` oder Python) und tauscht JSON-RPC-Nachrichten direkt über STDIN/STDOUT aus.
+- **`http` (Streamable HTTP):** Der Client verbindet sich mit einem bereits laufenden lokalen Dienst (z. B. `127.0.0.1:13508/mcp`) oder einem Remote-Endpunkt (z. B. `https://gemini-api-docs-mcp.dev`).
+
+Bis Ende November 2026 wuchs die Anzahl konfigurierter MCP-Server stark an. Dabei traten in VS Code `1.146` (inkl. **Agents Window** `profiles/builtin/agents`) zwei kritische Betriebsgrenzen zutage:
+1. **128-Tool-Hard-Limit & 66.281-Token-Overflow (`ByokLmProxyService`):** Jede aktive Tool-Definition belegt System-Prompt-Tokens. Ungefilterte MCP-Server sprengten das **128-Tool-Limit** pro Request und blähten den Tool-Katalog auf **66.281 Tokens** auf.
+2. **Tool-Drosselung mit `"tools": []`:** Statt Einträge hart zu löschen (was Installations-Fingerprints oder Registry-Einträge brechen kann), schaltet `"tools": []` die exponierten Tools eines Servers gezielt auf Null, während nur benötigte Server `"tools": ["*"]` behalten.
+
+| Konfigurationsdatei | Geltungsbereich | Server gesamt | Aktiv (`tools: ["*"]` / `http`) | Gedrosselt (`"tools": []`) & Besonderheiten |
+| :--- | :--- | :---: | :--- | :--- |
+| `AppData\Roaming\Code\User\mcp.json` | Globaler VS-Code-User | **1** | `geminiDocs` (`http`: `https://gemini-api-docs-mcp.dev`) | Bereinigt von früheren Altlasten |
+| [`git-labor/.vscode/mcp.json`](../../.vscode/mcp.json) | `git-labor` Workspace | **1** | `geminiDocs` (`http`: `https://gemini-api-docs-mcp.dev`) | Ergänzt durch `chat.mcp.serverSampling` in [`.vscode/settings.json`](../../.vscode/settings.json) für `geminiDocs` & `nvidia-app` |
+| `assetto-corsa-content/.vscode/mcp.json` | AC-Content-Workspace | **0** | `{"servers": {}}` | Bewusst leer, um SimRacer/Sandbox-Agenten schlank zu halten |
+| `git-labor/.mcp.json` | Repo-MCP-Registry | **17** | `io.github.shariqriazz/google-ai-search-mcp` (`vertex`, `gen-lang-client-0668043276`, `europe-west3`) | **16** gedrosselt: `local-workspace-filesystem`, `markitdown`, `github`, `nvidia-app` (`:13508/mcp`), **12×** `datacloud_*_remote` (`mcp_proxy.js`) |
+| `C:\Users\strik\.copilot\mcp-config.json` | Copilot CLI & Agents | **19** | `google-ai-search-mcp` & `com.figma.mcp/mcp` (Fingerprint-Erhalt) | **17** gedrosselt: `nvidia-app`, `github-mcp-server`, `chrome-devtools-mcp`, `microsoftdocs/mcp`, `markitdown`, **12×** `datacloud_*_remote` |
+
+> [!IMPORTANT]
+> **NTFS-ACL-Härtung (`0600`) & Profil-Synchronität in VS Code `1.146`:**
+> - Das Verzeichnis `C:\Users\strik\.copilot` ist per **NTFS-`0600`-ACL** auf den Benutzerkontext geschützt — Zugriffe aus anderen Konten/Prozessen scheitern kontrolliert mit **`os_error=5`**.
+> - In `AppData\Roaming\Code\User\settings.json` verteilt `workbench.settings.applyToAllProfiles` zentrale Flags konsistent auf Desktop- und Agents-Window-Profile: `geminiMcp.taskCwd`, `chat.mcp.discovery.enabled`, `antigravity.serverPort` (`0`), `chat.agentHost.githubMcpServer.enabled`, `chat.agentHost.computerUse.enabled` und `ollama.thinkingLevels` (`{"qwen3.5:4b": false}`).
 
 ```mermaid
-flowchart TD
-    subgraph Cloud ["Offizielle Cloud / KI-Backends"]
-        GEM["Google Vertex AI / Gemini API<br/>(Projekt: gen-lang-client-0668043276, europe-west3)"]
-        COP["GitHub Copilot (nativ / integrierter GitHub-MCP)"]
-        GDOCS["Gemini Docs MCP (https://gemini-api-docs-mcp.dev)"]
-        MSDOCS["Microsoft Learn MCP (https://learn.microsoft.com/api/mcp)"]
-    end
-
-    subgraph Localhost ["Lokale Knoten (Cyborg 127.0.0.1 &amp; SimRacer 192.168.178.68)"]
-        VSC["VS Code + Google Antigravity + Gemini Code Assist"]
-        OLL_L["Ollama Laptop (127.0.0.1:11434)<br/>qwen3.5:4b, gemma4:e4b (RTX 5060 8 GB)"]
-        OLL_S["Ollama SimRacer (192.168.178.68:11434)<br/>qwen3.5:9b, gemma4:12b, qwen2.5-coder:14b (RTX 5070 Ti 16 GB)"]
-        AGY["Antigravity IDE Hub (agy.exe)<br/>Port 8317 (Cyborg) / 0 (SimRacer)"]
-
-        subgraph MCP ["Konsolidierte MCP-Server (4 Global Cyborg / 5 Global SimRacer + 2 Workspace)"]
-            CDT["chrome-devtools-mcp (npx stdio)"]
-            MKD["markitdown-mcp (uvx stdio, Cyborg &amp; SimRacer)"]
-            FS["local-workspace-filesystem (Workspace)"]
-            GSEARCH["google-ai-search-mcp (Workspace, Cyborg)"]
-            NV["NVIDIA App MCP (http://127.0.0.1:13508/mcp, SimRacer)"]
-        end
-    end
-
-    VSC <-->|"Native Ollama API"| OLL_L
-    VSC <-->|"LAN Ollama API"| OLL_S
-    VSC <-->|"Offizielles SDK / OAuth"| GEM
-    VSC <-->|"HTTP MCP"| GDOCS
-    VSC <-->|"HTTP MCP"| MSDOCS
-    VSC -->|"stdio"| CDT
-    VSC -->|"stdio"| FS
-    VSC -->|"stdio"| GSEARCH
+flowchart LR
+    U["User & Workspace mcp.json (geminiDocs)"] --> B["VS Code ByokLmProxyService (Max. 128 Tools)"]
+    R[".mcp.json (17 Eintraege, 16 mit tools=[])"] --> B
+    C[".copilot/mcp-config.json (19 Eintraege, NTFS 0600)"] --> B
+    B --> O["Ollama Direct :11434 (vendor: ollama-models)"]
+    B --> G["Google / Copilot Native Endpoints"]
 ```
 
 </details>
 
 <details>
-<summary>1.2 Aktuelle Ports &amp; bereinigte MCP-Konfigurationsdateien (Single Source of Truth)</summary>
+<summary><b>1.2 Verbund-Ports, Ollama-Direct-Routing (:11434) & dynamischer Antigravity-Port</b></summary>
 
-| Port / Typ | Dienst / Komponente | Host / Protokoll | Zweck &amp; Aktueller Status (24.11.2026) |
-| :--- | :--- | :--- | :--- |
-| **Port `11434`** | **Ollama Server (`ollama.exe`)** | `127.0.0.1` (Cyborg) &amp; `0.0.0.0` (SimRacer) | Primärer lokaler &amp; LAN-LLM-Endpunkt (`qwen3.5:4b`, `gemma4:e4b` bzw. `qwen3.5:9b`, `gemma4:12b`, Legacy `qwen2.5-coder:14b`) als Ersatz für alle entfernten Proxy-Gateways. |
-| **Port `8317`** | **Google Antigravity Hub (`agy.exe`)** | `127.0.0.1` (Cyborg; `0` = dynamisch auf SimRacer) | Legitimer `antigravity.serverPort` der offiziellen `google.google-antigravity` Extension (**nicht** mehr `CLIProxyAPI`). |
-| **Port `13508`** | **NVIDIA App MCP (`NvAppMcpServer.exe`)** | `127.0.0.1` HTTP (`/mcp`) | Auf SimRacer aktiv in Global `mcp.json`; auf Cyborg entfernt (dort `0` aktive Tools). |
-| **Port `8080`** | **StrikerPi Pitwall Hub (`telemetry_relay.py`)** | `192.168.178.86` HTTP / WS | Live-Telemetrie, Lobby-Streams, Sandbox-Steuerung, **Agenten &amp; Light Steuerungskonsole** + **Antigravity Sprachchat-Button**. |
-| **HTTPS Remote** | **Gemini Docs (`geminiDocs`) &amp; Microsoft Learn** | Streamable HTTP | Globale Referenz-MCP-Server in `User\mcp.json` auf beiden Knoten. |
-| **`stdio` Lokal** | **`chrome-devtools`, `markitdown`, `local-workspace-filesystem`, `google-ai-search-mcp`** | Standard I/O (`npx` / `uvx`) | `chrome-devtools` &amp; `markitdown` global auf beiden PCs (`uvx 0.13.9` auf SimRacer nachgezogen); `local-workspace-filesystem` &amp; `google-ai-search-mcp` exklusiv im Workspace. |
+Statt eines zwischengeschalteten Localhost-Proxys sprechen VS Code, Copilot und die PowerShell-Steuerskripte (Stand `02.12.2026`) direkt die nativen Endpunkte auf den beteiligten Knoten an (`VanstrikeCyborg`, `SimRacer`, `StrikerPi`, `Archibald`).
 
-### Konsolidierte Speicherorte der MCP- &amp; Provider-Konfigurationen (Stand: 24.11.2026):
-1. **VS Code Global User-MCP (`VanstrikeCyborg`):** `C:\Users\strik\AppData\Roaming\Code\User\mcp.json` (`4` Server: `geminiDocs`, `microsoft-learn`, `chrome-devtools`, `markitdown`)
-2. **VS Code Global User-MCP (`SimRacer`):** `C:\Users\Mike\AppData\Roaming\Code\User\mcp.json` (`5` Server: `geminiDocs`, `nvidia-app`, `microsoft-learn`, `chrome-devtools`, `markitdown` via `uvx 0.13.9`)
-3. **VS Code Workspace-MCP (`git-labor`):** `C:\Users\strik\git-labor\.vscode\mcp.json` (`2` Server: `local-workspace-filesystem`, `io.github.shariqriazz/google-ai-search-mcp`)
-4. **VS Code Workspace-MCP (`ac-sandbox` auf SimRacer):** `C:\ac-sandbox\.vscode\mcp.json` (`1` exklusiver Server: `local-workspace-filesystem`)
-5. **Bereinigte Alt-Dateien &amp; Ollama Single-Source-of-Truth (`chatLanguageModels.json`):** `git-labor\.mcp.json` (`{ "mcpServers": {} }`), `assetto-corsa-content\.vscode\mcp.json` (`{ "servers": {} }`). In `C:\Users\strik\AppData\Roaming\Code\User\chatLanguageModels.json` bleibt ausschließlich **`Ollama (SimRacer RTX 5070 Ti)`** (`http://192.168.178.68:11434`) eingetragen — `127.0.0.1:11434` kommt einmalig über `"ollama.endpoint"` in `settings.json`, um doppelte Modelleinträge im Dropdown zu vermeiden.
+**Ollama-Integration (`vendor: "ollama-models"` — nativ via Extension, nicht über MCP):**
+- In `User\chatLanguageModels.json` ist die Extension `ollama.ollama` (freigeschaltet im Agents Window über `"extensions.supportAgentsWindow": {"ollama.ollama": true}`) mit zwei Knoten registriert:
+  1. **Primär (Dual-GPU LAN):** `Ollama (SimRacer RTX 5070 Ti)` auf `http://192.168.178.68:11434` — trägt das Standard-Chat-Modell `ollama-models/Ollama (SimRacer RTX 5070 Ti)/qwen3.5:9b` sowie `qwen2.5-coder:14b` und `gemma4:12b` in **`C:\OllamaModels`** (NVMe-Ablage nach Umzug von `D:\OllamaModels`, `21,943 GB` bei `75,1 MB/s`).
+  2. **Lokal/Fallback (`VanstrikeCyborg`):** `Ollama (VanstrikeCyborg RTX 5060)` auf `http://127.0.0.1:11434` (`ollama.endpoint`) bzw. im WLAN auf **`http://192.168.178.145:11434`** (`OLLAMA_HOST=0.0.0.0:11434`, Autostart-/Task-Eintrag `\Ollama-Server-Cyborg`). Auf `VanstrikeCyborg` (Laufwerke `C:\` NVMe + `G:\` Google Drive Desktop) liegen die Modelle im Standardpfad **`C:\Users\strik\.ollama\models`** (`qwen3.5:4b` mit `ollama.thinkingLevels: false` und `gemma4:e4b` als `inlineChat.defaultModel` in [`git-labor.code-workspace`](../../git-labor.code-workspace)).
+- **VRAM-Pinning (`30.11.–02.12.2026`):** Auf SimRacer bleibt `qwen3.5:9b` (`5.622 MiB` VRAM, `num_ctx=16384`) über **`OLLAMA_KEEP_ALIVE="-1"`** im Engineering-/Replay-Betrieb dauerhaft geladen. Selbst unter parallelem **Desktop-4K-Replay (`119,98 FPS`)** verblieben `2.901 MiB` VRAM frei und die parallele Inferenz antwortete in `1,76 s`. Entladen wird der Daemon erst für **SteamVR (`OPENVR`)** oder ein aktives Live-Rennen (ohne Replay) — dann übernimmt seit `02.12.2026` deterministisch **`VanstrikeCyborg` (`192.168.178.145:11434`, `qwen3.5:4b`)**.
 
-</details>
+**Dynamischer Antigravity-Port (`antigravity.serverPort: 0`):**
+- Sowohl [`git-labor.code-workspace`](../../git-labor.code-workspace) als auch `User\settings.json` (`applyToAllProfiles`) setzen `"antigravity.serverPort": 0`. Der Host vergibt damit automatisch einen freien Ephemeral-Port statt mit dem früheren Proxy-Port `8317` zu kollidieren.
 
-<details>
-<summary>1.3 Fallstudie: NVIDIA App MCP-Server Timeout (Fehlercode <code>-2147467259</code>)</summary>
-
-* **Symptom:** Beim Aktivieren von *„Agent-Zugriff“* in der NVIDIA App springt der Schalter nach ~10 Sekunden mit `MCP server did not become ready in time` zurück.
-* **Ursache:** Der Dienst `NvContainerLocalSystem` hatte wegen eines verwaisten Plugin-Ordners aufgehört, das Verzeichnis `C:\Program Files\NVIDIA Corporation\NvContainer\plugins\AIUser` zu überwachen. Dadurch wurde `McpServerPlugin.dll` nicht geladen und die Named Pipe `\\.\pipe\nvidia-nvapp-mcp-server-...` fehlte.
-* **Schnellbehebung &amp; Prüfung:**
-  ```powershell
-  # 1. NVIDIA Container-Dienst neu starten
-  Restart-Service NvContainerLocalSystem
-
-  # 2. Prüfen, ob die Named Pipe aktiv ist oder Port 13508 lauscht
-  [System.IO.Directory]::GetFiles("\\.\\pipe\\") | Where-Object { $_ -match "nvapp-mcp" }
-  Get-NetTCPConnection -LocalPort 13508 -State Listen -ErrorAction SilentlyContinue
-  ```
+| Port | Protokoll | Host / Bindung | Dienst & verifizierter Betriebsstand (`02.12.2026`) |
+| :---: | :--- | :--- | :--- |
+| **`11434`** | HTTP / REST | `127.0.0.1` / `.145` (Cyborg) & `192.168.178.68` (SimRacer) | **Ollama Inferenz-API** (`vendor: "ollama-models"`, `C:\Users\strik\.ollama\models` auf Cyborg, `C:\OllamaModels` + `KEEP_ALIVE="-1"` auf SimRacer) |
+| **`13508`** | Streamable HTTP | `127.0.0.1` (`VanstrikeCyborg`) | **NVIDIA App MCP Server** (`/mcp`, in `.mcp.json` / `.copilot` gelistet, via `"tools": []` budgetschonend gedrosselt) |
+| **`8080`** | HTTP & WebSocket | `192.168.178.86` (`StrikerPi`) | **`telemetry_relay.py v2.0.0`** — **52 Routen** inkl. `/health`, `/api/docs/*`, `/api/agents/ensure`, `/api/llm/gemini` |
+| **`80` / `8085`** | HTTP | `192.168.178.86` (`StrikerPi`) | **Caddy Reverse Proxy (`:80`)** auf den lokalen Web-/Pitwall-Dienst (`:8085`) |
+| **`1883` / `9001`** | MQTT / WebSocket | `192.168.178.86` (`StrikerPi`) | **MQTT-Broker** für Agenten-Telemetrie und Rig-Status |
+| **`8092`** | HTTP | `192.168.178.68` (`SimRacer`) | **`simracer_vr_radio_bridge.py`** — Host-VR- & Boxenfunk-Schnittstelle (inkl. Queue-Worker & `POST /flush`) |
+| **`22` / `2222`** | SSH | `192.168.178.68` (`SimRacer` Host / Sandbox) | Host-OpenSSH (`:22`) sowie direkt gemappter Sandbox-SSH-Port **`:2222`** (`docker-compose.yml`, `-ClientMode`) |
+| **`3390` / `8006`** | RDP / HTTP-VNC | `192.168.178.68` (`ac-win11-sandbox`) | RDP-Mapping `3390:3389` und QEMU/Web-Konsole `:8006` |
+| *`8317` / `8318`* | *HTTP (Archiv)* | *`127.0.0.1` (deaktiviert)* | *Historische Proxy-Ports (`CLIProxyAPI` / `llm-gateway`), seit `23.11.` außer Betrieb* |
 
 </details>
 
 <details>
-<summary>1.4 Fallstudie: <code>github-mcp-server</code> nativ / Copilot-integriert statt über Docker betreiben</summary>
+<summary><b>1.3 NVIDIA App MCP Server (`:13508`) & lokale GPU-Telemetrie</b></summary>
 
-* **Symptom:** `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.`
-* **Ursache:** Der `github-mcp-server` war früher als Docker-Container (`docker run ... ghcr.io/github/github-mcp-server`) konfiguriert. Wenn Docker Desktop nicht läuft, schlägt der Start sofort fehl.
-* **Aktuelle Lösung:** In VS Code läuft GitHub MCP direkt integriert über `github.copilot.chat.githubMcpServer.enabled: true` (`lockdown: true`, `readonly: true`); für externe CLI-Clients startet `C:\Users\strik\.local\bin\github-mcp-server.exe` nativ über `stdio` mit ~25 MB RAM statt 2–4 GB für Docker Desktop.
+Die auf `VanstrikeCyborg` (RTX 5060 Laptop) installierte NVIDIA App stellt einen integrierten lokalen HTTP-MCP-Server auf `http://127.0.0.1:13508/mcp` bereit:
+
+```json
+"nvidia-app": {
+  "type": "http",
+  "url": "http://127.0.0.1:13508/mcp",
+  "tools": []
+}
+```
+
+- **Fähigkeiten:** Status des NVIDIA-Overlays (`nvapp_overlay_get_status`), Treiberversion & Release-Notes (`nvapp_client_get_driver_status`), Spiel-Optimierung und Laptop-Power-Modi (`nvapp_client_get_laptop_features`).
+- **Bewusste Steuerung:** In [`.vscode/settings.json`](../../.vscode/settings.json) bleibt `nvidia-app` unter `chat.mcp.serverSampling` aufgeführt, während `.mcp.json` und `~/.copilot/mcp-config.json` den Server per `"tools": []` drosseln. So belegt er bei normalen Coding-Aufgaben keinen Platz im **128-Tool-Budget**, kann aber bei konkreten GPU-Diagnosen gezielt freigegeben werden.
+- **Praxis-Check in PowerShell:**
+
+```powershell
+Test-NetConnection -ComputerName 127.0.0.1 -Port 13508
+```
 
 </details>
 
 <details>
-<summary>1.5 🗄️ Archiv: Entfernte Altlasten – <code>CLIProxyAPI</code>, <code>llm-gateway</code> &amp; Port-8000-Kollision ([ENTFERNT am 23.11.2026])</summary>
+<summary><b>1.4 GitHub MCP Server: Native Integration & Read-Only-Governance</b></summary>
+
+Statt eines lokal per Docker betriebenen GitHub-PAT-Containers wird GitHub MCP direkt nativ und schreibgeschützt über Copilot bzw. den Host-Agenten eingebunden:
+
+```json
+"github.copilot.chat.githubMcpServer.enabled": true,
+"github.copilot.chat.githubMcpServer.lockdown": true,
+"github.copilot.chat.githubMcpServer.readonly": true
+```
+
+Diese drei Schalter in [`git-labor.code-workspace`](../../git-labor.code-workspace) (ergänzt durch `"chat.agentHost.githubMcpServer.enabled": true` in `applyToAllProfiles`) verhindern, dass ein KI-Agent unbeabsichtigt Issues, Pull Requests oder Branch-Zustände mutiert (`readonly: true`, `lockdown: true`). Zusätzliche Einträge wie `"github"` in `.mcp.json` und `"io.github.github/github-mcp-server"` in `.copilot/mcp-config.json` tragen `"tools": []`, um doppelte GitHub-Tools und Token-Overhead zu vermeiden.
+
+</details>
+
+<details>
+<summary><b>1.5 Archiv (23.11.2026): Warum der Localhost-Proxy (`8317` / `8318`) stillgelegt wurde</b></summary>
 
 > [!NOTE]
-> **Status: `[ENTFERNT / ARCHIVIERT – 23.11.2026]`** — Die folgenden Komponenten wurden vollständig aus VS Code, Workspaces und Startskripten entfernt (ToS-Compliance &amp; Übergang zu nativem Ollama `:11434`). Dieser Abschnitt dient nur noch der historischen Fehler-Referenz.
+> **Historisches Archiv:** Dieser Abschnitt dokumentiert ein inzwischen **deaktiviertes Legacy-Setup**. Keine dieser Proxy-Komponenten läuft noch im Workspace; der Abschnitt dient ausschließlich dem architektonischen Verständnis.
 
-* **`CLIProxyAPI` (`cli-proxy-api.exe`) auf `:8317` und `github.copilot.llm-gateway.serverUrl` (`:8317` / `:8420`):** Durch Ollama (`:11434`) sowie offizielle Cloud-Provider (`google-genai`, Vertex AI ADC, offizielle Extensions) ersetzt. Alle zugehörigen Keys (`antigravityCopilot.*`, `llm-gateway.*`, `acpHub.*`, `oaicopilot.models`, `customLlm.models`) sowie **`mcp_proxy.js`** und insgesamt **26** Proxy-/Wrapper-Extensions (`settingsSync.ignoredExtensions`) wurden entfernt und blockiert.
-* **Historische Fallstudie (`Unexpected token '&lt;'` bei Port `8000` vs. `8317`):** Tratt auf, wenn ein früheres LLM-Gateway fälschlicherweise `http://localhost:8000` (HTML-UI) statt einer JSON-REST-API abfragte. Prüfbefehl für Portkonflikte heute:
-  ```powershell
-  Get-NetTCPConnection -LocalPort 11434,8317,13508 -State Listen -ErrorAction SilentlyContinue | Format-Table LocalAddress, LocalPort, State, OwningProcess
-  Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/tags"
-  ```
+Bis zum **23.11.2026** arbeiteten im Setup zwei lokale Proxy-Komponenten:
+1. **`CLIProxyAPI` (Port `8317`):** Übersetzte lokale CLI-OAuth-Logins in einen lokalen API-Endpunkt, um Cloud-Prompts ohne dedizierten API-Key durchzuleiten.
+2. **`llm-gateway` (Port `8318`):** Lokales Model-Name-Mapping für VS Code.
 
-</details>
-
-</details>
-
-<details>
-<summary><b>Übungsaufgaben</b></summary>
-
-1. **Ollama vs. Cloud-Endpunkt prüfen:** Verifiziere mit `Invoke-RestMethod http://127.0.0.1:11434/api/tags` und `http://192.168.178.68:11434/api/tags`, welche Modelle lokal vs. im LAN aktiv sind.
-2. **Single Source of Truth prüfen:** Kontrolliere, warum alle globalen MCP-Server zentral in `AppData\Roaming\Code\User\mcp.json` liegen und nicht mehr in jeder `.code-workspace`-Datei dupliziert werden.
-3. **MCP-Neustart:** Über welchen Befehl in der VS Code Befehlspalette (`Strg + Shift + P`) kannst du alle aktiven MCP-Server auflisten, deren Logs einsehen und einen Server gezielt neu starten (`MCP: List Servers`)?
+**Warum der Proxy abgeschaltet wurde:**
+1. **Unklare Provider-ToS-Grenze bei OAuth-Wrapping:** Lokales Abgreifen und Weiterleiten von Web-/Consumer-OAuth-Tokens über einen Zwischenproxy widerspricht den API-Nutzungsbedingungen und wurde im **Google ToS Audit (`26.11.2026`)** endgültig durch offizielle Authentifizierung (`GEMINI_API_KEY` / `${input:chat.lm.secret.*}` / `aiplatform.googleapis.com` ADC) abgelöst.
+2. **Saubere native Konnektivität:** Für Cloud-Inferenz greifen direkte SDK-Aufrufe (`google-genai`, `@google/genai`) bzw. der offizielle Copilot-/Antigravity-Client; für lokale GPU-Inferenz spricht VS Code nativ über `vendor: "ollama-models"` Port `:11434` an.
+3. **Port- & Diagnoseklarheit:** Trat auf Ports `8317` oder `8318` ein Fehler auf, musste eine künstliche Zwischenschicht debuggt werden. Heute genügt der direkte Gesundheitscheck an `:11434` (Ollama) bzw. `:8080/health` (StrikerPi).
 
 </details>
-
-<details>
-<summary><b>Weiterführende Links &amp; Quellen</b></summary>
-
-* [Model Context Protocol (MCP) Offizielle Spezifikation](https://modelcontextprotocol.io/)
-* [VS Code Copilot MCP Server Dokumentation](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)
-* [Gemini Docs MCP Server (`gemini-api-docs-mcp.dev`)](https://aistudio.google.com/docs/coding-agents#mcp-setup)
-* [Ollama REST API Dokumentation](https://github.com/ollama/ollama/blob/main/docs/api.md)
-
-</details>
-
-<details>
-<summary><b>Chips &amp; Kernaussagen</b></summary>
-
-* **Ollama `:11434` statt Proxy `:8317`/`llm-gateway`:** Inoffizielle OAuth-/LLM-Gateways sind seit dem **23.11.2026** entfernt und archiviert; lokal rechnet Ollama, in der Cloud das offizielle Google SDK (`Vertex AI ADC`).
-* **Single Source of Truth (`4 + 2` MCP-Server):** `4` globale Server in `User/mcp.json`, exklusive Repo-Server in `.vscode/mcp.json` — keine Dubletten in `.code-workspace` oder `.mcp.json`.
-* **Port `8317` gehört `agy.exe` (`antigravity.serverPort`):** Nach der Bereinigung vom **28.11.2026** auf Cyborg und SimRacer einheitlich auf `0` (dynamischer Port, statt statischem `8317`-Konflikt) konfiguriert.
-* **NVIDIA MCP läuft über `AIUser`-Container:** Fehlt die Named Pipe oder Port `13508`, behebt `Restart-Service NvContainerLocalSystem` den blockierten Watchdog.
 
 </details>
 
 ---
-*Hinweis zur Organisation:* Die erstellte Dokumentation ist am Drehlaufwerk abgelegt und mit einer kurzen Zusammenfassung von den Chips auch in den Notebooks verlinkt.
+
+<details>
+<summary><b>Übungsaufgaben</b></summary>
+
+1. **128-Tool-Budget prüfen:** Vergleiche [`.vscode/mcp.json`](../../.vscode/mcp.json) (`1` Server) mit `.mcp.json` (`17` Einträge) und `C:\Users\strik\.copilot\mcp-config.json` (`19` Einträge). Liste alle Server auf, bei denen `"tools": ["*"]` gesetzt ist, und begründe, warum alle übrigen `"tools": []` tragen.
+2. **Verbund-Ports verifizieren:** Führe auf `VanstrikeCyborg` eine PowerShell-Portprüfung durch und prüfe, welche Produktiv-Ports erreichbar sind und dass auf den Archiv-Ports nichts mehr lauscht:
+   ```powershell
+   11434, 13508, 8317, 8318 | ForEach-Object {
+       [PSCustomObject]@{ Port = $_; Open = (Test-NetConnection 127.0.0.1 -Port $_ -WarningAction SilentlyContinue).TcpTestSucceeded }
+   }
+   11434, 8092, 2222, 3390 | ForEach-Object {
+       [PSCustomObject]@{ Host = '192.168.178.68'; Port = $_; Open = (Test-NetConnection 192.168.178.68 -Port $_ -WarningAction SilentlyContinue).TcpTestSucceeded }
+   }
+   80, 8080, 8085, 1883 | ForEach-Object {
+       [PSCustomObject]@{ Host = '192.168.178.86'; Port = $_; Open = (Test-NetConnection 192.168.178.86 -Port $_ -WarningAction SilentlyContinue).TcpTestSucceeded }
+   }
+   ```
+3. **Ollama-Keep-Alive & NVMe-Pfad kontrollieren:** Frage die laufenden Modelle lokal (`http://127.0.0.1:11434/api/ps`) sowie auf SimRacer (`http://192.168.178.68:11434/api/ps`) per `Invoke-RestMethod` ab und verifiziere, ob `qwen3.5:9b` auf SimRacer gepinnt ist.
+4. **Governance & Security:** Erkläre die Wechselwirkung zwischen `github.copilot.chat.githubMcpServer.readonly: true`, `"antigravity.serverPort": 0` und den NTFS-`0600`-ACLs auf `C:\Users\strik\.copilot`.
+
+</details>
+
+---
+
+<details>
+<summary><b>Weiterführende Links & Quellen</b></summary>
+
+- **Vorheriges & nächstes Modul:** [Modul 2.2: Git, GitHub Workflow & Multi-Root Workspaces](./02_git-github-und-multi-root-workspaces.md) | [Modul 2.4: Gemini Ökosystem, Google AI Studio & API-Keys](./04_gemini-oekosystem-ai-studio-und-api-keys.md)
+- **Live-Konfigurationsdateien im Repo:** [`.vscode/mcp.json`](../../.vscode/mcp.json) | [`.vscode/settings.json`](../../.vscode/settings.json) | [`git-labor.code-workspace`](../../git-labor.code-workspace)
+- **System-Changelogs & Forensik:** [Architektur-Changelog 26.11.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md) | [Architektur-Changelog 29.11.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md) | [Architektur-Changelog 30.11.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md) | [Logfile-Forensik 29.11.2026](../05_Agents/ANALYSE_LOGFILES_UND_DOKU_ABGLEICH_2026-11-29.md)
+- **Externe Dokumentation:** [Model Context Protocol (MCP) Spezifikation](https://modelcontextprotocol.io/) | [VS Code MCP Server Guide](https://code.visualstudio.com/docs/copilot/chat/mcp-servers) | [Ollama API Documentation](https://github.com/ollama/ollama/blob/main/docs/api.md)
+
+</details>
+
+---
+
+<details>
+<summary><b>Chips & Kernaussagen</b></summary>
+
+- `MCP 1+1 / 17 / 19`: `User/mcp.json` & `.vscode/mcp.json` aktivieren nur `geminiDocs`; `.mcp.json` (`17`) und `.copilot/mcp-config.json` (`19`) drosseln ungenutzte Server per `"tools": []`.
+- `128-Tool-Limit`: `ByokLmProxyService` erzwingt maximal 128 Tools pro Request (Schutz vor dem früheren 66.281-Token-Overflow).
+- `Ollama :11434`: Nativ via `ollama.ollama` (`vendor: "ollama-models"`), auf SimRacer unter NVMe `C:\OllamaModels` (`qwen3.5:9b`, `OLLAMA_KEEP_ALIVE="-1"`), auf VanstrikeCyborg unter `C:\Users\strik\.ollama\models` (`127.0.0.1` / WLAN `.145`).
+- `serverPort: 0`: Dynamischer Port für Antigravity; die alten Proxy-Ports `8317`/`8318` sind seit `23.11.2026` archiviert.
+- `Verbund-Ports`: StrikerPi (`192.168.178.86`) `telemetry_relay v2.0.0` (`:8080`, 52 Routen), Caddy (`:80`/`:8085`), MQTT (`:1883`/`:9001`), SimRacer VR Radio Bridge (`:8092`), Sandbox SSH (`:2222`), NVIDIA MCP (`:13508`).
+
+</details>
+
+---
+
+> 📝 **Hinweis zur Nutzung:** `Doku-Navigation` und `Kernkonzepte` starten aufgeklappt (`<details open>`); alle Subklappbereiche und die übrigen Abschnitte bleiben standardmäßig eingeklappt und sind um `2` Tabulatorsprünge eingerückt. Aktualisierungsstand: **02.12.2026**.
 
 <!-- DOKU-MINIMAP-START -->
 <style>
@@ -219,7 +264,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="../01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -238,7 +283,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../02_VSCode_Env/02_git-github-und-multi-root-workspaces.md">02 • Git, GitHub Workflow &amp; Multi-Root Workspaces</a> <a class="doku-arch-badge" href="../../git-labor.code-workspace">Workspace</a></li>
 <li>├─ <a href="../02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md">03 • MCP-Server, Ollama (:11434) &amp; Ports (Archiv: Proxy)</a> <a class="doku-arch-badge" href="../../.vscode/mcp.json">mcp.json</a></li>
 <li>├─ <a href="../02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md">04 • Gemini Ökosystem, Google AI Studio &amp; API-Keys</a></li>
-<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, Parity &amp; Parallel-Limits</a></li>
+<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, 7-Rollen-Registry &amp; Parity</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r3">
@@ -246,7 +291,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <ul class="doku-arch-lines">
 <li>├─ <a href="../03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md">01 • Python Setup: uv, .venv, Pylance &amp; Notebooks</a> <a class="doku-arch-badge" href="../../notebook-agent-environments/agent_demo.ipynb">.ipynb</a></li>
 <li>├─ <a href="../03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md">02 • Google GenAI SDK (google-genai) &amp; Interactions API</a></li>
-<li>└─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>├─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>└─ <a href="../03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md">04 • Python-Labor &amp; Skript-Architektur</a> <a class="doku-arch-badge" href="../../labs/03_python/README.md">Lab 03</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r4">
@@ -265,9 +311,9 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">03 • Agenten ausrüsten: Skills &amp; MCP-Tools</a> <a class="doku-arch-badge" href="../../.agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></li>
 <li>├─ <a href="../05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
-<li>├─ <a href="../05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">06 • Multi-Workspace Netzwerk &amp; 7-Rollen-Verbund</a></li>
-<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Stand 28.11. (Labs 06/07, Cleanup &amp; KN5-Fix)</a></li>
-<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11. (Sandbox step0–3, Doku-API &amp; Terminals)</a></li>
+<li>├─ <a href="../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T7</a></li>
+<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md">Stand 01.12. (VAD, Switch &amp; VR-Audio)</a></li>
+<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12. (90 Hz Fix, Parakeet &amp; Live-Ready)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">

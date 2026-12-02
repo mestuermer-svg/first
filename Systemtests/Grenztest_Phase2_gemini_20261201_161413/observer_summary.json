@@ -1,0 +1,102 @@
+{
+    "ticks":  58,
+    "alerts":  [
+
+               ],
+    "simracer_util_pct":  {
+                              "count":  58,
+                              "min":  0,
+                              "avg":  0.19,
+                              "max":  4
+                          },
+    "simracer_used_mib":  {
+                              "count":  58,
+                              "min":  10333,
+                              "avg":  10359.83,
+                              "max":  10405
+                          },
+    "simracer_free_mib":  {
+                              "count":  58,
+                              "min":  5898,
+                              "avg":  5943.17,
+                              "max":  5970
+                          },
+    "simracer_ollama_mib":  {
+                                "count":  58,
+                                "min":  5622,
+                                "avg":  5622,
+                                "max":  5622
+                            },
+    "simracer_unload_alerts":  0,
+    "cyborg_util_pct":  {
+                            "count":  58,
+                            "min":  0,
+                            "avg":  0.57,
+                            "max":  2
+                        },
+    "cyborg_used_mib":  {
+                            "count":  58,
+                            "min":  4364,
+                            "avg":  4367.69,
+                            "max":  4397
+                        },
+    "cyborg_free_mib":  {
+                            "count":  58,
+                            "min":  3754,
+                            "avg":  3783.31,
+                            "max":  3787
+                        },
+    "cyborg_ollama_mib":  {
+                              "count":  58,
+                              "min":  3092,
+                              "avg":  3092,
+                              "max":  3092
+                          },
+    "cyborg_temp_c":  {
+                          "count":  58,
+                          "min":  54,
+                          "avg":  54.5,
+                          "max":  55
+                      },
+    "mutex_locked_ticks":  38,
+    "max_queued_total":  4,
+    "balance_before":  {
+                           "simracer":  14,
+                           "cyborg":  15,
+                           "last_node":  "simracer",
+                           "last_agent":  "rig",
+                           "updated_at":  "2026-12-01T14:54:57+0100"
+                       },
+    "balance_after":  {
+                          "simracer":  14,
+                          "cyborg":  15,
+                          "last_node":  "simracer",
+                          "last_agent":  "rig",
+                          "updated_at":  "2026-12-01T14:54:57+0100"
+                      },
+    "db_before":  {
+                      "tools_catalog":  42,
+                      "agent_tool_assignments":  42,
+                      "log_entries":  384,
+                      "log_entries_fts":  384,
+                      "capability_gaps":  16,
+                      "sync_runs":  5728,
+                      "character_profiles":  8,
+                      "agent_character_bindings":  6,
+                      "character_swap_audit":  18,
+                      "agent_health_snapshots":  6
+                  },
+    "db_after":  {
+                     "tools_catalog":  42,
+                     "agent_tool_assignments":  42,
+                     "log_entries":  402,
+                     "log_entries_fts":  402,
+                     "capability_gaps":  19,
+                     "sync_runs":  5737,
+                     "character_profiles":  8,
+                     "agent_character_bindings":  6,
+                     "character_swap_audit":  20,
+                     "agent_health_snapshots":  6
+                 },
+    "new_comm_count":  0
+}

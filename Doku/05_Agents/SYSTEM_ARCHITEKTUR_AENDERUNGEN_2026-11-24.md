@@ -5,7 +5,7 @@
 # 5.8 System-Letztstand (24.11.2026): Qwen 3.5 GPU-Offload, Parallel-Ressourcenlimits & Nacharbeiten-Register
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ Praxis-Referenz 25.11. (Hisense 4K-TV & ClearType)](./HISENSE_TV_DISPLAY_OPTIMIERUNG_2026-11-25.md) · **Nächstes:** [Stand 23.11. (ToS-Bereinigung, Ollama & Pitwall v1.5) ➡️](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-23.md)
@@ -44,7 +44,7 @@ Nach dem Durcharbeiten dieses Protokolls kannst du:
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

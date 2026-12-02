@@ -3,7 +3,7 @@
 > **Datum:** 07.11.2026
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ 01 • Agent-Stilfibel, Didaktik-Ruler & 7-Stufen-Aufbau](./01_agent-stilfibel-und-didaktik-ruler.md) · **Nächstes:** [03 • Agenten ausrüsten: Skills & MCP-Tools ➡️](./03_agenten-ausruesten-skills-und-mcp-tools.md)
@@ -40,7 +40,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

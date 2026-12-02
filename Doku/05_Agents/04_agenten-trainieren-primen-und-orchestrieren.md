@@ -1,9 +1,9 @@
 > **Thema:** KI-Agenten trainieren (Primen), evaluieren & in mehrstufigen Hierarchien orchestrieren
 > **Autor:** Michael Stürmer
-> **Datum:** 07.11.2026
+> **Datum:** 30.11.2026 *(erweitert um 2-Stufen-Modular-Priming, Skill-Playbooks & HMAC-Manifest v2)*
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ 03 • Agenten ausrüsten: Skills & MCP-Tools](./03_agenten-ausruesten-skills-und-mcp-tools.md) · **Nächstes:** [05 • Schnittstelle, Terminals & XOR-Mutex ➡️](./05_workspace-schnittstelle-simracer-und-agenten-terminals.md)
@@ -15,6 +15,7 @@
 - 👉 **[04 • Priming, Memory & Multi-Agent-Orchestrierung](./04_agenten-trainieren-primen-und-orchestrieren.md)** *(aktuell)* · `@light`
 - [05 • Schnittstelle, Terminals & XOR-Mutex](./05_workspace-schnittstelle-simracer-und-agenten-terminals.md) · `Bridge`
 - [06 • Multi-Workspace Netzwerk & 6-Rollen-Verbund](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
+- [Letztstand 30.11. (T1–T6, Host-4K-Replay, 2-Stufen-Priming & HMAC v2)](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md)
 - [Letztstand 26.11. (Dual-GPU Ollama & Pitwall GPU-Modelle)](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md)
 - [Stand 25.11. (Architektur v5, Toolbox & Pitwall v2.1)](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md)
 - [Praxis-Referenz 25.11. (Hisense 4K-TV & ClearType)](./HISENSE_TV_DISPLAY_OPTIMIERUNG_2026-11-25.md)
@@ -33,12 +34,13 @@
 <summary><b>Lernziele</b></summary>
 
 * Verstehen, was **„Training & Priming“** bei KI-Agenten in der Praxis bedeutet: Gezielte Kontext-Konditionierung über **Instructions**, **3-Stufen-Memory (`/memories/`)** und **Few-Shot-Beispiele** statt teurem Modell-Nachtraining.
+* Das produktive **2-Stufen-Modular-Priming (`priming_loader.py`)** aus immer geladener `core_persona` plus nachgeladenen **Skill-Playbooks** und dessen kryptografischen Manipulationsschutz (**HMAC-Manifest v2**, **Change-Freeze** & **NTFS `(RX)`**) sicher anwenden.
 * Die **hierarchische Multi-Agenten-Architektur** mit dem **General Agent** als oberster Instanz auf dem Laptop (`VanstrikeCyborg`) und spezialisierten Subagenten beherrschen.
 * Eigene Agent-Customizations systematisch in der **Sandbox (`sbx`)** testen und mit den VS Code **Evaluations-Skills (`analyze-prompt`, `troubleshoot`)** überprüfen.
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>
@@ -194,6 +196,33 @@ Wenn Agenten autonom mit Webdiensten, internen APIs und Dokumentationen interagi
 
 </details>
 
+<details>
+<summary>1.7 2-Stufen-Modular-Priming (<code>priming_loader.py</code>), Skill-Playbooks &amp; HMAC-Manifest v2</summary>
+
+Um kleine (`qwen3.5:4b` auf Cyborg RTX 5060) und mittlere (`qwen3.5:9b` auf SimRacer RTX 5070 Ti) Modelle gezielt zu primen, ohne durch harte Prefix-Schnitte (`[:800]` / `[:1400]`) kritische Sicherheitsregeln abzuschneiden, setzt der Verbund seit **30.11.2026** auf [`priming_loader.py`](../../../assetto-corsa-content/ac-sandbox/shared/agents/core/priming_loader.py) (`build_modular_priming`):
+
+```mermaid
+flowchart LR
+    M["HMAC-Manifest v2\ncharacter_manifest.sha256.json\n(8 Characters + 8 Priming-/Skill-Dateien)"] -->|"Fail-Closed Prüfung\n(CharacterIntegrityError)"| L["priming_loader.py"]
+    L -->|"Stufe 1: Immer geladen"| E1["core_persona\nRolle + Sicherheits-Invarianten\n(SINGLE_PASS_STEREO_REAL=0, LIVE_RACE, Change-Freeze)"]
+    L -->|"Stufe 2: Prompt-/Capability-Scoring"| E2["On-Demand Skill-Playbooks & Sektionen\n(vr_frametime_diagnostics.md, setup_preset_qa.md)"]
+    E1 --> P["Modell-Prompt (compact_4b / medium_9b / full_cloud)"]
+    E2 --> P
+```
+
+1. **Stufe 1 (`core_persona`):** Enthält immer die aktive `AgentCharacter`-Rolle sowie priorisierte Sicherheitsabschnitte (`Sicherheits-Invarianten`, `Verbindliche Isolation`, `Verbindlicher Change-Freeze`, `Anti-Halluzinations`, `Kernregeln`, `Mission`). Dank `per_bullet_cap = 265` (im `4B`-Budget) bleiben lange Sperrzeilen wie `SINGLE_PASS_STEREO_REAL=0` ungekürzt im Prompt.
+2. **Stufe 2 (On-Demand Skill-Playbooks):** Wählt bis zu `3` thematisch passende Blöcke aus `priming_profile.md` und den dedizierten Playbooks unter `ac-sandbox/shared/memories/characters/skills/` ([`vr_frametime_diagnostics.md`](../../../assetto-corsa-content/ac-sandbox/shared/memories/characters/skills/vr_frametime_diagnostics.md), [`setup_preset_qa.md`](../../../assetto-corsa-content/ac-sandbox/shared/memories/characters/skills/setup_preset_qa.md)).
+3. **Drei Budget-Tiers (`_BUDGET_TIERS`):**
+   - `compact_4b` (`core=700`, `skill=1.800` Zeichen) für **Cyborg RTX 5060 `qwen3.5:4b`**,
+   - `medium_9b` (`core=1.000`, `skill=3.000` Zeichen) für **SimRacer RTX 5070 Ti `qwen3.5:9b`**,
+   - `full_cloud` (`core=1.400`, `skill=6.600` Zeichen) für **Gemini Cloud**.
+4. **Fail-Closed HMAC-Manifest v2 &amp; Schreibschutz:**
+   - [`character_manifest.sha256.json`](../../../assetto-corsa-content/ac-sandbox/shared/memories/characters/character_manifest.sha256.json) (`version: 2`, HMAC-SHA256 über `LEITSTAND_API_TOKEN`, `hmac_prefix: f0e5c7f3353c`) verifiziert vor jeder Ausführung alle `8` `AgentCharacter`-JSONs sowie alle `8` Markdown-Dateien (`6× priming_profile.md` + `2× characters/skills/*.md`) mit `\r\n → \n`-normalisiertem SHA-256 ([`leitstand_auth.py`](../../../assetto-corsa-content/ac-sandbox/shared/agents/core/leitstand_auth.py)).
+   - Manipulationen oder nicht registrierte `skills/*.md`-Dateien lösen sofort `CharacterIntegrityError` aus (`5/5` Tamper-Tests geblockt). Zusätzlich greifen Change-Freeze-Guards sowie **NTFS Read-Only `(RX)`** auf SimRacer bzw. `chmod 444` auf Archibald.
+   - **Praxis-Anleitung:** Wie du Charakterbereiche regelkonform primst, neue `AgentCharacter`-JSONs &amp; Playbooks baust, signierst, verteilst und welche Host-Kompatibilitätsregeln (`allowed_hosts`) gelten, beschreibt Schritt für Schritt [Modul 5.8: Charakterbereiche primen, erstellen &amp; verteilen](./07_charakterbereiche-primen-erstellen-und-verteilen.md).
+
+</details>
+
 </details>
 
 <details>
@@ -214,6 +243,9 @@ Wenn Agenten autonom mit Webdiensten, internen APIs und Dokumentationen interagi
 * [Modul 5.2: Agenten erstellen (Instructions, Rules & Custom Agents)](./02_agenten-erstellen-instructions-rules-und-prompts.md)
 * [Modul 5.3: Agenten ausrüsten (Skills & MCP-Tools)](./03_agenten-ausruesten-skills-und-mcp-tools.md)
 * [Modul 5.5: Workspace-Schnittstelle, Freigabe-Gate & Agenten-Terminals](./05_workspace-schnittstelle-simracer-und-agenten-terminals.md)
+* [Modul 5.8: Charakterbereiche primen, erstellen & verteilen](./07_charakterbereiche-primen-erstellen-und-verteilen.md)
+* [Letztstand 30.11.2026: 2-Stufen-Modular-Priming, HMAC-Manifest v2 & 50/50 Dual-GPU](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md)
+* **Modular-Priming &amp; Manifest v2:** [`priming_loader.py`](../../../assetto-corsa-content/ac-sandbox/shared/agents/core/priming_loader.py) · [`leitstand_auth.py`](../../../assetto-corsa-content/ac-sandbox/shared/agents/core/leitstand_auth.py) · [`character_manifest.sha256.json`](../../../assetto-corsa-content/ac-sandbox/shared/memories/characters/character_manifest.sha256.json) · [`vr_frametime_diagnostics.md`](../../../assetto-corsa-content/ac-sandbox/shared/memories/characters/skills/vr_frametime_diagnostics.md) · [`setup_preset_qa.md`](../../../assetto-corsa-content/ac-sandbox/shared/memories/characters/skills/setup_preset_qa.md)
 * **Agent-Definitionen &amp; Regeln:** [`AGENTS.md`](../../AGENTS.md) · [`vscode-experte.instructions.md`](../../../.copilot/instructions/vscode-experte.instructions.md) · [`General Cyborg` (Global)](../../../.copilot/agents/general.agent.md) · [`General Sim` (AC-Workspace)](../../../assetto-corsa-content/.github/agents/general.agent.md) · [`rig.agent.md`](../../.github/agents/rig.agent.md) · [`light.agent.md`](../../.github/agents/light.agent.md) · [`dark.agent.md`](../../.github/agents/dark.agent.md) · [`sarah.agent.md`](../../.github/agents/sarah.agent.md) · [`rick.agent.md`](../../.github/agents/rick.agent.md)
 * **Skills &amp; Historie:** [`live-transfer-status-monitor` (`SKILL.md`)](../../.agents/skills/live-transfer-status-monitor/SKILL.md) · [`AGENT_KOMMUNIKATION_HISTORIE.md`](../../../assetto-corsa-content/ac-sandbox/shared/agents/general-SIM/logs/AGENT_KOMMUNIKATION_HISTORIE.md)
 * [Matomo Web Analytics – On-Premise & Privacy-First](https://matomo.org/)
@@ -225,6 +257,8 @@ Wenn Agenten autonom mit Webdiensten, internen APIs und Dokumentationen interagi
 <summary><b>Chips & Kernaussagen</b></summary>
 
 * **Gutes Priming = Präzises Training:** Klare Rollen-Grenzen, Positiv-Beispiele und das 3-Stufen-Memory (`/memories/`) formen einen verlässlichen Experten-Agenten.
+* **2-Stufen-Modular-Priming schützt Invarianten:** `priming_loader.py` lädt immer die kompakte `core_persona` (`SINGLE_PASS_STEREO_REAL=0`, `LIVE_RACE`, `Change-Freeze`) und ergänzt nur prompt-relevante Skill-Playbooks passend zu `compact_4b` (`700+1.800`), `medium_9b` (`1.000+3.000`) oder `full_cloud` (`1.400+6.600`).
+* **Fail-Closed per HMAC-Manifest v2:** `character_manifest.sha256.json` (`8` Characters + `8` Priming-/Skill-Dateien) verhindert unerkannte Manipulationen mit `CharacterIntegrityError`, unterstützt durch Change-Freeze-Guards und NTFS `(RX)` ACLs.
 * **Klare Trennung `General Cyborg` vs. `General Sim`:** Beide laufen auf dem Laptop `VanstrikeCyborg` — `General Cyborg` betreut global das MSI-Laptop-System, VIVE VR, MCP & VS Code; `General Sim` steuert den `SimRacer` (`192.168.178.68`) & das Freigabe-Gate.
 * **Hardware-Treue der Subagenten:** `@rig` und `@light` laufen nativ auf dem `SimRacer`, `@dark` gekapselt im Docker-Container auf dem `SimRacer`, `@sarah` auf dem `IdeaPad 5`.
 * **Vorschau-Pflicht schützt Konfigurationen:** Vor Eingriffen in `.code-workspace` oder globale `settings.json` wird immer erst ein Diff gezeigt.

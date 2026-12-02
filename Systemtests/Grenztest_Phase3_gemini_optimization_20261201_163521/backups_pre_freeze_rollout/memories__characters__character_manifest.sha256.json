@@ -1,0 +1,116 @@
+{
+  "version": 2,
+  "generated_at": "2026-11-30T15:42:26+00:00",
+  "algorithm": "canonical-json-sha256",
+  "source_dir": "/opt/general-sim/characters",
+  "signed": true,
+  "manifest_hmac_sha256": "43eb332736b4ffff5685e758f9afd4772193d362e7febbbd4b73aaf6dc64c879",
+  "characters": {
+    "edge_infra_guardian.json": {
+      "character_id": "edge_infra_guardian",
+      "approval_status": "approved",
+      "default_for_agent": "rick",
+      "canonical_sha256": "e7e49c9ccd3811727d559d1dc5fbabc3d618a3f3c837ec4fe7aa70e1b7f73d00",
+      "file_sha256": "162013c47119ec80b47e44b40917ed53e10ffb494fcc886bb46462eb9d7b6e8b"
+    },
+    "leitstand_commander.json": {
+      "character_id": "leitstand_commander",
+      "approval_status": "approved",
+      "default_for_agent": "general-sim",
+      "canonical_sha256": "1ee3b2529aa54ed1c5e563e57b7e75471df3ed5f78a3313cbf49343a8fb4bc0f",
+      "file_sha256": "1e0a8127fc1f60138fcb88894035df4c4fa842108615c762f5df9871903f34e4"
+    },
+    "pitwall_race_engineer.json": {
+      "character_id": "pitwall_race_engineer",
+      "approval_status": "approved",
+      "default_for_agent": "sarah",
+      "canonical_sha256": "f706fd75ea40a437f246900053a3fa2d250eb3958b0a1e276b733c6c16670731",
+      "file_sha256": "f1dbc27714d7ed3606e053278055912a2d1fc49073b33ed8f7d55117cc8aab96"
+    },
+    "qa_orchestrator.json": {
+      "character_id": "qa_orchestrator",
+      "approval_status": "approved",
+      "default_for_agent": "light",
+      "canonical_sha256": "3c24bbc2557ec932368c2fabed3dd121fe06f8727d5a505dea65e7ca23eb1118",
+      "file_sha256": "e259128ff9fd44de007afd05f2d662af225109551d1929667563225a6066f850"
+    },
+    "sandbox_validator.json": {
+      "character_id": "sandbox_validator",
+      "approval_status": "approved",
+      "default_for_agent": "dark",
+      "canonical_sha256": "d75b13361c3ae6f26954c1107eff49a0890fbb23835de9132fc0e02ff8a7f3c3",
+      "file_sha256": "50250a15cd998d42c7ac544c5fdb08248901b0b852d86d4d34ba885ec49532f4"
+    },
+    "setup_and_preset_qa.json": {
+      "character_id": "setup_and_preset_qa",
+      "approval_status": "approved",
+      "default_for_agent": "",
+      "canonical_sha256": "bbcf830c2b25fcfbf5087341349190d9f94541fc879fec084bdbe21cd195585c",
+      "file_sha256": "ff22f9017ce6d7c1e27d5b786addb6f20b2cfe8416ec4d32c85ea9c8c7d73504"
+    },
+    "telemetry_diagnostics_specialist.json": {
+      "character_id": "telemetry_diagnostics_specialist",
+      "approval_status": "approved",
+      "default_for_agent": "",
+      "canonical_sha256": "f01249d5f5b6e04b208fbced45c7a5c5a0a3732578c515f8c69379053d9bef5f",
+      "file_sha256": "39b198facb57b2c198bf8c6d94c2282bb3e903445c0a50c375268ad7883c15b7"
+    },
+    "vr_rig_specialist.json": {
+      "character_id": "vr_rig_specialist",
+      "approval_status": "approved",
+      "default_for_agent": "rig",
+      "canonical_sha256": "4f56a333ea9a4bdcb89fa4a03d419c7a7fad28f689f1b9ec67c97f0b682674b5",
+      "file_sha256": "a2a427e7cf5c6caac80bd6011d75c9064836a83c7ba188e998cadd98580a08bc"
+    }
+  },
+  "priming_files": {
+    "host/general/priming_profile.md": {
+      "sha256": "ae271722ca9a3ad09c100b4f8d275d0314cc7697e33fe374ef5a929db64d7261",
+      "bytes": 13541,
+      "lines": 77,
+      "kind": "priming_profile"
+    },
+    "host/light/priming_profile.md": {
+      "sha256": "4a35e07f70290e02ea0a2f8610d9d9afae38f85a1fb1b7de55e5e1a8b4ff9b18",
+      "bytes": 15755,
+      "lines": 79,
+      "kind": "priming_profile"
+    },
+    "host/rig/priming_profile.md": {
+      "sha256": "424115005f3477df3ad4ee342f9400a9c0b2d331dec59b7e0e02685c38c3a91b",
+      "bytes": 13802,
+      "lines": 80,
+      "kind": "priming_profile"
+    },
+    "host/sarah/priming_profile.md": {
+      "sha256": "c39685108aa64c43b708deee17a4aebb6c3829ac624b5597460a9850cdc29fdc",
+      "bytes": 14461,
+      "lines": 75,
+      "kind": "priming_profile"
+    },
+    "host/rick/priming_profile.md": {
+      "sha256": "4b9f8d81222072165ef0de275dd0ee0a9c2c5189c1f270e01c10c8bc51e35f03",
+      "bytes": 12357,
+      "lines": 75,
+      "kind": "priming_profile"
+    },
+    "sandbox/priming_profile.md": {
+      "sha256": "9a87cee5bb30fd29c95c0aa887851234188d88341a65ebc35c98593223030c68",
+      "bytes": 2486,
+      "lines": 14,
+      "kind": "priming_profile"
+    },
+    "characters/skills/setup_preset_qa.md": {
+      "sha256": "ebe6fd11d1051304b0d1d42965fe83d017f14dd5c0287f6fa689bcac104619c6",
+      "bytes": 1299,
+      "lines": 15,
+      "kind": "skill_playbook"
+    },
+    "characters/skills/vr_frametime_diagnostics.md": {
+      "sha256": "705d70e69d97687804b392767d72cf33c988d1234e79a0a632f70cd45fdfb3c0",
+      "bytes": 1203,
+      "lines": 17,
+      "kind": "skill_playbook"
+    }
+  }
+}

@@ -14,6 +14,8 @@ Diese Rubrik umfasst dein komplettes **Python-Test- und Lernlabor** im `git-labo
 | **Modul 3.1** | [01_python-setup-uv-venv-und-notebooks.md](./01_python-setup-uv-venv-und-notebooks.md) | Virtuelle Umgebungen (`.venv`), ultraschnelles Paketmanagement mit `uv`, `pyproject.toml` und Jupyter Notebooks (`agent_demo.ipynb`). |
 | **Modul 3.2** | [02_gemini-api-python-sdk-und-interactions.md](./02_gemini-api-python-sdk-und-interactions.md) | Offizielles `google-genai` SDK (statt Legacy), `client.interactions.create`, Structured Outputs (JSON/Pydantic), Tool Calling und Remote Agents. |
 | **Modul 3.3** | [03_python-automatisierung-datenanalyse-und-tests.md](./03_python-automatisierung-datenanalyse-und-tests.md) | Saubere Python-Architektur, Typannotationen (`typing` / Pylance), Datei- & JSON-Verarbeitung, `pytest` und Datenanalyse (Pandas / BigFrames). |
+| **Modul 3.4** | [04_python-labor-skripte-architektur-und-datenfluss.md](./04_python-labor-skripte-architektur-und-datenfluss.md) | Vollständige Code-Analyse aller Skripte im Python-Labor ([`labs/03_python/README.md`](../../labs/03_python/README.md)): `sensor_demo.py`, `sim_agent_bridge.py`, `hybrid_llm_router.py`, `agent_priming_forge.py` + `priming_evaluation_report.json` und `monitor_testdrive_cyborg.py`. |
+| **Video-Quelle** | [NOTEBOOKLM_VIDEO_BERICHT_PYTHON_LABOR_2026-11-30.md](./NOTEBOOKLM_VIDEO_BERICHT_PYTHON_LABOR_2026-11-30.md) | Flacher Gemini-NotebookLM-Bericht mit Szenen, visuellen Ablaufbildern, Original-Code-Karten und Regie-Prompt für eine Videoübersicht. |
 
 </details>
 
@@ -97,7 +99,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <ul class="doku-arch-lines">
 <li>├─ <a href="../03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md">01 • Python Setup: uv, .venv, Pylance &amp; Notebooks</a> <a class="doku-arch-badge" href="../../notebook-agent-environments/agent_demo.ipynb">.ipynb</a></li>
 <li>├─ <a href="../03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md">02 • Google GenAI SDK (google-genai) &amp; Interactions API</a></li>
-<li>└─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>├─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>└─ <a href="../03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md">04 • Python-Labor &amp; Skript-Architektur</a> <a class="doku-arch-badge" href="../../labs/03_python/README.md">Lab 03</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r4">

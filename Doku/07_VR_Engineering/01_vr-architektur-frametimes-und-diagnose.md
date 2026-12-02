@@ -3,7 +3,7 @@
 > **Datum:** 28.11.2026
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (07 VR Engineering)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 07 VR](./README.md) · [🛠️ Praxis-Lab 07](../../labs/07_vr_engineering/README.md)
@@ -25,7 +25,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

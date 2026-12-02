@@ -1,15 +1,16 @@
-> **Thema:** Übersicht der Fachrubrik `07_VR_Engineering` — VR-Pipeline, Frametime-Diagnose, CSP-Invarianten & Agenten-Workflow
+> **Thema:** Übersicht der Fachrubrik `07_VR_Engineering` — VR-Pipeline, Frametime-Diagnose, CSP-Invarianten, VR-Audio-Checkliste &amp; Agenten-Workflow
 > **Autor:** Michael Stürmer
-> **Datum:** 28.11.2026
+> **Datum:** 02.12.2026
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (07 VR Engineering)</b></summary>
 
-**Zentrale:** [📚 Doku-Index](../README.md) · **Praxis-Lab:** [🛠️ `labs/07_vr_engineering/`](../../labs/07_vr_engineering/README.md)
+**Zentrale:** [📚 Doku-Index](../README.md) · **Praxis-Lab:** [🛠️ `labs/07_vr_engineering/`](../../labs/07_vr_engineering/README.md) · **AC-Teilband:** [🏎️ AC-Workspace Docs](../../../assetto-corsa-content/docs/README.md) · **Tagesstand 02.12.:** [📋 Systemänderungen 02.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md) · [📊 Testlauf-Bericht 02.12.](../05_Agents/BERICHT_VR_TESTLAUF_UND_SARAH_OPTIMIERUNG_2026-12-02.md)
 
 **Module in `07_VR_Engineering/`:**
 - [01 • VR-Architektur, 90-Hz-Frametimes, Compositor-Diagnose & Test-Workflow](./01_vr-architektur-frametimes-und-diagnose.md) · `analyze_vr_compositor.py` · `Check-VrInvariants.ps1`
+- [02 • VR-Audio, Mikrofon-Checkliste &amp; `@sarah` Boxenfunk (`:8092`)](./02_vr-audio-und-sarah-boxenfunk-checkliste.md) · `simracer_vr_radio_bridge.py` · `sarah_chat.py` · `sarah_gemini_live.py`
 
 **Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🧩 02 VS Code & MCP](../02_VSCode_Env/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🏎️ 06 AC KN5 Modding](../06_AC_KN5_Modding/README.md)
 
@@ -26,6 +27,7 @@ Diese Rubrik bündelt Architekturwissen, Telemetrie-Skripte und verbindliche Inv
 | Nr. | Modul / Datei | Fokus & Werkzeuge |
 | :--- | :--- | :--- |
 | **01** | [`01_vr-architektur-frametimes-und-diagnose.md`](./01_vr-architektur-frametimes-und-diagnose.md) | 90-Hz-Framebudget (`11,11 ms`), SteamVR `vrcompositor` & VIVE Hub `rrServer`, SimRacer-Baselines, [`analyze_vr_compositor.py`](../../labs/07_vr_engineering/analyze_vr_compositor.py), [`Check-VrInvariants.ps1`](../../labs/07_vr_engineering/Check-VrInvariants.ps1) & 6-Stufen-Workflow `@dark -> @rig` |
+| **02** | [`02_vr-audio-und-sarah-boxenfunk-checkliste.md`](./02_vr-audio-und-sarah-boxenfunk-checkliste.md) | 4-Phasen-Prüfliste für den nächsten VR-Testlauf (`:8092` Trockencheck, `VIVE Focus Vision` Audio-Routing, Cockpit-Mikrofon-Pegel &amp; Lenkrad-PTT-Auslegung, offene Aufgaben in [`rig-hub.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/rig-hub.ps1) / [`sarah_chat.py`](../../../assetto-corsa-content/ac-sandbox/shared/telemetry/sarah_chat.py)) |
 
 </details>
 
@@ -82,7 +84,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="../01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -128,9 +130,9 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">03 • Agenten ausrüsten: Skills &amp; MCP-Tools</a> <a class="doku-arch-badge" href="../../.agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></li>
 <li>├─ <a href="../05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
-<li>├─ <a href="../05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">06 • Multi-Workspace Netzwerk &amp; 7-Rollen-Verbund</a></li>
-<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Stand 28.11. (Labs 06/07, Cleanup &amp; KN5-Fix)</a></li>
-<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11. (Sandbox step0–3, Doku-API &amp; Terminals)</a></li>
+<li>├─ <a href="../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T7</a></li>
+<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md">Stand 01.12. (VAD, Switch &amp; VR-Audio)</a></li>
+<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12. (90 Hz Fix, Parakeet &amp; Live-Ready)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">
@@ -143,6 +145,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="doku-arch-card-title">🥽 <a href="../07_VR_Engineering/README.md">07_VR_Engineering (90 Hz VR &amp; @rig)</a></div>
 <ul class="doku-arch-lines">
 <li>├─ <a href="../07_VR_Engineering/01_vr-architektur-frametimes-und-diagnose.md">01 • VR-Architektur, Frametimes &amp; Compositor</a> <a class="doku-arch-badge" href="../../labs/07_vr_engineering/analyze_vr_compositor.py">analyze_vr_compositor.py</a></li>
+<li>├─ <a href="../07_VR_Engineering/02_vr-audio-und-sarah-boxenfunk-checkliste.md">02 • VR-Audio &amp; @sarah Boxenfunk (:8092)</a></li>
 <li>└─ <a href="../../labs/07_vr_engineering/README.md">Lab 07 • VR-Invarianten &amp; Read-Only Check</a> <a class="doku-arch-badge" href="../../labs/07_vr_engineering/Check-VrInvariants.ps1">Check-VrInvariants.ps1</a></li>
 </ul>
 </div>

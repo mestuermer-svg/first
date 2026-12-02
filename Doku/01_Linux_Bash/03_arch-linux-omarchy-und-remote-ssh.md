@@ -5,7 +5,7 @@
 # 03 – Arch Linux, Omarchy, Remote-SSH & Webserver-Deployment
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (01 Linux & Bash)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 01 Linux & Bash](./README.md) · **Vorheriges:** [⬅️ 02 • Inodes, LVM, Prozesse, Boot-Prozess & systemd](./02_linux-systemadministration-und-interna.md) · **Nächstes:** [04 • Advanced Bash: Arrays, getopts & Backups ➡️](./04_fortgeschrittenes-bash-skripting-und-automatisierung.md)
@@ -32,7 +32,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

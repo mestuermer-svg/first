@@ -109,13 +109,64 @@ function Test-GeneralSimDeployment {
     return "NOT DEPLOYED"
 }
 
+function Get-LiveCharacterBindings {
+    param([string]$SharedCharsDir = "")
+    $charsById = @{}
+    $bindings = @{}
+    $src = "StrikerPi"
+    try {
+        $req = [System.Net.HttpWebRequest]::Create("http://192.168.178.86:8080/api/leitstand/characters")
+        $req.Method = "GET"
+        $req.Timeout = 1200
+        $req.ReadWriteTimeout = 1200
+        $resp = $req.GetResponse()
+        try {
+            $reader = New-Object System.IO.StreamReader($resp.GetResponseStream(), [System.Text.Encoding]::UTF8)
+            $data = $reader.ReadToEnd() | ConvertFrom-Json
+            $reader.Close()
+            foreach ($c in @($data.characters)) {
+                if ($c.character_id) { $charsById[[string]$c.character_id] = $c }
+            }
+            foreach ($b in @($data.bindings)) {
+                if ($b.agent_id) { $bindings[[string]$b.agent_id] = $b }
+            }
+        } finally {
+            $resp.Close()
+        }
+    } catch {
+        $src = "Lokal"
+    }
+    if ($charsById.Count -eq 0 -and $SharedCharsDir -and (Test-Path $SharedCharsDir)) {
+        foreach ($jf in (Get-ChildItem -Path $SharedCharsDir -Filter "*.json" -File -ErrorAction SilentlyContinue)) {
+            if ($jf.Name -eq "character_manifest.sha256.json") { continue }
+            try {
+                $cObj = ([System.IO.File]::ReadAllText($jf.FullName, [System.Text.Encoding]::UTF8)) | ConvertFrom-Json
+                if ($cObj.character_id) {
+                    $charsById[[string]$cObj.character_id] = $cObj
+                    if ($cObj.default_for_agent) {
+                        $bindings[[string]$cObj.default_for_agent] = [PSCustomObject]@{
+                            agent_id = [string]$cObj.default_for_agent
+                            default_character_id = [string]$cObj.character_id
+                            active_character_id = [string]$cObj.character_id
+                        }
+                    }
+                }
+            } catch {}
+        }
+    }
+    return [PSCustomObject]@{ Source = $src; Characters = $charsById; Bindings = $bindings }
+}
+
 function Show-AgentMatrix {
+    $charsDir = Join-Path (Split-Path -Parent $SharedScriptsRoot) "memories\characters"
+    $charSnap = Get-LiveCharacterBindings -SharedCharsDir $charsDir
+
     Write-Host ""
     Write-Host "================================================================================" -ForegroundColor Cyan
-    Write-Host "  GIT-LABOR // AGENTEN-TERMINALS (kanonische Registry)" -ForegroundColor White
+    Write-Host "  GIT-LABOR // AGENTEN-TERMINALS & LIVE-CHARAKTERE ($($charSnap.Source))" -ForegroundColor White
     Write-Host "================================================================================" -ForegroundColor Cyan
-    Write-Host ("  {0,-3} {1,-15} {2,-34} {3,-18} {4,-14} {5}" -f "#", "Agent", "Ziel-Host", "Verbindung", "Status", "Aufgabe") -ForegroundColor DarkCyan
-    Write-Host ("  " + ("-" * 110)) -ForegroundColor DarkGray
+    Write-Host ("  {0,-3} {1,-15} {2,-32} {3,-16} {4,-12} {5}" -f "#", "Agent", "Ziel-Host", "Verbindung", "Status", "Aktiver Charakter / Faehigkeiten") -ForegroundColor DarkCyan
+    Write-Host ("  " + ("-" * 116)) -ForegroundColor DarkGray
 
     foreach ($ag in $AgentCatalog) {
         if ($ag.Id -eq "cyborg") {
@@ -131,9 +182,20 @@ function Show-AgentMatrix {
             $color = if ($online) { "Green" } else { "DarkYellow" }
         }
         $hostCol = "$($ag.HostName)"
-        Write-Host ("  [{0}] {1,-15} {2,-34} {3,-18} {4,-14} {5}" -f $ag.Key, $ag.Name, $hostCol, $ag.Mode, $stText, $ag.Description) -ForegroundColor $color
+        $bindKey = if ($ag.Id -eq "cyborg") { "general-sim" } else { $ag.Id }
+        $bindObj = $charSnap.Bindings[$bindKey]
+        $charText = $ag.Description
+        if ($bindObj -and $bindObj.active_character_id) {
+            $cId = [string]$bindObj.active_character_id
+            $dId = if ($bindObj.default_character_id) { [string]$bindObj.default_character_id } else { $cId }
+            $tag = if ($cId -ne $dId) { "SWAP!" } else { "STD" }
+            $cObj = $charSnap.Characters[$cId]
+            $caps = if ($cObj -and $cObj.capabilities) { (@($cObj.capabilities | Select-Object -First 3) -join ", ") } else { "" }
+            $charText = if ($caps) { "$cId [$tag] ($caps)" } else { "$cId [$tag]" }
+        }
+        Write-Host ("  [{0}] {1,-15} {2,-32} {3,-16} {4,-12} {5}" -f $ag.Key, $ag.Name, $hostCol, $ag.Mode, $stText, $charText) -ForegroundColor $color
     }
-    Write-Host ("  " + ("-" * 110)) -ForegroundColor DarkGray
+    Write-Host ("  " + ("-" * 116)) -ForegroundColor DarkGray
     Write-Host "  @general ist ein kompatibler Alias fuer @general-sim; General Cyborg wird separat als @cyborg gestartet." -ForegroundColor Gray
     Write-Host "  General Sim ist nur READY, wenn das Terminal-Skript auf StrikerPi tatsaechlich vorhanden ist." -ForegroundColor Gray
     Write-Host ""

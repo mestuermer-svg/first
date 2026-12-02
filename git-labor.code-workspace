@@ -26,7 +26,8 @@
     "antigravity.autoRecover": true,
     "chat.agentFilesLocations": {
       ".github/agents": false,
-      "../git-labor/.github/agents": true
+      "../git-labor/.github/agents": true,
+      "~/.copilot/agents": true
     },
     "chat.agent.sandbox.enabled": "off",
     "chat.agent.sandbox.network.allowLocalNetwork": true,
@@ -92,7 +93,9 @@
         "icon": "chip"
       }
     },
-    "remote.SSH.remoteServerListenOnSocket": true
+    "remote.SSH.remoteServerListenOnSocket": true,
+    "editor.fontFamily": "'JetBrains Mono Thin', Consolas, 'Courier New', monospace",
+    "markdown.preview.fontFamily": "'JetBrains Mono Thin', -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif"
   },
   "tasks": {
     "version": "2.0.0",

@@ -1,142 +1,181 @@
-> **Thema:** Gemini Ökosystem, Google AI Studio, API-Keys & Hardware-Stabilität (MSI Cyborg 15)
-> **Autor:** Michael Stürmer
-> **Datum:** 07.11.2026
+# Modul 2.4: Gemini Ökosystem, Google AI Studio & API-Keys
+
+- **Thema:** Google AI Pro vs. Gemini API (`google-genai 3.2.0`, Interactions & Decisions API), Vertex AI (`gen-lang-client-0668043276`), Google ToS Audit (`✅ KONFORM`), Secret-Schutz & `VanstrikeCyborg`-Hardware inkl. Ollama `0.40.18` Fallback
+- **Autor:** Michael Stürmer
+- **Datum:** 30.11.2026
 
 <!-- DOKU-SUBNAV-START -->
-<details>
-<summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (02 VS Code & MCP)</b></summary>
+<details open>
+<summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (02 VS Code &amp; MCP)</b></summary>
 
-**Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 02 VS Code & MCP](./README.md) · **Vorheriges:** [⬅️ 03 • MCP-Server, Ollama (:11434) & Ports (Archiv: Proxy)](./03_mcp-server-localhost-proxy-und-ports.md) · **Nächstes:** [05 • 5-Knoten-Verbund, Parity & Parallel-Limits ➡️](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
+**Zentrale:** [🏠 Startseite](../../README.md) › [📚 Doku-Index](../README.md) › [🧩 02_VSCode_Env](./README.md) · **Vorheriges:** [03 • MCP-Server, Ollama (:11434) & Ports (Archiv: Proxy)](./03_mcp-server-localhost-proxy-und-ports.md) · **Nächstes:** [05 • 5-Knoten-Verbund, 7-Rollen-Registry & Parity](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
 
 **Alle Module in `02_VSCode_Env/`:**
 - [01 • VS Code Architektur, Sprachserver (LSP) & Remote](./01_vscode-architektur-lsp-und-remote.md)
 - [02 • Git, GitHub Workflow & Multi-Root Workspaces](./02_git-github-und-multi-root-workspaces.md) · `Workspace`
 - [03 • MCP-Server, Ollama (:11434) & Ports (Archiv: Proxy)](./03_mcp-server-localhost-proxy-und-ports.md) · `mcp.json`
 - 👉 **[04 • Gemini Ökosystem, Google AI Studio & API-Keys](./04_gemini-oekosystem-ai-studio-und-api-keys.md)** *(aktuell)*
-- [05 • 5-Knoten-Verbund, Parity & Parallel-Limits](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
+- [05 • 5-Knoten-Verbund, 7-Rollen-Registry & Parity](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
 
 **Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🏎️ 06 AC KN5 Modding](../06_AC_KN5_Modding/README.md) · [🥽 07 VR Engineering](../07_VR_Engineering/README.md)
 
 </details>
 <!-- DOKU-SUBNAV-END -->
 
+---
+
 <details>
 <summary><b>Lernziele</b></summary>
 
-* Den fundamentalen Unterschied zwischen dem **Endanwender-Abo (Google AI Pro)** und der **Entwickler-Plattform (Google AI Studio & Gemini API)** verstehen.
-* Den Sicherheitswechsel von klassischen **Standard API Keys** zu dienstkontogebundenen **Authorization (Auth) Keys** sowie deren sichere Einbindung über Umgebungsvariablen (`GEMINI_API_KEY`) beherrschen.
-* Die **Hardware-Ressourcen des MSI Cyborg 15** (16 GB DDR5, Core 7 240H, RTX 5060) optimal für VS Code, KI-Agenten und lokale Tools einteilen.
-
-</details>
-
-<details>
-<summary><b>Kernkonzepte</b></summary>
-
-<details>
-<summary>1.1 Zwei getrennte Welten: Google AI Pro Abo vs. Gemini API</summary>
-
-```mermaid
-flowchart LR
-    subgraph Consumer ["Endanwender-Welt (gemini.google.com)"]
-        PRO["<b>Google AI Pro / Google One Abo</b><br/>• Feste Monatsgebühr<br/>• Web-Chat & Workspace-Integration<br/>• Dynamische Compute Caps (5h-Fenster)<br/>• KEIN API-Guthaben für eigenen Code"]
-    end
-
-    subgraph Developer ["Entwickler-Welt (aistudio.google.com)"]
-        API["<b>Google AI Studio & Gemini API</b><br/>• Free Tier oder Pay-as-you-go (Cloud Billing)<br/>• System Instructions & JSON-Schema-Modus<br/>• API-Keys für Python, TypeScript & Agenten"]
-    end
-```
-
-* **Compute Caps im AI Pro Abo:** Im Web-Chat steuert Google das Kontingent über rollierende Zeitfenster:
-  * **Gemini Pro:** Hohes Prioritätskontingent für komplexes Coding und große Kontexte (automatischer Fallback auf Flash ohne harten Abbruch).
-  * **Gemini Flash:** Nahezu unbegrenzter Schnellkanal für Routineaufgaben.
-  * **Deep Think / Deep Research:** Tägliches Spezialbudget für tiefe Logik- und Rechercheläufe.
-* **Google AI Studio (`aistudio.google.com`):** Der Entwickler-Playground zum Testen von System-Prompts, Temperatur (`0.0` für deterministischen Code/JSON), Structured Outputs und direktem Code-Export (*Get Code*).
-
-</details>
-
-<details>
-<summary>1.2 API-Key-Architektur: Standard Keys vs. Authorization Keys</summary>
-
-Ab Mai 2026 stellt die Gemini API aus Sicherheitsgründen von unbeschränkten Standard-Keys auf **Authorization (Auth) Keys** um:
-
-| Eigenschaft | Standard API Key | Authorization (Auth) Key (Aktueller Standard) |
-| :--- | :--- | :--- |
-| **Identität & Bindung** | Nur mit einem Google Cloud Projekt für Billing/Quota verknüpft. | Direkt an ein **Google Cloud Service Account** gebunden (feingranulare IAM-Rechte). |
-| **API-Einschränkung** | Unbeschränkte Standard-Keys werden von der Gemini API abgelehnt! | Standardmäßig strikt auf die *Generative Language API* beschränkt + automatischer Schutz bei geleakten Keys. |
-| **Abrechnungsprüfung** | Ein erfolgreicher Modell-Abruf (`/v1/models`) prüft nur die Leseberechtigung – für echte Text-/Codegenerierung muss im verknüpften AI-Studio-Projekt Kontingent (Free Tier oder aktives Cloud Billing, sonst HTTP `402`) verfügbar sein. |
-
-</details>
-
-<details>
-<summary>1.3 Sichere Konfiguration von <code>GEMINI_API_KEY</code></summary>
-
-API-Schlüssel dürfen **niemals** im Klartext in Markdown-Dokumente oder Git-Commits geschrieben werden. Das offizielle `google-genai` SDK erkennt automatisch die Umgebungsvariablen `GEMINI_API_KEY` oder `GOOGLE_API_KEY`:
-
-* **Unter Windows (PowerShell – dauerhaft für deinen Benutzer setzen):**
-  ```powershell
-  [Environment]::SetEnvironmentVariable("GEMINI_API_KEY", "DEIN_ECHTER_API_KEY", "User")
-  ```
-* **Unter Linux / macOS (in `~/.bashrc` oder `~/.zshrc`):**
-  ```bash
-  export GEMINI_API_KEY="DEIN_ECHTER_API_KEY"
-  source ~/.bashrc
-  ```
-
-</details>
-
-<details>
-<summary>1.4 Hardware-Analyse, Systemprofile &amp; Schnittstellen auf dem MSI Cyborg 15 (<code>VanstrikeCyborg</code>)</summary>
-
-| Komponente | Verifizierte Spezifikation (`VanstrikeCyborg` / `MS-15Q3`) | Relevanz für KI-, Dev- &amp; VR-Workflows |
-| :--- | :--- | :--- |
-| **Modell &amp; Firmware** | MSI Cyborg 15 B2RWFKG (`MS-15Q3`), BIOS `E15Q3IMS.110`, EC `15Q3EMS1.108`, Windows 11 Home 26H2 (`26300.9711`) | TPM 2.0 aktiv; Recovery über `F3`-Hotkey (HDI / WinPE Rescue USB). |
-| **CPU** | Intel Core 7 240H (2.50 GHz, 16 Threads) | **Hohe Reserve:** Ideal für parallele Sprachserver (LSP), Python/TS-Builds &amp; Proxys. |
-| **Dual-GPU (Optimus)** | NVIDIA GeForce RTX 5060 Laptop (8 GB GDDR7, 3328 CUDA, 55 W Max-Q Gen-5, Treiber `617.42`) + Intel Graphics (`32.0.101.5972`) | **MSHybrid ohne Hardware-MUX-Switch** (`Graphic Switch` / `Win32 SHIFT mode` = *Unsupportive*). |
-| **RAM** | **16 GB DDR5-5600** (2× 8 GB Kingston SO-DIMM) | **Engpass bei schweren VMs:** Ausbau bis max. **96 GB DDR5** über 2× SO-DIMM möglich. |
-| **Speicher &amp; I/O** | `1 × M.2 2280 NVMe` (SanDisk SN5000S 1 TB) + ext. `WD My Passport 0741`; Wi-Fi 6E AX211, Realtek GbE, `2× USB-A 10 Gbit/s`, `1× USB-C 10 Gbit/s` (DP Alt Mode + PD-In 45–100 W, optimal 65–100 W), `1× HDMI` | Stets **&gt; 100 GB frei** auf NVMe halten; für USB-C-Laden min. **65–100 W PD** nutzen. |
-| **Display- &amp; VR-Setup** | 3 aktive Displays: Intern (1080p@144 Hz) + `Samsung C27F398` (DP@72 Hz) + `Samsung U28E590` (4K via USB-C-DP) | **Achtung VIVE Hub:** Fehlercode `337` tritt auf, wenn 3 Monitore aktiv sind (Max-Monitor-Limit). |
-| **Steuerung &amp; MCP** | `MSI Center` (`Extreme Performance` / `MSI AI Engine` / `Battery Master`), `NVIDIA App` MCP auf `http://127.0.0.1:13508/mcp` (`NvAppMcpServer.exe`) | Betreut durch den globalen **`General Cyborg`** Agenten (`~/.copilot/agents/general.agent.md`). |
-
-**Best Practices für maximale Stabilität auf dem Laptop:**
-1. **Kein schweres Dauer-Docker-Desktop im Hintergrund**, wenn es nicht aktiv für ein Container-Projekt gebraucht wird (spart 2.5–4 GB RAM durch Wegfall von `vmmemWSL`; Container-Workloads laufen auf dem `SimRacer`).
-2. **Nutzung von `sbx` oder nativen Binaries** (`github-mcp-server.exe`) für Agenten-Tools.
-3. **VIVE Hub / Multi-Monitor:** Vor VR-Betrieb am Laptop (`VIVE Focus Vision` / `XR Elite`) ggf. einen externen Monitor trennen, um Fehler `337` zu vermeiden (USB/ADB-Fallback Port `5037`, Fehler `3105`).
-4. **Ausblick RAM-Upgrade:** Durch Tausch der 2× 8 GB SO-DIMMs auf **32–96 GB DDR5-5600** verschwindet auch bei parallelen lokalen Containern jedes Pagefile-Swapping.
-
-</details>
-
-</details>
-
-<details>
-<summary><b>Übungsaufgaben</b></summary>
-
-1. **Fehlercode HTTP 402:** Dein Skript kann erfolgreich alle 50 Gemini-Modelle auflisten, bricht aber beim ersten Generierungs-Request mit `HTTP 402` ab. Woran liegt das und wo prüfst du den Status?
-2. **Key-Sicherheit:** Warum funktioniert `export GEMINI_API_KEY="..."` aus einer Linux-Anleitung nicht dauerhaft für ein Windows-PowerShell-Terminal in VS Code, und wie trägst du die Variable unter Windows richtig ein?
-3. **RAM-Budget:** Berechne den RAM-Bedarf auf deinem 16-GB-Laptop, wenn Windows 11 (5.5 GB), VS Code mit Pylance (2.5 GB), Browser (2 GB) und zusätzlich eine 6-GB-VM zusammen mit WSL2 (3 GB) laufen würden. Was passiert technisch ab 16 GB?
-
-</details>
-
-<details>
-<summary><b>Weiterführende Links & Quellen</b></summary>
-
-* [Google AI Studio – API Keys verwalten](https://aistudio.google.com/apikey)
-* [Gemini API Dokumentation: API Keys & Auth Keys](https://aistudio.google.com/docs/api-keys)
-* [Gemini API Rate Limits & Billing Tiers](https://aistudio.google.com/docs/rate-limits)
-
-</details>
-
-<details>
-<summary><b>Chips & Kernaussagen</b></summary>
-
-* **AI Pro Abo $\neq$ API-Billing:** Das Web-Abo gilt für `gemini.google.com`; eigener Code in VS Code nutzt API-Keys aus dem Google AI Studio (`aistudio.google.com`).
-* **Auth Keys sind der neue Sicherheitsstandard:** Neue Gemini-Keys sind an Service Accounts gebunden und auf die Generative Language API beschränkt.
-* **Umgebungsvariable statt Hardcoding:** Das SDK liest `GEMINI_API_KEY` automatisch aus der Systemumgebung – Keys gehören niemals in Git!
-* **16 GB RAM smart einteilen:** Durch den Verzicht auf unnötige Dauer-VMs auf dem `VanstrikeCyborg` läuft VS Code inklusive Pylance, MCP-Servern und Antigravity absolut verzögerungsfrei.
+Nach der Durcharbeitung dieses Moduls kannst du:
+1. Die vier Produkt- und Zugangswege im Google-KI-Ökosystem (**Google AI Pro**, **Gemini Developer API**, **Vertex AI** mit `gen-lang-client-0668043276` / `europe-west3` sowie die **StrikerPi LAN-Bridge `/api/llm/gemini`**) klar trennen.
+2. Neue Anwendungen konsequent auf dem konsolidierten SDK (**`google-genai` `3.2.0`** in Python bzw. **`@google/genai`** in TypeScript), der **Interactions API** und der **Decisions API (`gemini-decision-1`)** aufbauen und vorab den **`geminiDocs` MCP-Server** (`https://gemini-api-docs-mcp.dev`) konsultieren.
+3. API-Key-Typen, `HTTP 402`-Fehler, den **Google ToS Audit (`26.11.2026`, `✅ KONFORM`)** sowie VS-Code-Secret-Variablen (`${input:chat.lm.secret.*}`) sicher anwenden.
+4. Das verifizierte Hardware-Profil von **`VanstrikeCyborg` (`MS-15Q3`)** inklusive **Ollama `0.40.18` Dual-GPU-Fallback**, **`C:\OllamaModels`** und **`"disable-hardware-acceleration": "true"`** einordnen.
 
 </details>
 
 ---
-*Hinweis zur Organisation:* Die erstellte Dokumentation ist am Drehlaufwerk abgelegt und mit einer kurzen Zusammenfassung von den Chips auch in den Notebooks verlinkt.
+
+<details open>
+<summary><b>Kernkonzepte</b></summary>
+
+In der industriellen Automatisierung trennt man strikt zwischen der Bedienoberfläche eines Leitsystems (HMI für menschliche Operatoren) und der Maschinen-zu-Maschinen-Schnittstelle (API/OPC UA für deterministische Abläufe). Genauso trennt das Gemini-Ökosystem zwischen Endnutzer-Abos und programmatischen Cloud-Endpunkten — ergänzt im `git-labor` durch kontrolliertes lokales Ollama-Fallback.
+
+<details>
+<summary><b>1.1 AI Pro (Abo) vs. Gemini Developer API vs. Vertex AI & StrikerPi-Bridge</b></summary>
+
+| Dimension | **Google AI Pro (Abo)** | **Gemini Developer API (`Google AI Studio`)** | **Vertex AI (`GCP`) & LAN-Bridge** |
+| :--- | :--- | :--- | :--- |
+| **Zielgruppe** | Endnutzer (Web-Chat, Workspace-Integration) | Entwickler, lokale Skripte, VS Code Extensions | Produktive Cloud-/Search-MCPs (`AI_PROVIDER=vertex`) |
+| **Authentifizierung** | Google-Account-Login (Web/App) | `GEMINI_API_KEY` / `${input:chat.lm.secret.*}` | GCP ADC (`gen-lang-client-0668043276`, `europe-west3`) |
+| **Zentrale Endpunkte** | Weboberfläche | **Interactions API** (`interactions.create`) & **Decisions API** (`gemini-decision-1`) | Vertex Endpoints + **StrikerPi `/api/llm/gemini`** (`:8080`) |
+| **SDK-Pflicht (`AGENTS.md` §2)** | *n/a* | **`google-genai` (`3.2.0`)** / **`@google/genai`** | **`google-genai`** (Vertex-Modus) / MCP `google-ai-search-mcp` |
+
+**Aktuelle SDK- & API-Regeln im Workspace (Stand `30.11.2026`):**
+- **Vorab-Dokumentation ist Pflicht:** Vor dem Schreiben von Gemini-API-Code werden zuerst die aktuellen Signaturen über den **`geminiDocs` MCP-Server** (`gemini_search_docs` / `gemini_get_doc` unter `https://gemini-api-docs-mcp.dev`) geprüft ([`.github/instructions/gemini-api.instructions.md`](../../.github/instructions/gemini-api.instructions.md)).
+- **Ausschließlich aktuelle SDKs:** Python nutzt `google-genai` (im Workspace auf **`3.2.0`** verifiziert, `from google import genai`), TypeScript/JavaScript nutzt `@google/genai` (`import { GoogleGenAI } from "@google/genai"`). Veraltete Pakete (`google-generativeai`, `@google/generative-ai`) sind in [`AGENTS.md`](../../AGENTS.md) §2 untersagt.
+- **Interactions API & Decisions API:** Neue Agenten- und Automatisierungs-Workflows bevorzugen **`client.interactions.create`** (statt Legacy-`generate_content`) sowie **`gemini-decision-1`** für kalibrierte Ja/Nein-, Auswahl- und Rubric-Entscheidungen.
+- **Modell-Familien in Konfiguration & Doku:** Aktuelle Generationen (`gemini-2.5-*`, `gemini-3.5-*`, `gemini-3.8-*`) sowie die in `AppData\Roaming\Code\User\chatLanguageModels.json` geführten Einträge (`gemini-4-argon`, `gemini-4-neon`, `gemini-4-hydrogen`).
+- **Vertex AI & StrikerPi LAN-Bridge:** Sowohl [`git-labor.code-workspace`](../../git-labor.code-workspace) als auch `.mcp.json` (`google-ai-search-mcp` mit `AI_PROVIDER=vertex`) binden das Google-Cloud-Projekt **`gen-lang-client-0668043276`** in **`europe-west3`** ein. Im lokalen Agenten-Verbund vermittelt zudem der StrikerPi-Endpunkt **`/api/llm/gemini`** (`telemetry_relay.py v2.0.0`, Port `:8080`) Cloud-Anfragen abgestimmt mit dem zentralen KI-Schalter (`ollama` / `auto` / `gemini`).
+
+</details>
+
+<details>
+<summary><b>1.2 API-Key-Typen, HTTP 402 & Google ToS Audit (26.11.2026 — ✅ KONFORM)</b></summary>
+
+Bei der Arbeit mit Google AI Studio und Vertex AI treten zwei typische Missverständnisse auf:
+1. **Standard-API-Key vs. fehlendes Billing (`HTTP 402`):** Ein bloßes Google-AI-Pro-Consumer-Abo schaltet **kein** kostenfreies Developer-API-Kontingent mit unbegrenztem Zugriff frei. Fehlen aktiviertes Cloud-Billing oder ein gültiges Projekt-Kontingent, liefern API-Clients **`HTTP 402`** bzw. Quota-Fehler.
+2. **Authentifizierung ohne ToS-Verstoß (`Google ToS Audit 26.11.2026`):**
+   - Frühere Experimente mit lokalen Wrapper-Proxys (`8317`/`8318`) wurden am `23.11.` eingestellt und am **`26.11.2026`** durch ein formales **Google ToS Audit** mit Status **`✅ KONFORM`** abgeschlossen.
+   - **Zulässige Pfade:** Entweder ein regulärer `GEMINI_API_KEY` aus Google AI Studio, GCP Application Default Credentials (ADC) für Vertex AI (`gen-lang-client-0668043276`) oder die interaktive VS-Code-Key-Abfrage.
+   - **Secret-Prompting in VS Code:** In `AppData\Roaming\Code\User\chatLanguageModels.json` werden Provider-Keys (`gemini`, `openai`) ausschließlich über die Platzhalter **`${input:chat.lm.secret.*}`** angefordert — niemals als Klartext-Tokens in `settings.json`, `mcp.json` oder Git-Repositories (`AGENTS.md` §3).
+
+</details>
+
+<details>
+<summary><b>1.3 GEMINI_API_KEY sicher verwalten & schnell testen</b></summary>
+
+Um API-Keys sauber von Quellcode und Git-Historie zu trennen, gelten im `git-labor` drei Übergabewege:
+- **Windows-Entwicklung (`VanstrikeCyborg`):** Umgebungsvariable `GEMINI_API_KEY` (Benutzerebene via PowerShell) oder VS-Code-Secret-Store (`${input:chat.lm.secret.*}`).
+- **Docker / Sandbox (`sbx`):** Übergabe per `sbx secret` bzw. `.env` im ignorierten lokalen Pfad (`.gitignore` schließt `.env` und `.env.*` aus).
+
+**Minimales Python-Testmuster (`google-genai`, Interactions API):**
+
+```python
+from google import genai
+
+# Liest automatisch $env:GEMINI_API_KEY
+client = genai.Client()
+interaction = client.interactions.create(
+    model="gemini-2.5-flash",
+    input="Prüfe kurz in einem Satz, ob die Interactions API erreichbar ist.",
+)
+print(interaction.outputs[-1].text)
+```
+
+**Minimales TypeScript-Testmuster (`@google/genai`, Interactions API):**
+
+```ts
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI();
+const interaction = await ai.interactions.create({
+  model: "gemini-2.5-flash",
+  input: "Prüfe kurz in einem Satz, ob die Interactions API erreichbar ist.",
+});
+console.log(interaction.outputs.at(-1));
+```
+
+> [!TIP]
+> Die ausführliche SDK-Referenz mit Multimodalität, Kalibrierter Entscheidung (`gemini-decision-1`) und Streaming findest du im Modul [Python & Google GenAI SDK](../03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md) sowie im [TypeScript Web-SDK Modul](../04_JS_TS_Web/03_gemini-sdk-typescript-und-web-apps.md).
+
+</details>
+
+<details>
+<summary><b>1.4 Hardware-Profil VanstrikeCyborg & Dual-GPU-Ollama-0.40.18-Fallback (30.11.2026)</b></summary>
+
+Der Hauptarbeitsplatz **`VanstrikeCyborg`** (`General Cyborg`, `@cyborg`) dient als Entwicklungs-, Steuer- und Dual-GPU-Fallback-Knoten im Verbund.
+
+| Komponente | Verifizierte Spezifikation (`VanstrikeCyborg`) | Betriebshinweis im Verbund (`30.11.2026`) |
+| :--- | :--- | :--- |
+| **Plattform / Firmware** | `MSI Cyborg 15` (`MS-15Q3`), BIOS `E15Q3IMS.110`, EC `15Q3EMS1.108` | Windows 11 Home 26H2 (Build `26300.9711`) |
+| **CPU & Arbeitsspeicher** | Intel Core 7 `240H`, `16 GB DDR5-5600` (2×8 GB Kingston) | Steuerung & IDE (`VS Code 1.146`), keine schweren 3D-Sim-Workloads |
+| **Diskrete & iGPU** | **NVIDIA RTX 5060 Laptop (`8 GB` @ `55 W`, Treiber `617.42`)** + Intel Graphics (`32.0.101.5972`) | `User\settings.json`: `"disable-hardware-acceleration": "true"`, `"terminal.integrated.gpuAcceleration": "off"` |
+| **Massenspeicher** | **SanDisk `SN5000S 1 TB` NVMe** + WD `My Passport 0741` (extern) | Seit `29.11.`: lokale Ollama-Modelle auf NVMe **`C:\OllamaModels`** (`21,943 GB` @ `75,1 MB/s`) |
+| **Netzwerk & Displays** | Wi-Fi 6E `AX211`, Realtek GbE, USB-C PD (`45–100 W`), 3 Displays | NetBird-Overlay-IP **`100.95.101.63`**; historische VIVE-Hub-Fehler `337`/`3105` -> VR läuft strikt auf `SimRacer` |
+| **MCP-Steuerung** | `nvidia-app` (`127.0.0.1:13508/mcp`) & `geminiDocs` | `nvidia-app` in `.mcp.json` / `.copilot` mit `"tools": []` budgetschonend gedrosselt |
+
+**Dual-GPU-Fallback mit Ollama `0.40.18` (`Ollama-Server-Cyborg`):**
+- Nach dem Fix von Ollama `0.40.18` und dem Umzug nach `C:\OllamaModels` bedient `VanstrikeCyborg` (`http://127.0.0.1:11434`) lokale Tasks sowie den Fallback, sobald `SimRacer` seine RTX 5070 Ti für **SteamVR (`OPENVR`)** oder aktive Live-Rennen benötigt:
+  - **`qwen3.5:4b`** — belegt **`4.855 MiB`** VRAM (`ollama.thinkingLevels: {"qwen3.5:4b": false}` verhindert unnötigen Reasoning-Overhead bei `32K`-Kontext).
+  - **`gemma4:e4b`** — belegt **`5.551 MiB`** VRAM und ist in [`git-labor.code-workspace`](../../git-labor.code-workspace) als `"inlineChat.defaultModel": "gemma4:e4b (ollama-models)"` gesetzt.
+- **`ollama_router.py` (`gpu_routing_plan.json`):** Wählt dynamisch zwischen `SimRacer` (`qwen3.5:9b`, `5.622 MiB`, `num_ctx=16384`, `OLLAMA_KEEP_ALIVE="-1"` — selbst im **Host-4K-Replay bei `119,98 FPS`** stabil), `VanstrikeCyborg` (`qwen3.5:4b`/`gemma4:e4b`) und der Cloud-Brücke `/api/llm/gemini`.
+
+</details>
+
+</details>
+
+---
+
+<details>
+<summary><b>Übungsaufgaben</b></summary>
+
+1. **ToS- & Secret-Check:** Überprüfe deinen Workspace mit `rg` (nur lesend), dass keine hartcodierten API-Keys existieren, sondern ausschließlich Umgebungsvariablen (`GEMINI_API_KEY`) oder `${input:chat.lm.secret.*}` referenziert werden.
+2. **Interactions & `geminiDocs` testen:** Stelle sicher, dass `$env:GEMINI_API_KEY` nur in der aktuellen PowerShell-Session (oder User-Env) gesetzt ist, lies über den `geminiDocs` MCP-Server die Parameter von `client.interactions.create` nach und führe das Python-Snippet aus Abschnitt 1.3 mit `uv run python` aus.
+3. **Dual-GPU-Fallback & Cyborg-VRAM prüfen:** Vergleiche die lokal auf `VanstrikeCyborg` (`127.0.0.1:11434/api/ps`) geladenen Modelle (`qwen3.5:4b` mit `4.855 MiB` / `gemma4:e4b` mit `5.551 MiB`) mit `SimRacer` (`192.168.178.68:11434/api/ps`) und prüfe per `nvidia-smi`, wie viel Speicher auf der `8 GB` RTX 5060 frei bleibt.
+4. **Vertex AI & LAN-Bridge abgrenzen:** Erkläre in zwei Sätzen, warum `google-ai-search-mcp` in `.mcp.json` auf `AI_PROVIDER=vertex` (`gen-lang-client-0668043276`, `europe-west3`) konfiguriert ist, während allgemeine Verbund-Agenten über `/api/llm/gemini` bzw. `ollama_router.py` schalten.
+
+</details>
+
+---
+
+<details>
+<summary><b>Weiterführende Links & Quellen</b></summary>
+
+- **Vorheriges & nächstes Modul:** [Modul 2.3: MCP-Server, Ollama (:11434) & Ports](./03_mcp-server-localhost-proxy-und-ports.md) | [Modul 2.5: 5-Knoten-Verbund, 7-Rollen-Registry & Parity](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
+- **Workspace-Regeln & SDK-Vertiefung:** [`AGENTS.md`](../../AGENTS.md) | [`.github/instructions/gemini-api.instructions.md`](../../.github/instructions/gemini-api.instructions.md) | [`git-labor.code-workspace`](../../git-labor.code-workspace) | [Python GenAI SDK & Interactions API](../03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md)
+- **System-Changelogs:** [Änderungen 26.11.2026 (ToS Audit & Ollama 0.40.18)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md) | [Änderungen 27.11.2026 (Dual-GPU Router)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-27.md) | [Änderungen 29.11.2026 (`C:\OllamaModels` NVMe)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md) | [Änderungen 30.11.2026 (`KEEP_ALIVE=-1` & Host-4K)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md)
+- **Externe Dokumentation:** [Google AI Studio](https://aistudio.google.com/) | [Gemini API Docs Index (`llms.txt`)](https://aistudio.google.com/docs/llms.txt) | [Vertex AI Dokumentation](https://cloud.google.com/vertex-ai/docs)
+
+</details>
+
+---
+
+<details>
+<summary><b>Chips & Kernaussagen</b></summary>
+
+- `google-genai 3.2.0` & `@google/genai`: Einzig zulässige SDKs im Workspace; Pflicht zur `Interactions API` und `Decisions API` (`gemini-decision-1`) nach vorherigem `geminiDocs`-Check.
+- `Vertex & LAN-Bridge`: `.mcp.json` (`google-ai-search-mcp`) nutzt GCP-Projekt `gen-lang-client-0668043276` (`europe-west3`); StrikerPi stellt `/api/llm/gemini` bereit.
+- `Google ToS Audit`: Seit `26.11.2026` auf **`✅ KONFORM`**; Provider-Keys nur via `GEMINI_API_KEY`, ADC oder `${input:chat.lm.secret.*}`.
+- `VanstrikeCyborg (MS-15Q3)`: Core 7 `240H`, RTX 5060 `8 GB` (`617.42`), `16 GB DDR5-5600`, `SN5000S 1 TB` (`C:\OllamaModels`), NetBird `100.95.101.63`.
+- `Ollama 0.40.18 Fallback`: Lokal `qwen3.5:4b` (`4.855 MiB`, `thinkingLevels: false`) & `gemma4:e4b` (`5.551 MiB`, `inlineChat.defaultModel`) bei `32K`-Kontext plus `disable-hardware-acceleration: true`.
+
+</details>
+
+---
+
+> 📝 **Hinweis zur Nutzung:** `Doku-Navigation` und `Kernkonzepte` starten aufgeklappt (`<details open>`); alle Subklappbereiche und die übrigen Abschnitte bleiben standardmäßig eingeklappt und sind um `2` Tabulatorsprünge eingerückt. Aktualisierungsstand: **30.11.2026**.
 
 <!-- DOKU-MINIMAP-START -->
 <style>
@@ -188,7 +227,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md">Letztstand 30.11.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="../01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -207,7 +246,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../02_VSCode_Env/02_git-github-und-multi-root-workspaces.md">02 • Git, GitHub Workflow &amp; Multi-Root Workspaces</a> <a class="doku-arch-badge" href="../../git-labor.code-workspace">Workspace</a></li>
 <li>├─ <a href="../02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md">03 • MCP-Server, Ollama (:11434) &amp; Ports (Archiv: Proxy)</a> <a class="doku-arch-badge" href="../../.vscode/mcp.json">mcp.json</a></li>
 <li>├─ <a href="../02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md">04 • Gemini Ökosystem, Google AI Studio &amp; API-Keys</a></li>
-<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, Parity &amp; Parallel-Limits</a></li>
+<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, 7-Rollen-Registry &amp; Parity</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r3">
@@ -215,7 +254,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <ul class="doku-arch-lines">
 <li>├─ <a href="../03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md">01 • Python Setup: uv, .venv, Pylance &amp; Notebooks</a> <a class="doku-arch-badge" href="../../notebook-agent-environments/agent_demo.ipynb">.ipynb</a></li>
 <li>├─ <a href="../03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md">02 • Google GenAI SDK (google-genai) &amp; Interactions API</a></li>
-<li>└─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>├─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>└─ <a href="../03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md">04 • Python-Labor &amp; Skript-Architektur</a> <a class="doku-arch-badge" href="../../labs/03_python/README.md">Lab 03</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r4">
@@ -234,9 +274,9 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">03 • Agenten ausrüsten: Skills &amp; MCP-Tools</a> <a class="doku-arch-badge" href="../../.agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></li>
 <li>├─ <a href="../05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
-<li>├─ <a href="../05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">06 • Multi-Workspace Netzwerk &amp; 7-Rollen-Verbund</a></li>
-<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Stand 28.11. (Labs 06/07, Cleanup &amp; KN5-Fix)</a></li>
-<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11. (Sandbox step0–3, Doku-API &amp; Terminals)</a></li>
+<li>├─ <a href="../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T6</a></li>
+<li>├─ <a href="../05_Agents/ANALYSE_LOGFILES_UND_DOKU_ABGLEICH_2026-11-29.md">Forensik 29.11. (L1–L8 &amp; Q1–Q6)</a></li>
+<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md">Letztstand 30.11. (T1–T6, Host-4K &amp; Dedup)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">

@@ -3,7 +3,7 @@
 > **Datum:** 26.11.2026 *(Dual-GPU Ollama-Fallback, KI-Schaltweiche &amp; 7-Rollen-Registry LIVE auf StrikerPi)*
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ 05 • Schnittstelle, Terminals & XOR-Mutex](./05_workspace-schnittstelle-simracer-und-agenten-terminals.md) · **Nächstes:** [Letztstand 26.11. (Dual-GPU Ollama &amp; Pitwall GPU-Modelle) ➡️](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md)
@@ -29,6 +29,9 @@
 </details>
 <!-- DOKU-SUBNAV-END -->
 
+> [!NOTE]
+> **Historischer Zwischenstand (26.11.2026):** Dieses Dokument hält den Ausbaustand vom `26.11.2026` fest (inklusive des damaligen `:8317`-Hub-Hinweises). Der aktuelle Live-Stand vom `02.12.2026` (`antigravity.serverPort: 0`, 50/50 Dual-GPU, `T1`–`T7`, Cyborg `.145` Failover &amp; ausgegliederte AC-Doku) wird in [02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md](../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md) und [06_agentenverbund-kommunikation-und-testlaeufe.md](./06_agentenverbund-kommunikation-und-testlaeufe.md) gepflegt.
+
 <details>
 <summary><b>Lernziele</b></summary>
 
@@ -40,7 +43,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>
@@ -306,6 +309,11 @@ Da der Fahrer im Renncockpit eine geschlossene VR-Brille trägt, kann er das phy
 - **Modell:** `de-DE-SeraphinaMultilingualNeural` (integriert in `sarah_voice.py`).
 - **Phonetische Optimierung:** Mehrsprachige Aussprache für fehlerfreie Artikulation englischer SimRacing- und Ingenieurbegriffe (*Apex*, *Delta*, *Trail-Braking*, *Stint*, *Box-Box*, *Pit-Limiter*, *Throttle-Trace*).
 - **Audio-Backend:** PipeWire / WirePlumber (`wpctl`, Sink: Speaker/Headphones, Source: Digital Mic).
+
+> **Verifizierter Ist-Stand (`01.12.2026`):**
+> * **Archibald Pitwall-Direktgespräch (LIVE):** Über [`sarah_chat.py`](../../../assetto-corsa-content/ac-sandbox/shared/telemetry/sarah_chat.py) (`chat` in `start_sarah_terminal.sh`) läuft auf Archibald ein direktes Zwei-Wege-Gespräch mit Qwen oder Gemini — standardmäßig im kontinuierlichen Freisprech-Modus **`pitwall_vad`** (`parecord` + Energie-VAD + `voxtype small` DE + Half-Duplex Echo-Guard, ohne Push-to-Talk), jederzeit live umschaltbar über den StrikerPi-Pitwall-Switch (`:8080` &rarr; `UDP :9996`) zwischen `Pitwall Direkt (VAD)`, `VR Lenkrad-PTT` und `Text / F9`.
+> * **VR-Audio-Ausgang (`:8092`, teilweise bereit):** `sarah_voice.py` &rarr; `simracer_vr_radio_bridge.py` (`winmm_mci`) und Firewall sind eingerichtet, allerdings fehlt derzeit der Watchdog-Autostart in `rig-hub.ps1` (Port `:8092` startet nur manuell).
+> * **VR-Mikrofon-Rückkanal (noch offen):** Der Inbound-Audiostream vom `Microphone (VIVE Virtual Audio Device)` über Fanatec-Lenkrad-PTT zu `@sarah` ist im SimRacer-Code noch nicht implementiert (`vr_ptt_*.json`-Inbox-Empfang auf Archibald vorbereitet). Details siehe [SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md) und [VR-Audio-Checkliste](../07_VR_Engineering/02_vr-audio-und-sarah-boxenfunk-checkliste.md).
 
 #### 3. Basisbetrieb, Screensaver- &amp; WoWLAN-/Sleep-Steuerung
 - **Basisbetrieb ohne Auto-Suspend:** `/etc/systemd/logind.conf.d/disable-sleep.conf` (`HandleLidSwitch=ignore`, `IdleAction=ignore`) und `~/.config/omarchy/shell.json` (`screensaver: 150`, `lock: 300`) aktivieren im Leerlauf den Bildschirmschoner ohne automatischen Standby.

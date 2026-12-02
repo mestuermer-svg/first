@@ -3,7 +3,7 @@
 > **Datum:** 28.11.2026 *(Letztstand nach Nutzer-Freigabe & Verifikation gegen SimRacer)*
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ Stand 27.11.](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-27.md) · **Nachfolger:** [➡️ Letztstand 29.11.](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md)
@@ -29,7 +29,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

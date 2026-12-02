@@ -3,7 +3,7 @@
 > **Datum:** 07.11.2026
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (04 JS/TS Web)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 04 JS/TS Web](./README.md) · **Vorheriges:** [⬅️ 01 • HTML5, CSS3 & DOM-Manipulation Grundlagen](./01_html-css-und-dom-grundlagen.md) · **Nächstes:** [03 • Google GenAI SDK (@google/genai) für Web-Apps ➡️](./03_gemini-sdk-typescript-und-web-apps.md)
@@ -27,7 +27,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

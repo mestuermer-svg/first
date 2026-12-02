@@ -5,7 +5,7 @@
 # 02 – Linux Systemadministration, Speicherverwaltung & System-Interna
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (01 Linux & Bash)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 01 Linux & Bash](./README.md) · **Vorheriges:** [⬅️ 01 • Bash CLI, Text-Tools, Streams & Expansions](./01_bash-grundlagen-und-skripting.md) · **Nächstes:** [03 • Arch Linux, Omarchy, Remote-SSH & Nginx ➡️](./03_arch-linux-omarchy-und-remote-ssh.md)
@@ -34,7 +34,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

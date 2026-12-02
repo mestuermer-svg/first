@@ -309,3 +309,299 @@ details.doku-minimap[open] {
   padding: 3px 10px;
   font-size: 11px;
 }
+
+/* ============================================================================
+   Globale farbige Markdown-Gestaltung & 2-Tab-Einrueckung (git-labor)
+   Aktiv fuer alle .md-Dateien ueber markdown.styles (Stand: 30.11.2026)
+   ============================================================================ */
+body:not(.vscode-light):not(.vscode-high-contrast-light) {
+  color: #e2e8f0;
+  line-height: 1.65;
+}
+
+body.vscode-light,
+body.vscode-high-contrast-light {
+  color: #0f172a;
+  line-height: 1.65;
+}
+
+/* Ueberschriften mit farblichen Akzenten */
+body:not(.vscode-light):not(.vscode-high-contrast-light) h1 {
+  color: #7dd3fc;
+  border-left: 5px solid #38bdf8;
+  border-bottom: 2px solid rgba(56, 189, 248, 0.42);
+  padding: 6px 0 8px 14px;
+  margin-top: 18px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.16), transparent 85%);
+  border-radius: 0 8px 0 0;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) h2 {
+  color: #93c5fd;
+  border-left: 4px solid #3b82f6;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.28);
+  padding: 3px 0 5px 11px;
+  margin-top: 20px;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) h3 {
+  color: #6ee7b7;
+  border-bottom: 1px dashed rgba(52, 211, 153, 0.3);
+  padding-bottom: 3px;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) h4 {
+  color: #fcd34d;
+}
+
+body.vscode-light h1,
+body.vscode-high-contrast-light h1 {
+  color: #0369a1;
+  border-left: 5px solid #0284c7;
+  border-bottom: 2px solid rgba(2, 132, 199, 0.35);
+  padding: 6px 0 8px 14px;
+}
+
+body.vscode-light h2,
+body.vscode-high-contrast-light h2 {
+  color: #1d4ed8;
+  border-left: 4px solid #2563eb;
+  padding-left: 11px;
+}
+
+body.vscode-light h3,
+body.vscode-high-contrast-light h3 { color: #047857; }
+body.vscode-light h4,
+body.vscode-high-contrast-light h4 { color: #b45309; }
+
+/* Fliesstext, Hervorhebungen, Listen & Links */
+body:not(.vscode-light):not(.vscode-high-contrast-light) p,
+body:not(.vscode-light):not(.vscode-high-contrast-light) li {
+  color: #dbe4f0;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) strong,
+body:not(.vscode-light):not(.vscode-high-contrast-light) b {
+  color: #fde68a;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) em,
+body:not(.vscode-light):not(.vscode-high-contrast-light) i {
+  color: #d8b4fe;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) a:not(.doku-arch-badge):not(.doku-arch-card-head):not(.doku-arch-row) {
+  color: #60a5fa;
+  text-decoration-color: rgba(96, 165, 250, 0.45);
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) a:not(.doku-arch-badge):not(.doku-arch-card-head):not(.doku-arch-row):hover {
+  color: #bae6fd;
+  text-decoration-color: #bae6fd;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) ul > li::marker,
+body:not(.vscode-light):not(.vscode-high-contrast-light) ol > li::marker {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+/* Inline-Code & Codebloecke */
+body:not(.vscode-light):not(.vscode-high-contrast-light) :not(pre) > code {
+  color: #7dd3fc;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) pre {
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(59, 130, 246, 0.32);
+  border-left: 3px solid #6366f1;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+/* Zitate & GitHub-Alerts */
+body:not(.vscode-light):not(.vscode-high-contrast-light) blockquote {
+  background: rgba(30, 41, 59, 0.58);
+  border-left: 4px solid #38bdf8;
+  border-radius: 0 8px 8px 0;
+  padding: 8px 14px;
+  color: #cbd5e1;
+  margin: 12px 0;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) .markdown-alert-note { border-left-color: #3b82f6; background: rgba(37, 99, 235, 0.12); border-radius: 0 8px 8px 0; }
+body:not(.vscode-light):not(.vscode-high-contrast-light) .markdown-alert-tip { border-left-color: #22c55e; background: rgba(34, 197, 94, 0.12); border-radius: 0 8px 8px 0; }
+body:not(.vscode-light):not(.vscode-high-contrast-light) .markdown-alert-important { border-left-color: #a855f7; background: rgba(168, 85, 247, 0.12); border-radius: 0 8px 8px 0; }
+body:not(.vscode-light):not(.vscode-high-contrast-light) .markdown-alert-warning { border-left-color: #eab308; background: rgba(234, 179, 8, 0.12); border-radius: 0 8px 8px 0; }
+body:not(.vscode-light):not(.vscode-high-contrast-light) .markdown-alert-caution { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.12); border-radius: 0 8px 8px 0; }
+
+/* Tabellen */
+body:not(.vscode-light):not(.vscode-high-contrast-light) table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) th {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.34), rgba(30, 41, 59, 0.94));
+  color: #93c5fd;
+  border-bottom: 2px solid rgba(96, 165, 250, 0.45);
+  padding: 8px 12px;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) td {
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 7px 12px;
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) tbody tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.38);
+}
+
+body:not(.vscode-light):not(.vscode-high-contrast-light) tbody tr:hover {
+  background: rgba(59, 130, 246, 0.14);
+}
+
+/* Trennlinien */
+body:not(.vscode-light):not(.vscode-high-contrast-light) hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.55), rgba(168, 85, 247, 0.45), transparent);
+  margin: 18px 0;
+}
+
+/* Klappbereiche (<details> / <summary>) & 2-Tab-Einrueckung fuer Subklappen */
+details:not(.doku-minimap) {
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  border-left: 4px solid #3b82f6;
+  border-radius: 10px;
+  padding: 8px 14px;
+  margin: 12px 0;
+}
+
+details:not(.doku-minimap) > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #93c5fd;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.22), rgba(30, 41, 59, 0.68));
+  padding: 6px 10px;
+  margin: -4px -8px 4px -8px;
+  border-radius: 6px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+details:not(.doku-minimap) > summary:hover {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.36), rgba(30, 41, 59, 0.85));
+  color: #dbeafe;
+}
+
+details:not(.doku-minimap)[open] > summary {
+  color: #7dd3fc;
+  border-bottom: 1px dashed rgba(96, 165, 250, 0.32);
+  margin-bottom: 10px;
+}
+
+details:not(.doku-minimap) > summary b,
+details:not(.doku-minimap) > summary strong,
+details:not(.doku-minimap) > summary code {
+  color: inherit;
+}
+
+/* Listen & strukturierte Rubrik-Inhaltsangaben innerhalb von <details> */
+details:not(.doku-minimap) > ul {
+  margin: 0.45rem 0 0.65rem 0;
+  padding-left: 2.6rem;
+}
+
+details:not(.doku-minimap) > ul > li {
+  margin-bottom: 0.55rem;
+}
+
+details:not(.doku-minimap) > ul > li > p:first-child {
+  margin: 0 0 0.25rem 0;
+}
+
+details:not(.doku-minimap) > ul > li > p + p {
+  margin: 0.3rem 0 0.95rem 2.4rem;
+  padding: 0.2rem 0 0.2rem 0.9rem;
+  border-left: 2px solid rgba(96, 165, 250, 0.42);
+  color: #cbd5e1;
+}
+
+details:not(.doku-minimap) > ul > li > ul {
+  margin: 0.3rem 0 0.75rem 2.4rem;
+  padding-left: 1.15rem;
+  border-left: 2px solid rgba(168, 85, 247, 0.38);
+}
+
+body.vscode-light details:not(.doku-minimap) > ul > li > p + p,
+body.vscode-high-contrast-light details:not(.doku-minimap) > ul > li > p + p {
+  color: #334155;
+  border-left-color: rgba(37, 99, 235, 0.4);
+}
+
+/* Subklappbereiche (Ebene 2+): exakt 2 Tabulatorspruenge (4rem / ~8ch) eingerueckt */
+details:not(.doku-minimap) details:not(.doku-minimap) {
+  margin: 10px 0 10px 4rem;
+  background: rgba(30, 41, 59, 0.56);
+  border: 1px solid rgba(168, 85, 247, 0.34);
+  border-left: 4px solid #a855f7;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+details:not(.doku-minimap) details:not(.doku-minimap) > summary {
+  color: #d8b4fe;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), rgba(30, 41, 59, 0.62));
+}
+
+details:not(.doku-minimap) details:not(.doku-minimap) > summary:hover {
+  color: #f3e8ff;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.34), rgba(30, 41, 59, 0.8));
+}
+
+details:not(.doku-minimap) details:not(.doku-minimap)[open] > summary {
+  color: #e9d5ff;
+  border-bottom: 1px dashed rgba(168, 85, 247, 0.34);
+}
+
+/* Ebene 3 falls weitere Verschachtelung existiert: erneut 2 Tabulatorspruenge */
+details:not(.doku-minimap) details:not(.doku-minimap) details:not(.doku-minimap) {
+  margin-left: 4rem;
+  border-color: rgba(6, 182, 212, 0.38);
+  border-left-color: #06b6d4;
+}
+
+details:not(.doku-minimap) details:not(.doku-minimap) details:not(.doku-minimap) > summary {
+  color: #67e8f9;
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.2), rgba(30, 41, 59, 0.62));
+}
+
+body.vscode-light details:not(.doku-minimap) {
+  background: rgba(241, 245, 249, 0.72);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+body.vscode-light details:not(.doku-minimap) > summary {
+  color: #1e40af;
+  background: rgba(219, 234, 254, 0.75);
+}
+
+body.vscode-light details:not(.doku-minimap) details:not(.doku-minimap) {
+  border-left-color: #7c3aed;
+}
+
+body.vscode-light details:not(.doku-minimap) details:not(.doku-minimap) > summary {
+  color: #6d28d9;
+  background: rgba(237, 233, 254, 0.75);
+}
+

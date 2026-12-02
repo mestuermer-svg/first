@@ -5,7 +5,7 @@
 # Hisense-TV Display- & Text-Schärfe-Optimierung (SimRacer `192.168.178.68`)
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ Letztstand 25.11. (Architektur v5, Toolbox & Pitwall v2.1)](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md) · **Nächstes:** [Stand 24.11. (Parity, Qwen 3.5 & Nacharbeiten) ➡️](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-24.md)
@@ -42,7 +42,7 @@ Nach dem Durcharbeiten dieser Referenz kannst du:
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>
@@ -114,9 +114,9 @@ Da NVIDIA-Control-Panel-HDMI-Chroma-Parameter und geräteinterne TV-Bildmodi nic
 <summary><b>Weiterführende Links &amp; Quellen</b></summary>
 
 - **Architekturprotokoll (25.11.2026):** [`SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md`](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md)
-- **Leitstand-DocHandoff (Maschinenbeleg):** [`handoff_task_20261125_052359_3ndb.md`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_task_20261125_052359_3ndb.md) · [`handoff_task_20261125_052359_3ndb.json`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_task_20261125_052359_3ndb.json)
-- **Ausführendes Tool:** [`rig_display_tuner.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/rig_display_tuner.py)
-- **Registry-Backup auf SimRacer:** [`display_backup_20261125_052402.json`](file:///192.168.178.68/ac-sandbox/shared/agents/rig/backups/display_backup_20261125_052402.json)
+- **Leitstand-DocHandoff (Maschinenbeleg):** [`handoff_task_20261125_052359_3ndb.md`](file://192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_task_20261125_052359_3ndb.md) · [`handoff_task_20261125_052359_3ndb.json`](file://192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_task_20261125_052359_3ndb.json)
+- **Ausführendes Tool:** [`rig_display_tuner.py`](file://192.168.178.68/ac-sandbox/shared/scripts/rig_display_tuner.py)
+- **Registry-Backup auf SimRacer:** [`display_backup_20261125_052402.json`](file://192.168.178.68/ac-sandbox/shared/agents/rig/backups/display_backup_20261125_052402.json)
 
 </details>
 

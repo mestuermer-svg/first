@@ -1,9 +1,9 @@
-> **Thema:** Git, GitHub & Multi-Root-Workspaces in VS Code – Der 4-Stufen-Workflow & Best Practices
+> **Thema:** Git, GitHub & Multi-Root-Workspaces in VS Code – Der 4-Stufen-Workflow, `.gitignore` & 5-Repo-Setup
 > **Autor:** Michael Stürmer
-> **Datum:** 07.11.2026
+> **Datum:** 30.11.2026 *(Aktualisiert: 5-Repo-Workspace, bereinigte `10+10`-Tasks, realer `.gitignore`-Schutz & Bare-Git StrikerPi)*
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (02 VS Code & MCP)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 02 VS Code & MCP](./README.md) · **Vorheriges:** [⬅️ 01 • VS Code Architektur, Sprachserver (LSP) & Remote](./01_vscode-architektur-lsp-und-remote.md) · **Nächstes:** [03 • MCP-Server, Ollama (:11434) & Ports (Archiv: Proxy) ➡️](./03_mcp-server-localhost-proxy-und-ports.md)
@@ -13,7 +13,7 @@
 - 👉 **[02 • Git, GitHub Workflow & Multi-Root Workspaces](./02_git-github-und-multi-root-workspaces.md)** *(aktuell)* · `Workspace`
 - [03 • MCP-Server, Ollama (:11434) & Ports (Archiv: Proxy)](./03_mcp-server-localhost-proxy-und-ports.md) · `mcp.json`
 - [04 • Gemini Ökosystem, Google AI Studio & API-Keys](./04_gemini-oekosystem-ai-studio-und-api-keys.md)
-- [05 • 5-Knoten-Verbund, Parity & Parallel-Limits](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
+- [05 • 5-Knoten-Verbund, 7-Rollen-Registry & Parity](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
 
 **Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🏎️ 06 AC KN5 Modding](../06_AC_KN5_Modding/README.md) · [🥽 07 VR Engineering](../07_VR_Engineering/README.md)
 
@@ -23,71 +23,90 @@
 <details>
 <summary><b>Lernziele</b></summary>
 
-* Den **4-Stufen-Workflow von Git** (Working Directory $\rightarrow$ Staging $\rightarrow$ Lokaler Commit $\rightarrow$ GitHub Remote Sync) sicher über die VS Code Oberfläche (`Strg + Shift + G`) und die Shell beherrschen.
-* Die physische Speicherung im versteckten **`.git`-Ordner** verstehen und große Binärdateien oder Geheimnisse konsequent per **`.gitignore`** schützen.
-* Einen **Multi-Root-Workspace (`.code-workspace`)** sauber konfigurieren und den Unterschied zu **GitHub Codespaces** kennen.
-* Unfertige Arbeitsstände mit **`git stash`** verlustfrei zwischenspeichern, um unterbrechungsfrei Branches zu wechseln oder Pull-Konflikte zu vermeiden.
-* Die **gängigsten Git-Funktionen** (Branching mit `switch`, Merging, Rebase, `diff`, `restore`, `reset` vs. `revert`) sicher und zielgerichtet einsetzen.
-* Den industriellen **Feature-Branch-Workflow** (GitHub Flow) verstehen und **Merge-Konflikte** im visuellen 3-Way-Editor von VS Code souverän auflösen.
+* Den **4-Stufen-Workflow von Git** (Working Directory $\rightarrow$ Staging $\rightarrow$ Lokaler Commit $\rightarrow$ GitHub / StrikerPi Bare-Git Remote Sync) sicher über die VS Code Oberfläche (`Strg + Shift + G`) und die Shell beherrschen.
+* Die physische Speicherung im versteckten **`.git`-Ordner** verstehen und große Binärdateien (`.kn5`, `.bank`, `.dds`, `.exe`), Runtime-Caches und Geheimnisse konsequent per **`.gitignore`** schützen.
+* Den **5-Repo Multi-Root-Workspace (`git-labor.code-workspace`)** inklusive seiner bereinigten **`10+10`-Task-Architektur**, Einstellungs-Hierarchie (`applyToAllProfiles`) und dem Unterschied zu **GitHub Codespaces** sicher konfigurieren.
+* Unfertige Arbeitsstände mit **`git stash`** verlustfrei zwischenspeichern, die **gängigsten Git-Funktionen** (`switch`, `diff`, `restore`, `reset` vs. `revert`) anwenden und **Merge-Konflikte** im visuellen 3-Way-Editor von VS Code auflösen.
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>
 <summary>1.1 Das Grundprinzip: Die 4 Stufen deiner Dateien in Git</summary>
 
-Ähnlich wie in der Automatisierungstechnik (Offline-Projekt auf dem Programmiergerät vs. Online-Stand auf der Steuerung) trennt Git lokale Arbeitsschritte strikt vom Cloud-Server:
+Ähnlich wie in der Automatisierungstechnik (Offline-Projekt auf dem Programmiergerät vs. Online-Stand auf der Steuerung) trennt Git lokale Arbeitsschritte strikt vom Cloud- bzw. Bare-Git-Server:
 
 ```mermaid
 flowchart LR
-    A["1. Arbeitsbereich<br/>(Working Directory)<br/><i>Normale Dateien (Strg+S)</i>"] -->|"+ Stage"<br/>(git add)| B["2. Warenkorb<br/>(Staged Changes)<br/><i>Auswahl für Paket</i>"]
-    B -->|"Commit (Strg+Enter)"<br/>(git commit)| C["3. Lokales Archiv (.git)<br/><i>Versioniert auf deiner SSD</i>"]
-    C -->|"Sync Changes"<br/>(git pull & push)| D["4. GitHub Cloud<br/>(Remote origin/main)<br/><i>Online gesichert</i>"]
+    A["1. Arbeitsbereich (Working Directory): Normale Dateien (Strg+S)"] -->|"+ Stage (git add)"| B["2. Warenkorb (Staged Changes): Auswahl für Paket"]
+    B -->|"Commit (Strg+Enter / git commit)"| C["3. Lokales Archiv (.git): Versioniert auf deiner SSD"]
+    C -->|"Sync Changes (git pull & push)"| D["4. GitHub / StrikerPi Bare-Git: Online gesichert"]
 ```
 
 1. **Stufe 1 – Arbeitsverzeichnis (*Working Directory*):** Du bearbeitest und speicherst Dateien mit `Strg + S`. Es existiert noch kein Git-Schnappschuss.
 2. **Stufe 2 – Bereitstellungsbereich (*Staging Area*):** Mit Klick auf **`+`** (oder `git add`) wählst du aus, welche Änderungen in den nächsten Commit gehören.
-3. **Stufe 3 – Lokales Repository (`.git`):** Mit einer klaren Nachricht (z. B. `docs: Linux-Kapitel ergänzt`) und **`Strg + Enter`** wird ein Prüfsummen-gesicherter Snapshot lokal auf deiner SSD gespeichert.
-4. **Stufe 4 – Remote-Synchronisation (*Push / Pull*):** Erst **Sync Changes** überträgt die lokalen Commits zu GitHub (`origin/main`).
+3. **Stufe 3 – Lokales Repository (`.git`):** Mit einer klaren Nachricht (z. B. `docs: VS-Code-Kapitel aktualisiert`) und **`Strg + Enter`** wird ein Prüfsummen-gesicherter Snapshot lokal auf deiner SSD gespeichert.
+4. **Stufe 4 – Remote-Synchronisation (*Push / Pull*):** Erst **Sync Changes** überträgt die lokalen Commits zu GitHub (`origin/main`) bzw. in `5_StrikerPi-Hub` an das Bare-Git-Repository `/srv/git/simrig.git` auf dem StrikerPi.
 
 </details>
 
 <details>
-<summary>1.2 Physische Speicherorte: Klartext vs. <code>.git</code>-Datenbank</summary>
+<summary>1.2 Physische Speicherorte: Klartext vs. <code>.git</code>-Datenbank &amp; <code>.gitignore</code>-Schutz</summary>
 
 * **Sichtbarer Projektordner:** Alle Arbeitsdateien (`.md`, `.py`, `.ts`, `.json`) liegen unverschlüsselt im Klartext auf deiner Festplatte.
 * **Versteckter Ordner `.git\objects`:** Hier speichert Git alle historischen Versionen komprimiert und mit SHA-Prüfsummen (*Blobs*, *Trees*, *Packfiles*).
 * **Goldene Regel (100-MB-Limit & `.gitignore`):**
-  GitHub lehnt Uploads ab, sobald eine einzelne Datei größer als **100 MB** ist (z. B. `.exe`-Installer, `.mp4`-Videos oder große Disk-Images). Zudem können riesige Binärdateien das lokale `.git/objects/pack`-Archiv aufblähen oder beschädigen.
-  Solche Pfade gehören zwingend in die Datei **`.gitignore`**:
+  GitHub lehnt Uploads ab, sobald eine einzelne Datei größer als **100 MB** ist (z. B. `.kn5`-3D-Modelle, `.img`-VM-Images oder Installer). Zudem würden Electron-/VS-Code-Caches oder Python-`.venv`-Ordner das Repo unnötig aufblähen. Die produktive [`.gitignore`](../../.gitignore) schließt daher gezielt aus:
   ```gitignore
-  # Geheimnisse & lokale Umgebungen niemals hochladen!
-  .env
+  # Python & Node Umgebungen
   .venv/
+  __pycache__/
   node_modules/
 
-  # Große Binärdateien & Installer ausschließen
-  *.exe
-  *.zip
+  # VS Code, Electron & MCP Runtime Caches
+  Cache/
+  Code Cache/
+  agentPlugins/
+  agentSessionData/
+  **/.vscode/gemini-mcp/
+
+  # Schwere VM-Images, Installer & AC-Binärdateien (GitHub 100-MB-Schutz)
+  ac-sandbox/storage/
   *.img
-  Apps und Treiber/
-  Tool-Box/
+  *.iso
+  *.qcow2
+  *.kn5
+  *.bank
+  *.dds
+  *.acd
+  *.exe
+  !ac-sandbox/shared/cm-github-sync/07_Content_Manager_Binary/Content Manager.exe
   ```
 
 </details>
 
 <details>
-<summary>1.3 Multi-Root-Workspaces (<code>.code-workspace</code>) vs. Ordner-Settings</summary>
+<summary>1.3 Multi-Root-Workspaces (<code>git-labor.code-workspace</code>) vs. Ordner-Settings</summary>
 
-In unserem zentralen Workspace `C:\Users\strik\git-labor\git-labor.code-workspace` sind mehrere eigenständige Git-Repositories unter einem Dach vereint. Dabei gilt folgende Hierarchie für Einstellungen:
+In unserem zentralen Workspace [`git-labor.code-workspace`](../../git-labor.code-workspace) auf `VanstrikeCyborg` sind aktuell **fünf** eigenständige Git-Repositories unter einem Dach gebündelt (`VanstrikeCyborg` fungiert als Single-Writer; `SimRacer` greift per Read-Only-SMB-Share `Cyborg-GitLabor-RO` bzw. `git pull` zu):
 
-| Ebene | Datei / Speicherort | Wann verwenden? |
+| Ordner im Workspace | Pfad / Remote-Ziel | Zweck |
 | :--- | :--- | :--- |
-| **1. User / Global** | `%APPDATA%\Code\User\settings.json` | Einstellungen für **alle** Fenster und Profile auf dem Laptop (z. B. Theme, Font, `git.autofetch`, `applyToAllProfiles`). |
-| **2. Multi-Root Workspace** | `git-labor.code-workspace` | Einstellungen, die für **alle eingebundenen Projektordner gemeinsam** gelten (Ordner-Liste `folders`, gemeinsame MCP-Server, Cloud-Projekt). |
-| **3. Einzel-Ordner (Folder)** | `<repo>/.vscode/settings.json` | Einstellungen, die **nur ein einzelnes Repository** betreffen (z. B. ein spezieller Python-Interpreter nur für `git-labor`). |
+| **`1_Git-Labor`** | `.` (`mestuermer-svg/first`) | Doku (`7` Rubriken), Labs (`01`–`07`), Notebooks & Agent-Bridge |
+| **`2_Local-Cyborg`** | `../../../local_Cyborg` (`mestuermer-svg/local_Cyborg`) | Lokale Cyborg-Systemdokumentation & Hardware-Notizen |
+| **`3_AC-CM-CSP-Lab`** | `../ac-cm-csp-sandbox` (`mestuermer-svg/ac-cm-csp-sandbox`) | Modulares Assetto-Corsa-/CM-/CSP-Konfigurationsarchiv |
+| **`4_Assetto-Corsa-Content`** | `../assetto-corsa-content` (`mestuermer-svg/assetto-corsa-content`) | SimRacing-Doku, `ac-sandbox` & Live-Skripte |
+| **`5_StrikerPi-Hub`** | `../strikerpi-hub` (`strikerpi/simrig.git`) | StrikerPi Relay (`:8080`), SQLite-Leitstand (`/opt/general-sim/`) & Registry |
+
+Bei den Einstellungen und Tasks gilt folgende Hierarchie:
+
+| Ebene | Datei / Speicherort | Konkreter Inhalt (Stand `30.11.2026`) |
+| :--- | :--- | :--- |
+| **1. User / Global** | `%APPDATA%\Code\User\settings.json` | Theme, `workbench.settings.applyToAllProfiles` (für Agents Window `profiles/builtin/agents`), `settingsSync.ignoredExtensions` (`26` gesperrte Alt-IDs), `settingsSync.ignoredSettings` (`17` Maschinen-Keys), globale Ollama-Defaults. |
+| **2. Multi-Root Workspace** | [`git-labor.code-workspace`](../../git-labor.code-workspace) | `5` Folder, `antigravity.serverPort: 0`, `docker.context: "simracer"`, `chat.agentFilesLocations`, `markdown.styles: [".vscode/doku-minimap.css"]`, **`10` Agenten-Tasks** (inkl. `@cyborg`, `@general-sim` & `-ClientMode` SSH-Direktstarts) und `5` Terminal-Profile. |
+| **3. Einzel-Ordner (Folder)** | [`.vscode/settings.json`](../../.vscode/settings.json) bzw. `assetto-corsa-content/.vscode/tasks.json` | In `git-labor`: `python-envs.pythonProjects` (`venv` + `uv`), `chat.mcp.serverSampling`, `git.autofetch: true`. In `assetto-corsa-content`: **`10` Infrastruktur-Tasks** (Sandbox Start/Stop/VNC, Archibald & StrikerPi Wake/Sleep; bereinigt am `28.11.`). |
 
 </details>
 
@@ -97,15 +116,15 @@ In unserem zentralen Workspace `C:\Users\strik\git-labor\git-labor.code-workspac
 | Merkmal | Lokaler Multi-Root-Workspace (`git-labor.code-workspace`) | GitHub Codespaces (Cloud-Container) |
 | :--- | :--- | :--- |
 | **Wo läuft VS Code?** | Direkt lokal auf deinem PC (`VanstrikeCyborg`). | Auf einer virtuellen Linux-Maschine in der GitHub-Cloud. |
-| **Zugriff auf lokale Hardware & LAN** | **Vollständig:** Zugriff auf lokale Laufwerke (`C:\`), lokales Ollama (`:11434`) und Heimnetzwerk. | **Isoliert in der Cloud:** Kein Zugriff auf dein lokales LAN oder lokale Hardware. |
-| **Typischer Einsatzzweck** | **Standard-Arbeitsplatz (95 %):** Volle Performance, alle Repos gleichzeitig geöffnet. | **Unterwegs / Mobil:** Schnelles Bearbeiten eines einzelnen Repos im Browser oder auf Fremdgeräten. |
+| **Zugriff auf lokale Hardware & LAN** | **Vollständig:** Zugriff auf lokale Laufwerke (`C:\`), Ollama (`127.0.0.1:11434` & SimRacer `.68:11434`), SMB-Shares und SSH-Ziele. | **Isoliert in der Cloud:** Kein direkter Zugriff auf dein lokales LAN oder SimRacer-Hardware. |
+| **Typischer Einsatzzweck** | **Standard-Arbeitsplatz (95 %):** Volle Performance, alle 5 Repos gleichzeitig geöffnet. | **Unterwegs / Mobil:** Schnelles Bearbeiten eines einzelnen Repos im Browser (oder extern per NetBird VPN auf den Heimverbund). |
 
 </details>
 
 <details>
-<summary>1.5 Bewährte Git-Konfiguration & Spickzettel</summary>
+<summary>1.5 Bewährte Git-Konfiguration &amp; Spickzettel</summary>
 
-Eine saubere globale `C:\Users\strik\.gitconfig` vermeidet Probleme mit Zeilenumbrüchen im Benutzernamen, veralteten Branch-Namen (`master` statt `main`) oder SSL-Backends unter Windows:
+Eine saubere globale `C:\Users\strik\.gitconfig` vermeidet Probleme mit dem Benutzernamen, veralteten Branch-Namen (`master` statt `main`) oder SSL-Backends unter Windows:
 
 ```ini
 [user]
@@ -138,8 +157,8 @@ In der industriellen Praxis (vergleichbar mit einer Notfall-Störung an einer SP
 
 ```mermaid
 flowchart TD
-    A["Aktive Änderungen im Arbeitsverzeichnis<br/><i>(unfertiger Code / Modifikationen)</i>"] -->|"git stash push -m 'WIP'"| B[("Stash-Zwischenablage<br/><i>stash@{0}</i>")]
-    A -->|"Arbeitsverzeichnis wieder sauber (HEAD)"| C["Anderen Branch auschecken<br/>oder git pull ausführen"]
+    A["Aktive Änderungen im Arbeitsverzeichnis (unfertiger Code)"] -->|"git stash push -m WIP"| B[("Stash-Zwischenablage stash@{0}")]
+    A -->|"Arbeitsverzeichnis sauber (HEAD)"| C["Anderen Branch auschecken oder git pull"]
     C -->|"Arbeit beendet, zurück auf Branch"| D["Bereit für Weiterarbeit"]
     B -.->|"git stash pop"| D
 ```
@@ -234,7 +253,7 @@ Vor jedem Commit und Push solltest du genau wissen, was geändert wurde:
 </details>
 
 <details>
-<summary>1.8 Git-Workflows & Konfliktlösung in der Praxis</summary>
+<summary>1.8 Git-Workflows &amp; Konfliktlösung in der Praxis</summary>
 
 In professionellen Teams und anspruchsvollen Automatisierungsprojekten ist ein stabiler Workflow Pflicht: Der Branch `main` repräsentiert stets die lauffähige „Produktionsanlage“. Direkte Änderungen auf `main` sind tabu.
 
@@ -323,8 +342,8 @@ messwert = sensor.read_with_filter()
 <summary><b>Übungsaufgaben</b></summary>
 
 1. **Die 4 Stufen prüfen:** Du speicherst eine Datei mit `Strg + S` und schließt VS Code. Warum ist diese Änderung noch nicht auf GitHub.com sichtbar und welche drei Schritte fehlen noch?
-2. **Große-Dateien-Schutz:** Du legst einen neuen Ordner `downloads/` mit einer 250 MB großen `.zip`-Datei im Projekt ab. Wie verhinderst du in VS Code mit zwei Klicks (oder per `.gitignore`), dass Git versucht, diese Datei hochzuladen?
-3. **Multi-Root-Einbindung:** Wie sieht der JSON-Eintrag unter `"folders"` in `git-labor.code-workspace` aus, wenn du ein neues Nachbarverzeichnis `C:\Users\strik\mein-testprojekt` einbinden möchtest?
+2. **Große-Dateien-Schutz:** Du legst einen neuen Ordner `downloads/` mit einer 250 MB großen `.zip`-Datei im Projekt ab. Wie verhinderst du per `.gitignore`, dass Git versucht, diese Datei hochzuladen?
+3. **Multi-Root-Einbindung:** Wie sieht der JSON-Eintrag unter `"folders"` in `git-labor.code-workspace` aus, wenn du neben den 5 bestehenden Ordnern ein neues Nachbarverzeichnis `C:\Users\strik\mein-testprojekt` einbinden möchtest?
 4. **Notfall-Branch-Wechsel mit Stash:** Du hast zwei bestehende Skripte bearbeitet und eine neue Hilfsdatei angelegt. Plötzlich musst du auf `main` wechseln, um einen dringenden Fix zu testen. Mit welchen Befehlen sicherst du deinen kompletten Stand (inkl. neuer Datei), wechselst den Branch und holst deine Arbeit danach wieder zurück?
 5. **Reset vs. Revert:** Du hast versehentlich einen fehlerhaften Commit bereits auf GitHub gepusht. Welchen Befehl (`git reset` oder `git revert`) musst du wählen, um das Problem im Team sauber zu beheben, und was ist der technische Grund?
 6. **Feature-Branch-Zyklus:** Nenne die 5 wichtigsten Terminal-Befehle, um von `main` ausgehend ein neues Feature zu entwickeln, hochzuladen und nach dem Merge den lokalen Branch zu bereinigen.
@@ -333,29 +352,27 @@ messwert = sensor.read_with_filter()
 </details>
 
 <details>
-<summary><b>Weiterführende Links & Quellen</b></summary>
+<summary><b>Weiterführende Links &amp; Quellen</b></summary>
 
 * [VS Code Version Control (Git) Dokumentation](https://code.visualstudio.com/docs/sourcecontrol/overview)
 * [VS Code 3-Way Merge Editor](https://code.visualstudio.com/docs/sourcecontrol/overview#_3way-merge-editor)
 * [VS Code Multi-Root Workspaces Guide](https://code.visualstudio.com/docs/editor/multi-root-workspaces)
+* [Systemänderungen 28.11.2026 (Bereinigung der `10+10`-Workspace- &amp; Repo-Tasks)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md)
 * [Git Stash Dokumentation (Offiziell)](https://git-scm.com/docs/git-stash)
 * [Pro Git Book (Deutsch)](https://git-scm.com/book/de/v2)
 
 </details>
 
 <details>
-<summary><b>Chips & Kernaussagen</b></summary>
+<summary><b>Chips &amp; Kernaussagen</b></summary>
 
-* **`Strg + S` ist noch kein Commit:** Erst *Stage (`+`)* $\rightarrow$ *Commit (`Strg+Enter`)* $\rightarrow$ *Sync Changes* sichert deinen Stand auf GitHub.
-* **Keine Binärriesen in Git:** Dateien über 50–100 MB (`.exe`, `.zip`, `.img`) und Geheimnisse (`.env`) gehören immer in die `.gitignore`.
-* **Klare Einstellungs-Hierarchie:** Globale Vorlieben in User-`settings.json`, Repo-übergreifende Regeln in `.code-workspace`, Repo-spezifische Details in `.vscode/settings.json`.
+* **`Strg + S` ist noch kein Commit:** Erst *Stage (`+`)* $\rightarrow$ *Commit (`Strg+Enter`)* $\rightarrow$ *Sync Changes* sichert deinen Stand auf GitHub bzw. StrikerPi Bare-Git (`/srv/git/simrig.git`).
+* **Keine Binärriesen in Git:** Dateien über 50–100 MB (`.kn5`, `.img`, `.exe`), Runtime-Caches und Geheimnisse (`.env`) gehören immer in die `.gitignore`.
+* **5-Repo Multi-Root & Single-Writer:** `git-labor.code-workspace` bündelt `git-labor`, `local_Cyborg`, `ac-cm-csp-sandbox`, `assetto-corsa-content` und `strikerpi-hub` inkl. `10` bereinigter Agenten-Tasks; `VanstrikeCyborg` ist führender Schreiber.
+* **Klare Einstellungs-Hierarchie:** Globale Vorlieben (plus `applyToAllProfiles` für das Agents Window) in User-`settings.json`, Repo-übergreifende Regeln in `.code-workspace`, Repo-spezifische Details in `.vscode/settings.json`.
 * **`schannel` unter Windows:** Bei SSL-Fehlern mit Git for Windows sorgt `git config --global http.sslBackend schannel` für die Nutzung des nativen Windows-Zertifikatsspeichers.
 * **`git stash` rettet unfertige Arbeit:** Mit `git stash -u` parkst du unfertigen Code (inkl. untracked files) verlustfrei in der Zwischenablage, um sofort sauber Branches zu wechseln oder ohne Konflikte zu pullen.
-* **`main` ist Produktionslinie:** Entwickle Features isoliert mit `git switch -c feature/<name>`, teste sie und merge erst nach Review (GitHub Flow).
-* **`git switch` & `git restore` nutzen:** Moderne Git-Befehle ersetzen das fehleranfällige, überladene `git checkout`.
-* **`fetch` ist Sichtprüfung, `pull` greift ein:** `git fetch` holt gefahrlos Metadaten, `git pull` mutiert sofort deinen lokalen Arbeitsstand.
-* **Revert für geteilte Commits:** Niemals `git reset --hard` auf bereits gepushten Remote-Branches anwenden; nutze `git revert <hash>` für einen sicheren Gegen-Commit.
-* **VS Code 3-Way Merge Editor:** Konflikte müssen keinen Schrecken verbreiten – mit *Current*, *Incoming* und *Accept Both* lassen sich Überlappungen visuell lösen.
+* **`main` ist Produktionslinie & `git switch`/`restore`:** Entwickle Features isoliert mit `git switch -c feature/<name>`; `git fetch` prüft gefahrlos, `git revert <hash>` rollt geteilte Commits sauber zurück, und der VS Code 3-Way Merge Editor löst Konflikte visuell.
 
 </details>
 
@@ -412,7 +429,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md">Letztstand 30.11.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="../01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -431,7 +448,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../02_VSCode_Env/02_git-github-und-multi-root-workspaces.md">02 • Git, GitHub Workflow &amp; Multi-Root Workspaces</a> <a class="doku-arch-badge" href="../../git-labor.code-workspace">Workspace</a></li>
 <li>├─ <a href="../02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md">03 • MCP-Server, Ollama (:11434) &amp; Ports (Archiv: Proxy)</a> <a class="doku-arch-badge" href="../../.vscode/mcp.json">mcp.json</a></li>
 <li>├─ <a href="../02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md">04 • Gemini Ökosystem, Google AI Studio &amp; API-Keys</a></li>
-<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, Parity &amp; Parallel-Limits</a></li>
+<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, 7-Rollen-Registry &amp; Parity</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r3">
@@ -439,7 +456,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <ul class="doku-arch-lines">
 <li>├─ <a href="../03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md">01 • Python Setup: uv, .venv, Pylance &amp; Notebooks</a> <a class="doku-arch-badge" href="../../notebook-agent-environments/agent_demo.ipynb">.ipynb</a></li>
 <li>├─ <a href="../03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md">02 • Google GenAI SDK (google-genai) &amp; Interactions API</a></li>
-<li>└─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>├─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>└─ <a href="../03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md">04 • Python-Labor &amp; Skript-Architektur</a> <a class="doku-arch-badge" href="../../labs/03_python/README.md">Lab 03</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r4">
@@ -458,9 +476,9 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">03 • Agenten ausrüsten: Skills &amp; MCP-Tools</a> <a class="doku-arch-badge" href="../../.agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></li>
 <li>├─ <a href="../05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
-<li>├─ <a href="../05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">06 • Multi-Workspace Netzwerk &amp; 7-Rollen-Verbund</a></li>
-<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Stand 28.11. (Labs 06/07, Cleanup &amp; KN5-Fix)</a></li>
-<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11. (Sandbox step0–3, Doku-API &amp; Terminals)</a></li>
+<li>├─ <a href="../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T6</a></li>
+<li>├─ <a href="../05_Agents/ANALYSE_LOGFILES_UND_DOKU_ABGLEICH_2026-11-29.md">Forensik 29.11. (L1–L8 &amp; Q1–Q6)</a></li>
+<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md">Letztstand 30.11. (T1–T6, Host-4K &amp; Dedup)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">

@@ -1,0 +1,8 @@
+{
+    "backend":  "gemini",
+    "model":  "gemini-3.8-flash",
+    "duration_sec":  37.3,
+    "error":  null,
+    "prompt_tokens":  5958,
+    "output_tokens":  161
+}

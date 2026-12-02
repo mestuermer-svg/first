@@ -5,7 +5,7 @@
 # 5.10 System-Letztstand (26.11.2026): Dual-GPU Ollama, Fallback-Routing & Pitwall GPU-Modelle
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ Letztstand 25.11. (Architektur v5, Toolbox & Pitwall v2.1)](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md)
@@ -48,7 +48,7 @@ Nach dem Durcharbeiten dieses Protokolls kannst du:
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>
@@ -79,14 +79,14 @@ Alle installierten Modelle wurden am `26.11.2026` live über `/api/generate` + `
 
 _\*Hinweis zu `gemma4`-Modellen in Ollama `0.40.x` (`llamacpp`-Runner): `/api/ps` weist dort nur einen Teilbetrag (`1,18 GB` bzw. `0,49 GB`) aus; der reale VRAM-Verbrauch laut `nvidia-smi` liegt bei `13055 MiB` (`12b` auf 5070 Ti, `2941 MiB` frei) bzw. `5551 MiB` (`e4b` bei `32K` auf 5060, `2349 MiB` frei) — beide vollständig auf der GPU._
 
-**Zentrale Profil-Datei:** [`ollama_gpu_profiles.json`](file:///192.168.178.68/ac-sandbox/shared/scripts/ollama_gpu_profiles.json) (Spiegel auf StrikerPi: [`ollama_gpu_profiles.json`](file:///c:/Users/strik/strikerpi-hub/telemetry-relay/ollama_gpu_profiles.json)).
+**Zentrale Profil-Datei:** [`ollama_gpu_profiles.json`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/ollama_gpu_profiles.json) (Spiegel auf StrikerPi: [`ollama_gpu_profiles.json`](../../../strikerpi-hub/telemetry-relay/ollama_gpu_profiles.json)).
 
 </details>
 
 <details>
 <summary><b>3. Dual-GPU-Fallback-Routing für Agenten (<code>5070 Ti</code> &rarr; <code>Cyborg 5060</code>)</b></summary>
 
-Das neue Python-Modul [`ollama_router.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/ollama_router.py) steuert die Zielwahl für [`agent_ollama_tool_runtime.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/agent_ollama_tool_runtime.py) und [`rig_ollama_vr_analyzer.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/rig_ollama_vr_analyzer.py); ergänzend wurden [`start_light_terminal.ps1`](file:///192.168.178.68/ac-sandbox/shared/agents/light/start_light_terminal.ps1) und [`runner.ps1`](file:///192.168.178.68/ac-sandbox/shared/agents/dark/runner.ps1) angepasst:
+Das neue Python-Modul [`ollama_router.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/ollama_router.py) steuert die Zielwahl für [`agent_ollama_tool_runtime.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/agent_ollama_tool_runtime.py) und [`rig_ollama_vr_analyzer.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/rig_ollama_vr_analyzer.py); ergänzend wurden [`start_light_terminal.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/agents/light/start_light_terminal.ps1) und [`runner.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/agents/dark/runner.ps1) angepasst:
 
 ```mermaid
 flowchart TD
@@ -127,7 +127,7 @@ Unter `http://192.168.178.86:8080/` &rarr; `🛡️ Agenten` wurde der Sub-Tab *
 | **Pitwall API Load / Swap / Unload** | ✅ | Cyborg `swap qwen3.5:4b` (`32768`, `3,47 GB`, `100 % GPU`) &rarr; `swap gemma4:e4b` (`32768`, `100 % GPU`) &rarr; `unload` (`0` aktiv); SimRacer-VRAM nach Test leer (`0` Modelle). |
 | **Pitwall HTML &amp; `/api/delete`-Sonde** | ✅ | `GET /` enthält `subBtn-models` &amp; `subTab-models`; `DELETE /api/delete` auf nicht existentes `__nonexistent_probe__:latest` liefert korrekt `HTTP 404` (`model not found`). |
 | **Live-Fallback `@rig` (`--simulate-5070-lock`)** | ✅ | Testlauf `e2e_fallback_cyborg_20261126` (mit entpausierter In-Memory-Policy): `status=Executed`, `tool_used=manage_rig_hub` (`rig-hub.ps1`), `ollama_node=cyborg`, `model=qwen3.5:4b`, `num_ctx=32768`, `fallback_active=true`, SimRacer `/api/ps = 0`; danach auf Cyborg per `/api/ollama/action unload` entladen. |
-| **Live-Policy-Hinweis (Change-Freeze)** | ℹ️ | Im produktiven [`pitwall_control_policy.json`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/pitwall_control_policy.json) ist seit dem Not-Aus vom 25.11. weiterhin `agents_paused=true` aktiv (per Change-Freeze unverändert belassen). |
+| **Live-Policy-Hinweis (Change-Freeze)** | ℹ️ | Im produktiven [`pitwall_control_policy.json`](../../../assetto-corsa-content/ac-sandbox/shared/agents/general-SIM/pitwall_control_policy.json) ist seit dem Not-Aus vom 25.11. weiterhin `agents_paused=true` aktiv (per Change-Freeze unverändert belassen). |
 
 </details>
 
@@ -158,7 +158,7 @@ flowchart LR
 <details>
 <summary><b>6.1 Zentrale Steuerung &amp; Sicherheitsinvarianten</b></summary>
 
-- **Single Source of Truth:** [`pitwall_control_policy.json`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/pitwall_control_policy.json) führt die Felder `llm_backend` (`"ollama" | "auto" | "gemini"`), `llm_gemini_model` (erlaubt: `gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-4-argon`, `gemini-4-neon`) sowie `agent_llm_backends` (`general`, `light`, `rig`, `dark`, `sarah`, `rick` mit `"inherit" | "ollama" | "auto" | "gemini"`).
+- **Single Source of Truth:** [`pitwall_control_policy.json`](../../../assetto-corsa-content/ac-sandbox/shared/agents/general-SIM/pitwall_control_policy.json) führt die Felder `llm_backend` (`"ollama" | "auto" | "gemini"`), `llm_gemini_model` (erlaubt: `gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-4-argon`, `gemini-4-neon`) sowie `agent_llm_backends` (`general`, `light`, `rig`, `dark`, `sarah`, `rick` mit `"inherit" | "ollama" | "auto" | "gemini"`).
 - **Key-Isolation:** `GEMINI_API_KEY` liegt **niemals** in Git, unter `shared/` oder in Logs, sondern ausschließlich geschützt in der User-Umgebung auf **Cyborg** &amp; **SimRacer** sowie auf **StrikerPi** in `/etc/telemetry-relay.env` (`-rw------- 1 root root`, eingebunden per `systemd` `EnvironmentFile=-/etc/telemetry-relay.env`).
 - **Not-Aus &amp; Pause-Schutz:** Ein Pitwall-`EMERGENCY_REVOKE` setzt `llm_backend` automatisch auf `"ollama"` zurück; bei aktiver Verbund-Pause (`agents_paused=true`) blockiert auch die LAN-Bridge `/api/llm/gemini`.
 
@@ -169,12 +169,12 @@ flowchart LR
 
 | Komponente | Datei | Rolle in der Schaltweiche |
 | :--- | :--- | :--- |
-| **Pitwall Hub &amp; LAN-Bridge** | [`telemetry_relay.py`](file:///c:/Users/strik/strikerpi-hub/telemetry-relay/telemetry_relay.py) (`StrikerPi :8080`) | UI-Leiste `#llmSwitchBar` unter `🛡️ Agenten`, Schnellwahl unter `🧠 GPU-Modelle`, Pro-Agenten-Dropdowns; `GET /api/llm/status` sowie LAN-geschützte `POST /api/llm/gemini` Proxy-Bridge über `v1beta/interactions`. |
-| **Zentral-Router** | [`ollama_router.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/ollama_router.py) | `select_llm_target()`, `resolve_effective_backend()`, `convert_ollama_tools_to_gemini()`, `call_gemini_interaction()` (`google-genai` Interactions API inkl. REST- &amp; StrikerPi-Bridge-Fallback). |
-| **Tool- &amp; VR-Laufzeiten (`@rig`)** | [`agent_ollama_tool_runtime.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/agent_ollama_tool_runtime.py), [`rig_ollama_vr_analyzer.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/rig_ollama_vr_analyzer.py) | `--backend {policy,ollama,auto,gemini}` &amp; `--gemini-model`; nahtloses Tool-Calling und VR-Telemetrieauswertung über Ollama oder Gemini. |
-| **Container-Agent (`@dark`)** | [`runner.ps1`](file:///192.168.178.68/ac-sandbox/shared/agents/dark/runner.ps1) | `Get-DarkLlmSwitchConfig` lädt primär live `/api/approvals/state` bzw. `/api/llm/status?refresh=1` (Umgehung des Win11/Docker-SMB-Caches unter `\\host.lan\Data`); `Invoke-DarkGeminiViaPitwall` nutzt `POST /api/llm/gemini`. |
-| **Host- &amp; Terminal-Agenten** | [`start_light_terminal.ps1`](file:///192.168.178.68/ac-sandbox/shared/agents/light/start_light_terminal.ps1), [`start_general_terminal.ps1`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/start_general_terminal.ps1) | `@light` erlaubt Analyse-Prompts im `gemini`-/`auto`-Modus auch bei gesperrter `5070 Ti` (blockiert weiter `benchmark\|render`); `@general` bietet `llm` (`llm`, `llm ollama\|auto\|gemini [modell]`, `llm @<agent> <modus>`). |
-| **Telemetrie-Analyst (`@sarah`)** | [`sarah_worker.py`](file:///192.168.178.68/ac-sandbox/shared/telemetry/sarah_worker.py) | `fetch_strikerpi_llm_status()` &amp; `call_sarah_gemini_bridge()` im SimRacer-Share aktualisiert *(Hinweis: `archibald` `192.168.178.98` war während des Rollouts per SSH `:22` nicht erreichbar und zieht das Update beim nächsten Boot nach)*. |
+| **Pitwall Hub &amp; LAN-Bridge** | [`telemetry_relay.py`](../../../strikerpi-hub/telemetry-relay/telemetry_relay.py) (`StrikerPi :8080`) | UI-Leiste `#llmSwitchBar` unter `🛡️ Agenten`, Schnellwahl unter `🧠 GPU-Modelle`, Pro-Agenten-Dropdowns; `GET /api/llm/status` sowie LAN-geschützte `POST /api/llm/gemini` Proxy-Bridge über `v1beta/interactions`. |
+| **Zentral-Router** | [`ollama_router.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/ollama_router.py) | `select_llm_target()`, `resolve_effective_backend()`, `convert_ollama_tools_to_gemini()`, `call_gemini_interaction()` (`google-genai` Interactions API inkl. REST- &amp; StrikerPi-Bridge-Fallback). |
+| **Tool- &amp; VR-Laufzeiten (`@rig`)** | [`agent_ollama_tool_runtime.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/agent_ollama_tool_runtime.py), [`rig_ollama_vr_analyzer.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/rig_ollama_vr_analyzer.py) | `--backend {policy,ollama,auto,gemini}` &amp; `--gemini-model`; nahtloses Tool-Calling und VR-Telemetrieauswertung über Ollama oder Gemini. |
+| **Container-Agent (`@dark`)** | [`runner.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/agents/dark/runner.ps1) | `Get-DarkLlmSwitchConfig` lädt primär live `/api/approvals/state` bzw. `/api/llm/status?refresh=1` (Umgehung des Win11/Docker-SMB-Caches unter `\\host.lan\Data`); `Invoke-DarkGeminiViaPitwall` nutzt `POST /api/llm/gemini`. |
+| **Host- &amp; Terminal-Agenten** | [`start_light_terminal.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/agents/light/start_light_terminal.ps1), [`start_general_terminal.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/agents/general-SIM/start_general_terminal.ps1) | `@light` erlaubt Analyse-Prompts im `gemini`-/`auto`-Modus auch bei gesperrter `5070 Ti` (blockiert weiter `benchmark\|render`); `@general` bietet `llm` (`llm`, `llm ollama\|auto\|gemini [modell]`, `llm @<agent> <modus>`). |
+| **Telemetrie-Analyst (`@sarah`)** | [`sarah_worker.py`](../../../assetto-corsa-content/ac-sandbox/shared/telemetry/sarah_worker.py) | `fetch_strikerpi_llm_status()` &amp; `call_sarah_gemini_bridge()` im SimRacer-Share aktualisiert *(Hinweis: `archibald` `192.168.178.98` war während des Rollouts per SSH `:22` nicht erreichbar und zieht das Update beim nächsten Boot nach)*. |
 | **Cyborg Hybrid-Router &amp; CLI** | [`hybrid_llm_router.py`](file:///c:/Users/strik/git-labor/labs/03_python/hybrid_llm_router.py), [`Switch-LlmBackend.ps1`](file:///c:/Users/strik/git-labor/labs/Switch-LlmBackend.ps1) | `hybrid_llm_router.py` nutzt standardmäßig `--tier policy` (`google-genai` Interactions API); `Switch-LlmBackend.ps1` zeigt die Schaltmatrix und schaltet global oder pro Agent um. |
 
 </details>
@@ -296,7 +296,7 @@ Die Live-Diagnose des sporadisch anlaufenden/geräuschvollen Lüfters auf dem **
   1. **[`settings.json`](file:///c:/Users/strik/AppData/Roaming/Code/User/settings.json#L31-L361):** `chat.mcp.discovery.enabled` (`claude-desktop`, `copilot`, `cursor-workspace` auf `false`), `chat.agentHost.githubMcpServer.enabled: false`, `chat.agentHost.computerUse.enabled: false`, `"ollama.thinkingLevels": { "qwen3.5:4b": false }` (verhindert zähe Denkschleifen auf 4B) sowie Übernahme von `chat.agentHost.githubMcpServer.enabled`, `chat.agentHost.computerUse.enabled` und `ollama.thinkingLevels` in `workbench.settings.applyToAllProfiles` (notwendig, da das Agents Window das interne Profil `profiles/builtin/agents` nutzt).
   2. **[`settings.json` (`.copilot`)](file:///c:/Users/strik/.copilot/settings.json):** `"enabledPlugins": { "computer-use": false }`.
   3. **[`mcp-config.json`](file:///c:/Users/strik/.copilot/mcp-config.json) &amp; [`.mcp.json`](file:///c:/Users/strik/git-labor/.mcp.json):** Fehlerhaften Eintrag `io.github.github/github-mcp-server.acc` (HTTP `422`) und Dubletten (`chrome-devtools`, `microsoft-learn`) entfernt; ressourcenintensive Server (`nvidia-app`, `github` / `io.github.github/github-mcp-server`, `chrome-devtools-mcp`, `microsoftdocs/mcp`, `markitdown`, `local-workspace-filesystem` sowie alle `12` `datacloud_*_remote`-Server) auf `"tools": []` deaktiviert; `io.github.shariqriazz/google-ai-search-mcp` mit `["*"]` (sowie `com.figma.mcp/mcp` wegen Installations-Fingerprint in `.copilot`) beibehalten.
-  4. **Validierung &amp; Übergabe:** Alle bearbeiteten JSON-Dateien per `ConvertFrom-Json` validiert und im Leitstand als Handoff [`cyborg_tool_budget_20261126_1326`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_cyborg_tool_budget_20261126_1326.md) (`VerifiedSuccess`) dokumentiert.
+  4. **Validierung &amp; Übergabe:** Alle bearbeiteten JSON-Dateien per `ConvertFrom-Json` validiert und im Leitstand als Handoff [`cyborg_tool_budget_20261126_1326`](file://192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_cyborg_tool_budget_20261126_1326.md) (`VerifiedSuccess`) dokumentiert.
 
 </details>
 
@@ -365,7 +365,7 @@ General Sim wurde über [`BIBLIOTHEKS_ORGANISATION_LEITFADEN.md`](file:///c:/Use
 | **Logs &amp; Capability-Gaps** | **`104` Einträge** in `log_entries` &amp; `log_entries_fts` (`FTS5 unicode61`), **`5` `capability_gaps`** |
 | **Online-Backup &amp; FTS5-Suche** | `/opt/general-sim/data/backups/leitstand_20261126_144839.db` (`integrity_check: "ok"`); `search "qwen3.5:4b"` (`2` Treffer) &amp; `search "Bibliothek"` (`protocol:general_sim_db_library_briefing_20261126_1555`) |
 | **Automatisierte Unit-Tests** | **`20/20` Tests OK** (`6/6` in [`test_leitstand_db.py`](file:///c:/Users/strik/strikerpi-hub/general-sim/test_leitstand_db.py), `8/8` in `test_general_sim_terminal.py`, `6/6` in `test_agent_registry.py`); `telemetry-relay.service` `active` |
-| **Onboarding &amp; Ausblick** | Leitfaden `/opt/general-sim/BIBLIOTHEKS_ORGANISATION_LEITFADEN.md` (`5,4K`, `chmod 644`) + DocHandoff [`general_sim_db_library_briefing_20261126_1555`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_general_sim_db_library_briefing_20261126_1555.md) (`VerifiedSuccess`); nächster Schritt: automatischer `systemd`-Timer für periodisches `sync`/`backup` + Pitwall-UI-Integration |
+| **Onboarding &amp; Ausblick** | Leitfaden `/opt/general-sim/BIBLIOTHEKS_ORGANISATION_LEITFADEN.md` (`5,4K`, `chmod 644`) + DocHandoff [`general_sim_db_library_briefing_20261126_1555`](file://192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_general_sim_db_library_briefing_20261126_1555.md) (`VerifiedSuccess`); nächster Schritt: automatischer `systemd`-Timer für periodisches `sync`/`backup` + Pitwall-UI-Integration |
 
 </details>
 
@@ -389,11 +389,11 @@ General Sim wurde über [`BIBLIOTHEKS_ORGANISATION_LEITFADEN.md`](file:///c:/Use
 <summary><b>Weiterführende Links &amp; Quellen</b></summary>
 
 - **Vorgänger-Protokoll (25.11.2026):** [`SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md`](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md)
-- **Cyborg Ollama-Startskript:** [`start-ollama-laptop.ps1`](file:///C:/Users/strik/AppData/Local/Programs/Ollama/start-ollama-laptop.ps1) · **SimRacer:** [`start-ollama-simracer.ps1`](file:///192.168.178.68/ac-sandbox/shared/scripts/start-ollama-simracer.ps1)
-- **Routing, Schaltweiche &amp; Profile:** [`ollama_router.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/ollama_router.py) · [`hybrid_llm_router.py`](file:///c:/Users/strik/git-labor/labs/03_python/hybrid_llm_router.py) · [`Switch-LlmBackend.ps1`](file:///c:/Users/strik/git-labor/labs/Switch-LlmBackend.ps1) · [`ollama_gpu_profiles.json`](file:///192.168.178.68/ac-sandbox/shared/scripts/ollama_gpu_profiles.json)
-- **Angepasste Agenten-Skripte:** [`agent_ollama_tool_runtime.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/agent_ollama_tool_runtime.py) · [`rig_ollama_vr_analyzer.py`](file:///192.168.178.68/ac-sandbox/shared/scripts/rig_ollama_vr_analyzer.py) · [`start_light_terminal.ps1`](file:///192.168.178.68/ac-sandbox/shared/agents/light/start_light_terminal.ps1) · [`runner.ps1`](file:///192.168.178.68/ac-sandbox/shared/agents/dark/runner.ps1) · [`sarah_worker.py`](file:///192.168.178.68/ac-sandbox/shared/telemetry/sarah_worker.py) · [`start_general_terminal.ps1`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/start_general_terminal.ps1)
-- **Pitwall Hub &amp; StrikerPi SQLite-DB:** [`telemetry_relay.py`](file:///c:/Users/strik/strikerpi-hub/telemetry-relay/telemetry_relay.py) (`http://192.168.178.86:8080`) · [`agent_registry.json`](file:///c:/Users/strik/strikerpi-hub/telemetry-relay/agent_registry.json) · [`general_sim_terminal.py`](file:///c:/Users/strik/strikerpi-hub/general-sim/general_sim_terminal.py) · [`leitstand_db.py`](file:///c:/Users/strik/strikerpi-hub/general-sim/leitstand_db.py) · [`test_leitstand_db.py`](file:///c:/Users/strik/strikerpi-hub/general-sim/test_leitstand_db.py) · [`BIBLIOTHEKS_ORGANISATION_LEITFADEN.md`](file:///c:/Users/strik/strikerpi-hub/general-sim/BIBLIOTHEKS_ORGANISATION_LEITFADEN.md)
-- **Leitstand-Handoffs (26.11.2026):** [`handoff_cyborg_tool_budget_20261126_1326.md`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_cyborg_tool_budget_20261126_1326.md) · [`handoff_general_sim_db_library_briefing_20261126_1555.md`](file:///192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_general_sim_db_library_briefing_20261126_1555.md)
+- **Cyborg Ollama-Startskript:** [`start-ollama-laptop.ps1`](file:///C:/Users/strik/AppData/Local/Programs/Ollama/start-ollama-laptop.ps1) · **SimRacer:** [`start-ollama-simracer.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/start-ollama-simracer.ps1)
+- **Routing, Schaltweiche &amp; Profile:** [`ollama_router.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/ollama_router.py) · [`hybrid_llm_router.py`](../../labs/03_python/hybrid_llm_router.py) · [`Switch-LlmBackend.ps1`](../../labs/Switch-LlmBackend.ps1) · [`ollama_gpu_profiles.json`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/ollama_gpu_profiles.json)
+- **Angepasste Agenten-Skripte:** [`agent_ollama_tool_runtime.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/agent_ollama_tool_runtime.py) · [`rig_ollama_vr_analyzer.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/rig_ollama_vr_analyzer.py) · [`start_light_terminal.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/agents/light/start_light_terminal.ps1) · [`runner.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/agents/dark/runner.ps1) · [`sarah_worker.py`](../../../assetto-corsa-content/ac-sandbox/shared/telemetry/sarah_worker.py) · [`start_general_terminal.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/agents/general-SIM/start_general_terminal.ps1)
+- **Pitwall Hub &amp; StrikerPi SQLite-DB:** [`telemetry_relay.py`](../../../strikerpi-hub/telemetry-relay/telemetry_relay.py) (`http://192.168.178.86:8080`) · [`agent_registry.json`](../../../strikerpi-hub/telemetry-relay/agent_registry.json) · [`general_sim_terminal.py`](../../../strikerpi-hub/general-sim/general_sim_terminal.py) · [`leitstand_db.py`](../../../strikerpi-hub/general-sim/leitstand_db.py) · [`test_leitstand_db.py`](../../../strikerpi-hub/general-sim/test_leitstand_db.py) · [`BIBLIOTHEKS_ORGANISATION_LEITFADEN.md`](../../../strikerpi-hub/general-sim/BIBLIOTHEKS_ORGANISATION_LEITFADEN.md)
+- **Leitstand-Handoffs (26.11.2026):** [`handoff_cyborg_tool_budget_20261126_1326.md`](file://192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_cyborg_tool_budget_20261126_1326.md) · [`handoff_general_sim_db_library_briefing_20261126_1555.md`](file://192.168.178.68/ac-sandbox/shared/agents/general-SIM/doc_handoffs/handoff_general_sim_db_library_briefing_20261126_1555.md)
 - **Rollen-Umsetzung &amp; Launcher:** [`rollen-terminals-pitwall-umsetzung.md`](../../../assetto-corsa-content/docs/03_agenten_system/rollen-terminals-pitwall-umsetzung.md) · [`Agent-Terminals.ps1`](file:///c:/Users/strik/git-labor/labs/Agent-Terminals.ps1)
 - **Archibald-Lüfterentwurf (`NOT DEPLOYED`):** [`tlp-idle.conf`](file:///c:/Users/strik/git-labor/fanscripts/tlp-idle.conf) · [`fan-watchdog.sh`](file:///c:/Users/strik/git-labor/fanscripts/fan-watchdog.sh) · [`fan-quiet-test.md`](file:///c:/Users/strik/git-labor/Systemtests/fan-quiet-test.md)
 

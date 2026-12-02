@@ -5,7 +5,7 @@
 # 5.7 System-Letztstand (23.11.2026): ToS-Bereinigung, Ollama-Hybrid-Architektur & Leitstand-Persistenz
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ Stand 24.11. (Parity, Qwen 3.5 & Nacharbeiten)](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-24.md) · **Nächstes:** [Änderungsprotokoll 11.11. (MQTT, Gatekeeper & Caddy) ➡️](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-11.md)
@@ -47,7 +47,7 @@ Nach dem Durcharbeiten dieses Protokolls kannst du:
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

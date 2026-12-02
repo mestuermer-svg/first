@@ -3,7 +3,7 @@
 > **Datum:** 07.11.2026
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (03 Python)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 03 Python](./README.md) · **Vorheriges:** [⬅️ 01 • Python Setup: uv, .venv, Pylance & Notebooks](./01_python-setup-uv-venv-und-notebooks.md) · **Nächstes:** [03 • Automatisierung, Datenanalyse & pytest ➡️](./03_python-automatisierung-datenanalyse-und-tests.md)
@@ -12,6 +12,7 @@
 - [01 • Python Setup: uv, .venv, Pylance & Notebooks](./01_python-setup-uv-venv-und-notebooks.md) · `.ipynb`
 - 👉 **[02 • Google GenAI SDK (google-genai) & Interactions API](./02_gemini-api-python-sdk-und-interactions.md)** *(aktuell)*
 - [03 • Automatisierung, Datenanalyse & pytest](./03_python-automatisierung-datenanalyse-und-tests.md) · `sensor_demo.py`
+- [04 • Python-Labor & Skript-Architektur (labs/03_python)](./04_python-labor-skripte-architektur-und-datenfluss.md) · [Lab 03](../../labs/03_python/README.md) · [🎬 Video-Bericht](./NOTEBOOKLM_VIDEO_BERICHT_PYTHON_LABOR_2026-11-30.md)
 
 **Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🧩 02 VS Code & MCP](../02_VSCode_Env/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🏎️ 06 AC KN5 Modding](../06_AC_KN5_Modding/README.md) · [🥽 07 VR Engineering](../07_VR_Engineering/README.md)
 
@@ -27,7 +28,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

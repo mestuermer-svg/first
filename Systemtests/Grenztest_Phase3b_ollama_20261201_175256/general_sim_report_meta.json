@@ -1,0 +1,8 @@
+{
+    "backend":  "ollama",
+    "model":  "qwen3.5:9b",
+    "duration_sec":  29.81,
+    "error":  null,
+    "prompt_tokens":  5575,
+    "output_tokens":  2365
+}

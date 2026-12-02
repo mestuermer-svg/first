@@ -1,0 +1,12 @@
+{
+    "run_id":  "grenztest_p3_gemini_opt_20261201_163521",
+    "backend":  "gemini",
+    "model":  "gemini-3.8-flash",
+    "thinking_level":  "medium",
+    "duration_sec":  42.07,
+    "input_tokens":  14046,
+    "output_tokens":  5164,
+    "thought_tokens":  0,
+    "text_chars":  15126,
+    "truncated_bug_fixed":  true
+}

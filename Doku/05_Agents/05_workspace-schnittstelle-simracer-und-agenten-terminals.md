@@ -3,7 +3,7 @@
 > **Datum:** 26.11.2026 *(Workspace-Isolation, XOR-Mutex &amp; 7-Rollen-Registry LIVE auf StrikerPi)*
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ 04 • Priming, Memory & Multi-Agent-Orchestrierung](./04_agenten-trainieren-primen-und-orchestrieren.md) · **Nächstes:** [06 • Multi-Workspace Netzwerk & 7-Rollen-Verbund ➡️](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
@@ -61,7 +61,7 @@ Details zu Implementierung, Abnahme und offenen Deploy-Schritten stehen in [Roll
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

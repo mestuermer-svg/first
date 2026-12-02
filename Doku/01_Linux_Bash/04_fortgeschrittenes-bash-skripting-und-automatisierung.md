@@ -5,7 +5,7 @@
 # 04 – Fortgeschrittenes Bash-Skripting & Automatisierungs-Pipelines
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (01 Linux & Bash)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 01 Linux & Bash](./README.md) · **Vorheriges:** [⬅️ 03 • Arch Linux, Omarchy, Remote-SSH & Nginx](./03_arch-linux-omarchy-und-remote-ssh.md) · **Nächstes:** [05 • Docker Grundlagen & Sandbox Micro-VMs (sbx) ➡️](./05_docker-und-sbx-micro-vms.md)
@@ -35,7 +35,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

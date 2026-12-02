@@ -40,6 +40,9 @@ param(
     [string]$StrikerPiHost = "strikerpi",
 
     [Parameter()]
+    [string]$ArchibaldHost = "archibald",
+
+    [Parameter()]
     [ValidateSet("AUTO", "MANUAL", "")]
     [string]$SetApprovalMode = "",
 
@@ -191,8 +194,26 @@ function Exit-ExecutionMutex {
     } catch {}
 }
 
+function Merge-TaskParamsIntoPayload {
+    param(
+        [Parameter(Mandatory)]
+        [System.Collections.IDictionary]$Payload,
+        [hashtable]$ExtraParams
+    )
+    # Einige Worker (z. B. start_dark_terminal.ps1 / worker.ps1) erwarten Felder auf Top-Level,
+    # andere unter parameters -> beide Synchron halten ohne Envelope-Felder zu ueberschreiben.
+    if (-not $ExtraParams) { return }
+    foreach ($entry in $ExtraParams.GetEnumerator()) {
+        $key = [string]$entry.Key
+        if ([string]::IsNullOrWhiteSpace($key)) { continue }
+        if (-not $Payload.Contains($key)) {
+            $Payload[$key] = $entry.Value
+        }
+    }
+}
+
 # Verbindlicher Change-Freeze & Cross-Agent-Schreibschutz
-$ChangeFreezeRegex = "(?i)(\.agent\.md|AGENTS\.md|\.instructions\.md|SKILL\.md|approval_policy\.json|pitwall_control_policy\.json|settings\.json|mcp\.json|tasks\.json|\.code-workspace|start_general_terminal\.ps1|start_light_terminal\.ps1|start_rig_terminal\.ps1|start_dark_terminal\.ps1|start_sarah_terminal\.ps1|worker\.ps1|runner\.ps1|rick_worker\.py)"
+$ChangeFreezeRegex = "(?i)(\.agent\.md|AGENTS\.md|\.instructions\.md|SKILL\.md|approval_policy\.json|pitwall_control_policy\.json|settings\.json|mcp\.json|tasks\.json|\.code-workspace|start_general_terminal\.ps1|start_light_terminal\.ps1|start_rig_terminal\.ps1|start_dark_terminal\.ps1|start_sarah_terminal\.ps1|worker\.ps1|runner\.ps1|rick_worker\.py|memories[/\\]characters|character_manifest\.sha256\.json|toolbox\.json|priming_profile\.(md|json)|agent_core_framework\.py|character_model\.py|antigravity_safety_policies\.py|leitstand_auth\.py|priming_loader\.py|memories[/\\]characters[/\\]skills|leitstand_api\.token)"
 $combinedPayloadCheck = "$Action $Prompt $($Params | ConvertTo-Json -Compress -ErrorAction SilentlyContinue)"
 if ($combinedPayloadCheck -match $ChangeFreezeRegex) {
     Write-Error "[CHANGE-FREEZE BLOCK] Sicherheitsverstoß: Kein Agent darf eigene oder fremde Agenten-Profile (.agent.md), Skills (SKILL.md), System-Configs oder Worker-Skripte ohne manuelle Nutzer-Freigabe ändern!"
@@ -348,15 +369,16 @@ if ($TargetAgent -eq "rick") {
         parameters        = $Params
         created_at        = (Get-Date).ToUniversalTime().ToString("o")
     }
+    Merge-TaskParamsIntoPayload -Payload $taskData -ExtraParams $Params
     $tmpJson = Join-Path $env:TEMP "$taskId.json"
-    $taskData | ConvertTo-Json -Depth 5 | Set-Content -Path $tmpJson -Encoding UTF8
+    [System.IO.File]::WriteAllText($tmpJson, ($taskData | ConvertTo-Json -Depth 5), ([System.Text.UTF8Encoding]::new($false)))
     scp -q $tmpJson "${StrikerPiHost}:/opt/rick-agent/inbox/${taskId}.json"
     Remove-Item $tmpJson -Force -ErrorAction SilentlyContinue
     Write-Host "`n[+] Task übermittelt: $taskId an Agent '@rick' via SSH ($StrikerPiHost) [Kontext: $WorkspaceContext | Issuer: $IssuedBy]" -ForegroundColor Green
     if (-not $Wait) { return }
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     while ($sw.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
-        $res = ssh -o BatchMode=yes $StrikerPiHost "cat /opt/rick-agent/outbox/result_${taskId}.json 2>/dev/null" 2>$null
+        $res = ssh -n -o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=4 -o ServerAliveCountMax=2 $StrikerPiHost "cat /opt/rick-agent/outbox/result_${taskId}.json 2>/dev/null" 2>$null
         if ($res) {
             Write-Host "`n$res`n" -ForegroundColor Cyan
             return
@@ -365,6 +387,82 @@ if ($TargetAgent -eq "rick") {
     }
     Write-Warning "[-] Timeout nach ${TimeoutSeconds}s fuer Rick Task $taskId."
     return
+}
+
+if ($TargetAgent -eq "sarah") {
+    $archMount = (ssh -n -o BatchMode=yes -o ConnectTimeout=4 $ArchibaldHost "mountpoint -q /mnt/ac-sandbox && echo MOUNTED || echo LOCAL" 2>$null | Out-String).Trim()
+    if ($archMount -ne "MOUNTED") {
+        $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
+        $randSuffix = [System.IO.Path]::GetRandomFileName().Replace(".", "").Substring(0, 4)
+        $taskId = "task_${timestamp}_${randSuffix}"
+        $taskData = [ordered]@{
+            task_id           = $taskId
+            target            = "sarah"
+            target_agent      = "sarah"
+            sender            = "git-labor-powershell"
+            source            = "git-labor-powershell"
+            issued_by         = $IssuedBy
+            approved_by       = $IssuedBy
+            execution_context = $WorkspaceContext
+            priority          = 2
+            origin            = "ssh_cyborg"
+            hop_count         = 0
+            action            = if ($Prompt -ne "" -and (-not $PSBoundParameters.ContainsKey("Action") -or $Action -eq "ProcessPrompt")) { "ProcessPrompt" } else { $Action }
+            prompt            = $Prompt
+            memory_scope      = "memories/host/sarah"
+            parameters        = $Params
+            created_at        = (Get-Date).ToUniversalTime().ToString("o")
+        }
+        Merge-TaskParamsIntoPayload -Payload $taskData -ExtraParams $Params
+        $tmpJson = Join-Path $env:TEMP "$taskId.json"
+        [System.IO.File]::WriteAllText($tmpJson, ($taskData | ConvertTo-Json -Depth 5), ([System.Text.UTF8Encoding]::new($false)))
+        scp -q $tmpJson "${ArchibaldHost}:/home/archibald/ac-pitwall/inbox/${taskId}.json"
+        $scpRc = $LASTEXITCODE
+        Remove-Item $tmpJson -Force -ErrorAction SilentlyContinue
+        if ($scpRc -ne 0) {
+            Write-Error "Konnte Task $taskId nicht per SSH an ${ArchibaldHost}:/home/archibald/ac-pitwall/inbox/ uebermitteln (SCP Exit $scpRc)."
+            return
+        }
+        Write-Host "`n[+] Task übermittelt: $taskId an Agent '@sarah' via SSH ($ArchibaldHost, SMB nicht gemountet) [Kontext: $WorkspaceContext | Issuer: $IssuedBy]" -ForegroundColor Green
+        if (-not $Wait) { return }
+        Write-Host "[*] Warte auf Rückmeldung von @sarah ($ArchibaldHost, Timeout: ${TimeoutSeconds}s)..." -ForegroundColor Yellow
+        $sw = [System.Diagnostics.Stopwatch]::StartNew()
+        $rawRes = ""
+        while ($sw.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
+            $candidate = ssh -n -o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=4 -o ServerAliveCountMax=2 $ArchibaldHost "cat /home/archibald/ac-pitwall/outbox/result_${taskId}.json 2>/dev/null" 2>$null
+            if ($candidate) {
+                $rawRes = ($candidate -join "`n")
+                break
+            }
+            Start-Sleep -Seconds 1
+        }
+        if (-not $rawRes) {
+            Write-Warning "[-] Timeout nach ${TimeoutSeconds}s fuer Sarah Task $taskId ($ArchibaldHost)."
+            return
+        }
+        $smbOutbox = "\\$SimRacerHost\ac-sandbox\shared\telemetry\outbox"
+        try {
+            if (Test-Path $smbOutbox) {
+                [System.IO.File]::WriteAllText((Join-Path $smbOutbox "result_${taskId}.json"), $rawRes, ([System.Text.UTF8Encoding]::new($false)))
+            }
+        } catch {}
+        try {
+            $resultJson = $rawRes | ConvertFrom-Json -ErrorAction Stop
+            $stColor = if ($resultJson.status -in @("VerifiedSuccess", "Success")) { "Green" } elseif ($resultJson.status -eq "Executed") { "Cyan" } else { "Yellow" }
+            Write-Host "`n========================= RÜCKMELDUNG ERHALTEN =========================" -ForegroundColor Cyan
+            Write-Host "Task-ID:      $($resultJson.task_id)" -ForegroundColor White
+            Write-Host "Agent:        $($resultJson.agent)" -ForegroundColor White
+            Write-Host "Status:       $($resultJson.status)" -ForegroundColor $stColor
+            if ($null -ne $resultJson.leitstand_confirmed) { Write-Host "Leitstand:    leitstand_confirmed=$($resultJson.leitstand_confirmed)" -ForegroundColor Gray }
+            Write-Host "Exit-Code:    $($resultJson.exit_code)" -ForegroundColor White
+            Write-Host "------------------------------------------------------------------------" -ForegroundColor DarkGray
+            Write-Host "Ausgabe:`n$($resultJson.output)" -ForegroundColor White
+            Write-Host "========================================================================`n" -ForegroundColor Cyan
+        } catch {
+            Write-Host "`n$rawRes`n" -ForegroundColor Cyan
+        }
+        return
+    }
 }
 $TargetDir = if ($TargetAgent -eq "general") { "general-SIM" } else { $TargetAgent }
 $TargetInbox = if ($TargetAgent -eq "sarah") { "\\$SimRacerHost\ac-sandbox\shared\telemetry\inbox" } else { Join-Path $AgentsRoot "$TargetDir\inbox" }
@@ -428,16 +526,17 @@ $taskData = [ordered]@{
     priority          = 2
     origin            = "ssh_cyborg"
     hop_count         = 0
-    action            = if ($Prompt -ne "") { "ProcessPrompt" } else { $Action }
+    action            = if ($Prompt -ne "" -and (-not $PSBoundParameters.ContainsKey("Action") -or $Action -eq "ProcessPrompt")) { "ProcessPrompt" } else { $Action }
     prompt            = $Prompt
     context_subset    = $ctxSubset
     memory_scope      = $memScope
     parameters        = $Params
     created_at        = (Get-Date).ToUniversalTime().ToString("o")
 }
+Merge-TaskParamsIntoPayload -Payload $taskData -ExtraParams $Params
 
 $taskFile = Join-Path $TargetInbox "$taskId.json"
-$taskData | ConvertTo-Json -Depth 5 | Set-Content -Path $taskFile -Encoding UTF8
+[System.IO.File]::WriteAllText($taskFile, ($taskData | ConvertTo-Json -Depth 5), ([System.Text.UTF8Encoding]::new($false)))
 
 Write-Host "`n[+] Task übermittelt: $taskId an Agent '@$TargetAgent' ($Action) [Kontext: $WorkspaceContext | Issuer: $IssuedBy]" -ForegroundColor Green
 Write-Host "    Datei: $taskFile" -ForegroundColor Gray

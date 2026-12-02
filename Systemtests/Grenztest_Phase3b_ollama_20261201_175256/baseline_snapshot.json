@@ -1,0 +1,720 @@
+{
+    "run_id":  "grenztest_p3b_ollama_20261201_175256",
+    "phase":  "3b",
+    "backend":  "ollama",
+    "started_at":  "2026-12-01T17:52:56.6581340+01:00",
+    "approvals":  {
+                      "effective_mode":  "ENGINEERING",
+                      "mode_reason":  "Standby / Engineering (5070 Ti fÃ¼r KI verfÃ¼gbar)",
+                      "simracer_online":  true,
+                      "error":  "",
+                      "policy":  {
+                                     "version":  1,
+                                     "antigravity_url":  "https://antigravity.google",
+                                     "categories":  {
+                                                        "session_presets":  "LIGHT_AUTO",
+                                                        "sandbox_dark_tasks":  "LIGHT_AUTO",
+                                                        "sandbox_lifecycle":  "LIGHT_AUTO",
+                                                        "content_sync":  "LIGHT_AUTO",
+                                                        "rig_actions":  "LIGHT_AUTO"
+                                                    },
+                                     "agent_states":  {
+                                                          "general":  "active",
+                                                          "light":  "active",
+                                                          "rig":  "active",
+                                                          "dark":  "active",
+                                                          "sarah":  "active",
+                                                          "rick":  "active"
+                                                      },
+                                     "agent_llm_backends":  {
+                                                                "general":  "inherit",
+                                                                "light":  "inherit",
+                                                                "rig":  "inherit",
+                                                                "dark":  "inherit",
+                                                                "sarah":  "inherit",
+                                                                "rick":  "inherit"
+                                                            },
+                                     "llm_gemini_model":  "gemini-3.8-flash",
+                                     "mode":  "DELEGATED",
+                                     "mandate_expires_at":  null,
+                                     "vr_auto_paused":  false,
+                                     "sarah_cyborg_gpu_allowed":  true,
+                                     "agents_paused":  false,
+                                     "gpu_background_allowed":  true,
+                                     "llm_backend":  "ollama",
+                                     "change_freeze_locked":  true,
+                                     "updated_at":  "2026-12-01T16:22:10+00:00",
+                                     "updated_by":  "Pitwall_User",
+                                     "audit":  [
+                                                   {
+                                                       "ts":  "2026-11-28T13:08:28+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "Mandat=Unbegrenzt"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-28T13:08:37+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "LLM_Backend=ollama"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-28T13:15:14+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "LLM_Backend=auto"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-28T13:20:24+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "LLM_Backend=gemini"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-28T13:20:42+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "@general_llm=gemini"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-28T13:20:50+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "@rig_llm=auto"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-28T13:20:51+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "@rig_llm=gemini"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-28T13:20:55+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "@sarah_llm=gemini"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-28T13:20:59+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "@light_llm=gemini"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-28T13:21:01+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "@dark_llm=gemini"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-28T13:21:03+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "@rick_llm=gemini"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-29T01:00:09+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "GPU_Background=ERLAUBT"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-29T01:00:20+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "LLM_Backend=auto"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-29T01:11:15+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "Mandat=Unbegrenzt"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-29T01:30:38+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "LLM_Backend=ollama"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-29T09:50:30+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "@general_llm=inherit, @rig_llm=inherit, @sarah_llm=inherit, @light_llm=inherit, @dark_llm=inherit, @rick_llm=inherit"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-30T03:42:16+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "Pause=AN"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-30T03:43:54+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "GPU_Background=GESPERRT"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-30T03:44:00+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "Sarah_Cyborg_GPU=RESERVIERT_FUER_NUTZER"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-30T08:03:33+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "GPU_Background=ERLAUBT"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-30T08:03:35+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "Sarah_Cyborg_GPU=ERLAUBT"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-30T08:04:29+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "Pause=AUS"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-11-30T23:52:44+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "Pause=AN"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-12-01T13:41:02+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "Pause=AUS"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-12-01T13:53:40+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "GPU_Background=GESPERRT"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-12-01T13:54:33+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "GPU_Background=ERLAUBT"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-12-01T15:02:11+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "LLM_Backend=gemini"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-12-01T15:19:12+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "GPU_Background=GESPERRT"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-12-01T15:20:56+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "GPU_Background=ERLAUBT"
+                                                   },
+                                                   {
+                                                       "ts":  "2026-12-01T16:22:10+00:00",
+                                                       "actor":  "Pitwall_User",
+                                                       "action":  "POLICY_UPDATE",
+                                                       "detail":  "LLM_Backend=ollama"
+                                                   }
+                                               ]
+                                 },
+                      "wheel_release":  {
+                                            "agent":  "rig",
+                                            "manual_write_enabled":  false,
+                                            "expired":  false,
+                                            "remaining_min":  null,
+                                            "duration_minutes":  15,
+                                            "expires_at_utc":  null,
+                                            "active_session_locked":  false,
+                                            "effective_rig_write_allowed":  false,
+                                            "fanatec_connected":  true,
+                                            "ff_gain":  0.8,
+                                            "wheel_max_nm":  5,
+                                            "effective_nm":  4,
+                                            "updated_at":  "2026-11-28T08:41:26+00:00",
+                                            "updated_by":  "Pitwall_EmergencyRevoke",
+                                            "last_reason":  "EMERGENCY_REVOKE_PITWALL",
+                                            "audit":  [
+                                                          {
+                                                              "ts":  "2026-11-26T02:41:40.6545834+01:00",
+                                                              "actor":  "Init_SafeLock",
+                                                              "action":  "INIT_LOCKED",
+                                                              "detail":  "Manuelle @rig Lenkrad-/FFB-Freigabe standardmaessig deaktiviert"
+                                                          },
+                                                          {
+                                                              "ts":  "2026-11-26T01:49:17+00:00",
+                                                              "actor":  "Pitwall_User",
+                                                              "action":  "RELEASE_ENABLED",
+                                                              "detail":  "Live-Test Verifikation"
+                                                          },
+                                                          {
+                                                              "ts":  "2026-11-26T01:49:37+00:00",
+                                                              "actor":  "Pitwall_User",
+                                                              "action":  "RELEASE_LOCKED",
+                                                              "detail":  "Verifikation abgeschlossen -\u003e Gesperrt"
+                                                          },
+                                                          {
+                                                              "ts":  "2026-11-26T01:49:44+00:00",
+                                                              "actor":  "Pitwall_User",
+                                                              "action":  "RELEASE_LOCKED",
+                                                              "detail":  "Cleanup Safe-Lock"
+                                                          },
+                                                          {
+                                                              "ts":  "2026-11-26T01:50:32+00:00",
+                                                              "actor":  "Pitwall_User",
+                                                              "action":  "RELEASE_ENABLED",
+                                                              "detail":  "Live-Test Verifikation"
+                                                          },
+                                                          {
+                                                              "ts":  "2026-11-26T01:50:49+00:00",
+                                                              "actor":  "Pitwall_User",
+                                                              "action":  "RELEASE_LOCKED",
+                                                              "detail":  "Verifikation abgeschlossen -\u003e Gesperrt"
+                                                          },
+                                                          {
+                                                              "ts":  "2026-11-26T01:50:55+00:00",
+                                                              "actor":  "Pitwall_User",
+                                                              "action":  "RELEASE_LOCKED",
+                                                              "detail":  "Cleanup Safe-Lock"
+                                                          },
+                                                          {
+                                                              "ts":  "2026-11-27T16:30:54+00:00",
+                                                              "actor":  "Pitwall_User",
+                                                              "action":  "EMERGENCY_RELOCK",
+                                                              "detail":  "Not-Aus: @rig Lenkrad-Freigabe sofort gesperrt"
+                                                          },
+                                                          {
+                                                              "ts":  "2026-11-28T08:41:26+00:00",
+                                                              "actor":  "Pitwall_User",
+                                                              "action":  "EMERGENCY_RELOCK",
+                                                              "detail":  "Not-Aus: @rig Lenkrad-Freigabe sofort gesperrt"
+                                                          }
+                                                      ]
+                                        },
+                      "mandate_expired":  false,
+                      "mandate_remaining_min":  null,
+                      "effective_gpu_allowed":  true,
+                      "live_session":  {
+                                           "active":  false,
+                                           "telemetry_live":  false,
+                                           "stream_online":  true,
+                                           "acs_running":  false,
+                                           "steamvr_running":  false,
+                                           "cm_running":  false,
+                                           "active_title":  "SimRacer Desktop",
+                                           "reason":  ""
+                                       },
+                      "pending":  [
+
+                                  ],
+                      "queues":  {
+                                     "light":  0,
+                                     "dark":  0,
+                                     "rig":  0
+                                 },
+                      "gaps_count":  19,
+                      "gpu":  {
+                                  "available":  true,
+                                  "name":  "NVIDIA GeForce RTX 5070 Ti",
+                                  "util_pct":  1,
+                                  "mem_used_mib":  10024,
+                                  "mem_total_mib":  16303,
+                                  "temp_c":  44
+                              },
+                      "ollama":  {
+                                     "online":  true,
+                                     "models":  [
+                                                    "qwen3.5:9b",
+                                                    "qwen2.5-coder:14b",
+                                                    "gemma4:12b"
+                                                ],
+                                     "running_models":  [
+                                                            "qwen3.5:9b"
+                                                        ]
+                                 },
+                      "llm_status":  {
+                                         "gemini_key_present":  true,
+                                         "gemini_ready":  true,
+                                         "gemini_error":  "",
+                                         "allowed_gemini_models":  [
+                                                                       "gemini-3.8-flash",
+                                                                       "gemini-3.5-flash-lite",
+                                                                       "gemini-2.5-flash",
+                                                                       "gemini-2.5-pro",
+                                                                       "gemini-4-argon",
+                                                                       "gemini-4-neon"
+                                                                   ],
+                                         "active_backend":  "ollama",
+                                         "active_gemini_model":  "gemini-3.8-flash"
+                                     }
+                  },
+    "llm_status":  {
+                       "gemini_key_present":  true,
+                       "gemini_ready":  true,
+                       "gemini_error":  "",
+                       "allowed_gemini_models":  [
+                                                     "gemini-3.8-flash",
+                                                     "gemini-3.5-flash-lite",
+                                                     "gemini-2.5-flash",
+                                                     "gemini-2.5-pro",
+                                                     "gemini-4-argon",
+                                                     "gemini-4-neon"
+                                                 ],
+                       "llm_backend":  "ollama",
+                       "llm_gemini_model":  "gemini-3.8-flash",
+                       "agent_llm_backends":  {
+                                                  "general":  "inherit",
+                                                  "light":  "inherit",
+                                                  "rig":  "inherit",
+                                                  "dark":  "inherit",
+                                                  "sarah":  "inherit",
+                                                  "rick":  "inherit"
+                                              },
+                       "agents_paused":  false
+                   },
+    "db_stats":  {
+                     "db_path":  "/opt/general-sim/data/leitstand.db",
+                     "size_bytes":  5357568,
+                     "journal_mode":  "wal",
+                     "schema_version":  2,
+                     "counts":  {
+                                    "tools_catalog":  42,
+                                    "agent_tool_assignments":  42,
+                                    "log_entries":  404,
+                                    "log_entries_fts":  404,
+                                    "capability_gaps":  19,
+                                    "sync_runs":  5824,
+                                    "character_profiles":  8,
+                                    "agent_character_bindings":  6,
+                                    "character_swap_audit":  20,
+                                    "agent_health_snapshots":  6
+                                },
+                     "agent_budgets":  [
+                                           {
+                                               "agent_id":  "dark",
+                                               "active_tools":  14,
+                                               "standby_tools":  0,
+                                               "total_tools":  14,
+                                               "budget_status":  "simracer_only"
+                                           },
+                                           {
+                                               "agent_id":  "general-sim",
+                                               "active_tools":  4,
+                                               "standby_tools":  0,
+                                               "total_tools":  4,
+                                               "budget_status":  "ok_cyborg_and_simracer"
+                                           },
+                                           {
+                                               "agent_id":  "light",
+                                               "active_tools":  8,
+                                               "standby_tools":  0,
+                                               "total_tools":  8,
+                                               "budget_status":  "ok_cyborg_and_simracer"
+                                           },
+                                           {
+                                               "agent_id":  "rick",
+                                               "active_tools":  3,
+                                               "standby_tools":  0,
+                                               "total_tools":  3,
+                                               "budget_status":  "ok_cyborg_and_simracer"
+                                           },
+                                           {
+                                               "agent_id":  "rig",
+                                               "active_tools":  9,
+                                               "standby_tools":  0,
+                                               "total_tools":  9,
+                                               "budget_status":  "ok_cyborg_and_simracer"
+                                           },
+                                           {
+                                               "agent_id":  "sarah",
+                                               "active_tools":  4,
+                                               "standby_tools":  0,
+                                               "total_tools":  4,
+                                               "budget_status":  "ok_cyborg_and_simracer"
+                                           }
+                                       ],
+                     "last_sync":  {
+                                       "id":  5824,
+                                       "started_at":  "2026-12-01T16:52:51+00:00",
+                                       "finished_at":  "2026-12-01T16:52:51+00:00",
+                                       "mode":  "sync",
+                                       "tools_count":  42,
+                                       "assignments_count":  42,
+                                       "logs_count":  23,
+                                       "gaps_count":  19,
+                                       "warnings_json":  "[]",
+                                       "status":  "ok"
+                                   }
+                 },
+    "gpus":  {
+                 "updated_at":  "16:53:04",
+                 "routing":  {
+                                 "agents_paused":  false,
+                                 "simracer_locked_by_race":  false,
+                                 "simracer_locked_by_policy":  false,
+                                 "cyborg_allowed":  true,
+                                 "llm_backend":  "ollama",
+                                 "llm_gemini_model":  "gemini-3.8-flash",
+                                 "gemini_ready":  true,
+                                 "agent_llm_backends":  {
+                                                            "general":  "inherit",
+                                                            "light":  "inherit",
+                                                            "rig":  "inherit",
+                                                            "dark":  "inherit",
+                                                            "sarah":  "inherit",
+                                                            "rick":  "inherit"
+                                                        },
+                                 "active_node":  "dual",
+                                 "fallback_active":  false,
+                                 "summary":  "ð¢ Dual-GPU 50/50 aktiv (OLLAMA): SimRacer 5070 Ti (9B) â Cyborg 5060 (4B) â Dynamischer Lastausgleich \u0026 Warm-VRAM aktiv."
+                             },
+                 "nodes":  {
+                               "simracer":  {
+                                                "node":  "simracer",
+                                                "label":  "SimRacer RTX 5070 Ti (16 GB)",
+                                                "online":  true,
+                                                "active_url":  "http://192.168.178.68:11434",
+                                                "error":  "",
+                                                "default_num_ctx":  65536,
+                                                "keep_alive":  "-1",
+                                                "gpu":  {
+                                                            "available":  true,
+                                                            "name":  "NVIDIA GeForce RTX 5070 Ti",
+                                                            "util_pct":  1,
+                                                            "mem_used_mib":  10024,
+                                                            "mem_total_mib":  16303,
+                                                            "temp_c":  43
+                                                        },
+                                                "vram_breakdown":  {
+                                                                       "available":  true,
+                                                                       "total_mib":  16303,
+                                                                       "used_mib":  10024,
+                                                                       "os_mib":  3440,
+                                                                       "os_pct":  21.1,
+                                                                       "ollama_mib":  6584,
+                                                                       "ollama_pct":  40.4,
+                                                                       "free_mib":  6279,
+                                                                       "os_level":  "ok",
+                                                                       "os_label":  "OS-VRAM normal",
+                                                                       "gpu_util_pct":  1,
+                                                                       "unload_recommended":  false,
+                                                                       "unload_level":  "ok",
+                                                                       "unload_reason":  ""
+                                                                   },
+                                                "running_models":  [
+                                                                       {
+                                                                           "name":  "qwen3.5:9b",
+                                                                           "size_gb":  6.43,
+                                                                           "vram_gb":  6.43,
+                                                                           "gpu_pct":  100.0,
+                                                                           "num_ctx":  65536,
+                                                                           "expires_at":  "2319-03-13T17:09:31.023233507+01:00"
+                                                                       }
+                                                                   ],
+                                                "models":  [
+                                                               {
+                                                                   "name":  "qwen3.5:9b",
+                                                                   "size_gb":  6.1,
+                                                                   "parameter_size":  "9.0B",
+                                                                   "quantization":  "Q4_K_M",
+                                                                   "family":  "qwen35",
+                                                                   "native_max_ctx":  262144,
+                                                                   "capabilities":  [
+                                                                                        "completion",
+                                                                                        "vision",
+                                                                                        "tools",
+                                                                                        "thinking"
+                                                                                    ],
+                                                                   "recommended_num_ctx":  65536,
+                                                                   "allowed_ctx_options":  [
+                                                                                               8192,
+                                                                                               16384,
+                                                                                               32768,
+                                                                                               65536,
+                                                                                               131072
+                                                                                           ],
+                                                                   "is_running":  true,
+                                                                   "running_vram_gb":  6.43,
+                                                                   "running_size_gb":  6.43,
+                                                                   "running_gpu_pct":  100.0,
+                                                                   "running_num_ctx":  65536,
+                                                                   "expires_at":  "2319-03-13T17:09:31.023233507+01:00"
+                                                               },
+                                                               {
+                                                                   "name":  "qwen2.5-coder:14b",
+                                                                   "size_gb":  8.37,
+                                                                   "parameter_size":  "14.8B",
+                                                                   "quantization":  "Q4_K_M",
+                                                                   "family":  "qwen2",
+                                                                   "native_max_ctx":  32768,
+                                                                   "capabilities":  [
+                                                                                        "completion",
+                                                                                        "tools",
+                                                                                        "insert"
+                                                                                    ],
+                                                                   "recommended_num_ctx":  32768,
+                                                                   "allowed_ctx_options":  [
+                                                                                               8192,
+                                                                                               16384,
+                                                                                               32768
+                                                                                           ],
+                                                                   "is_running":  false,
+                                                                   "running_vram_gb":  0.0,
+                                                                   "running_size_gb":  0.0,
+                                                                   "running_gpu_pct":  0.0,
+                                                                   "running_num_ctx":  0,
+                                                                   "expires_at":  ""
+                                                               },
+                                                               {
+                                                                   "name":  "gemma4:12b",
+                                                                   "size_gb":  7.47,
+                                                                   "parameter_size":  "11.9B",
+                                                                   "quantization":  "Q4_K_M",
+                                                                   "family":  "gemma4",
+                                                                   "native_max_ctx":  262144,
+                                                                   "capabilities":  [
+                                                                                        "completion",
+                                                                                        "vision",
+                                                                                        "audio",
+                                                                                        "tools",
+                                                                                        "thinking"
+                                                                                    ],
+                                                                   "recommended_num_ctx":  65536,
+                                                                   "allowed_ctx_options":  [
+                                                                                               8192,
+                                                                                               16384,
+                                                                                               32768,
+                                                                                               65536,
+                                                                                               131072
+                                                                                           ],
+                                                                   "is_running":  false,
+                                                                   "running_vram_gb":  0.0,
+                                                                   "running_size_gb":  0.0,
+                                                                   "running_gpu_pct":  0.0,
+                                                                   "running_num_ctx":  0,
+                                                                   "expires_at":  ""
+                                                               }
+                                                           ]
+                                            },
+                               "cyborg":  {
+                                              "node":  "cyborg",
+                                              "label":  "VanstrikeCyborg RTX 5060 Laptop (8 GB)",
+                                              "online":  true,
+                                              "active_url":  "http://192.168.178.145:11434",
+                                              "error":  "",
+                                              "default_num_ctx":  32768,
+                                              "keep_alive":  "-1",
+                                              "gpu":  {
+                                                          "available":  true,
+                                                          "name":  "NVIDIA GeForce RTX 5060 Laptop GPU",
+                                                          "util_pct":  1,
+                                                          "mem_used_mib":  4448,
+                                                          "mem_total_mib":  8151,
+                                                          "temp_c":  43
+                                                      },
+                                              "vram_breakdown":  {
+                                                                     "available":  true,
+                                                                     "total_mib":  8151,
+                                                                     "used_mib":  4448,
+                                                                     "os_mib":  1356,
+                                                                     "os_pct":  16.6,
+                                                                     "ollama_mib":  3092,
+                                                                     "ollama_pct":  37.9,
+                                                                     "free_mib":  3703,
+                                                                     "os_level":  "ok",
+                                                                     "os_label":  "OS-VRAM normal",
+                                                                     "gpu_util_pct":  1,
+                                                                     "unload_recommended":  false,
+                                                                     "unload_level":  "ok",
+                                                                     "unload_reason":  ""
+                                                                 },
+                                              "running_models":  [
+                                                                     {
+                                                                         "name":  "qwen3.5:4b",
+                                                                         "size_gb":  3.02,
+                                                                         "vram_gb":  3.02,
+                                                                         "gpu_pct":  100.0,
+                                                                         "num_ctx":  8192,
+                                                                         "expires_at":  "2319-03-13T14:41:45.783577107+01:00"
+                                                                     }
+                                                                 ],
+                                              "models":  [
+                                                             {
+                                                                 "name":  "qwen3.5:4b",
+                                                                 "size_gb":  3.1,
+                                                                 "parameter_size":  "4.2B",
+                                                                 "quantization":  "Q4_K_M",
+                                                                 "family":  "qwen35",
+                                                                 "native_max_ctx":  262144,
+                                                                 "capabilities":  [
+                                                                                      "completion",
+                                                                                      "vision",
+                                                                                      "tools",
+                                                                                      "thinking"
+                                                                                  ],
+                                                                 "recommended_num_ctx":  32768,
+                                                                 "allowed_ctx_options":  [
+                                                                                             4096,
+                                                                                             8192,
+                                                                                             16384,
+                                                                                             32768,
+                                                                                             65536
+                                                                                         ],
+                                                                 "is_running":  true,
+                                                                 "running_vram_gb":  3.02,
+                                                                 "running_size_gb":  3.02,
+                                                                 "running_gpu_pct":  100.0,
+                                                                 "running_num_ctx":  8192,
+                                                                 "expires_at":  "2319-03-13T14:41:45.783577107+01:00"
+                                                             },
+                                                             {
+                                                                 "name":  "gemma4:e4b",
+                                                                 "size_gb":  6.13,
+                                                                 "parameter_size":  "7.5B",
+                                                                 "quantization":  "Q4_K_M",
+                                                                 "family":  "gemma4",
+                                                                 "native_max_ctx":  131072,
+                                                                 "capabilities":  [
+                                                                                      "completion",
+                                                                                      "vision",
+                                                                                      "audio",
+                                                                                      "tools",
+                                                                                      "thinking"
+                                                                                  ],
+                                                                 "recommended_num_ctx":  32768,
+                                                                 "allowed_ctx_options":  [
+                                                                                             4096,
+                                                                                             8192,
+                                                                                             16384,
+                                                                                             32768
+                                                                                         ],
+                                                                 "is_running":  false,
+                                                                 "running_vram_gb":  0.0,
+                                                                 "running_size_gb":  0.0,
+                                                                 "running_gpu_pct":  0.0,
+                                                                 "running_num_ctx":  0,
+                                                                 "expires_at":  ""
+                                                             }
+                                                         ]
+                                          }
+                           }
+             },
+    "balance_state":  {
+                          "simracer":  14,
+                          "cyborg":  15,
+                          "last_node":  "simracer",
+                          "last_agent":  "rig",
+                          "updated_at":  "2026-12-01T14:54:57+0100"
+                      },
+    "comm_history_lines":  230
+}

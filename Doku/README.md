@@ -1,13 +1,13 @@
 > **Thema:** Zentrales Handbuch & Inhaltsverzeichnis der Wissensdatenbank (`Doku/`) im Test- und Lern-Workspace `git-labor`
 > **Autor:** Michael Stürmer
-> **Datum:** 29.11.2026
+> **Datum:** 02.12.2026
 
 # Wissensdatenbank & Lern-Handbuch (`git-labor/Doku`)
 
-Willkommen in der neu strukturierten Dokumentation des **`git-labor` Test- und Lern-Workspaces**. Neben den allgemeinen Entwicklungs-, System- und KI-Themen stehen nun **7 klar getrennte Fachrubriken** inklusive praxisnaher Modding- & VR-Labore bereit, die nach den Vorgaben aus `agent_ruler.md` und `Agent-guidline.md` (mit standardmäßig geschlossenen `<details>`-Kapiteln) aufbereitet sind.
+Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- und Lern-Workspaces**. Sie dient als allumfassende Hauptdokumentation über **7 klar getrennte Fachrubriken** inklusive praxisnaher Modding- & VR-Labore und integriert bereichsspezifisch ausgegliederte Workspace-Dokumentationen (wie das SimRacing- & Sandbox-Teilband in [`assetto-corsa-content/docs/`](../../assetto-corsa-content/docs/README.md)) als nahtlos verknüpfte Teilbände. Alle Module folgen den Vorgaben aus `agent_ruler.md` und `Agent-guidline.md` (beim Öffnen mit ausgeklappter **Doku-Navigation** und **Kernkonzepten**, eingeklappten und um **2 Tabulatorsprünge** eingerückten Subklappbereichen sowie zentraler farbiger Gestaltung über [`.vscode/doku-minimap.css`](../.vscode/doku-minimap.css)).
 
 <details>
-<summary><b>Architektur der 5 Lern- & Test-Rubriken</b></summary>
+<summary><b>Architektur der 7 Lern- &amp; Test-Rubriken</b></summary>
 
 <div class="doku-arch-flow">
 <div class="doku-arch-root-wrap">
@@ -16,6 +16,7 @@ Willkommen in der neu strukturierten Dokumentation des **`git-labor` Test- und L
 <div class="doku-arch-root-links">
 <a href="./README.md" title="Zentrales Handbuch (Doku/README.md)">📚 Doku-Zentrale</a>
 <a href="../README.md" title="Haupt-README des Repositories">🏠 Workspace-Root</a>
+<a href="../../assetto-corsa-content/docs/README.md" title="Ausgegliederter SimRacing-Teilband (assetto-corsa-content/docs)">🏎️ Teilband AC-Workspace (docs/)</a>
 <a href="../labs/01_linux_bash/check-env.sh" title="Bash Lab: check-env.sh">🐧 Lab 01 (.sh)</a>
 <a href="../labs/03_python/sensor_demo.py" title="Python Lab: sensor_demo.py">🐍 Lab 03 (.py)</a>
 <a href="../labs/04_js_ts_web/rechner.html" title="Web Lab: rechner.html">🌐 Lab 04 (.html)</a>
@@ -42,6 +43,7 @@ Willkommen in der neu strukturierten Dokumentation des **`git-labor` Test- und L
 <div class="doku-arch-row"><a href="./02_VSCode_Env/02_git-github-und-multi-root-workspaces.md" style="color:inherit;text-decoration:none;flex:1;" title="02_VSCode_Env/02_git-github-und-multi-root-workspaces.md">• Git 4-Stufen-Workflow & Multi-Root</a><a class="doku-arch-badge" href="../git-labor.code-workspace" title="Direktlink: git-labor.code-workspace">Workspace</a></div>
 <div class="doku-arch-row"><a href="./02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md" style="color:inherit;text-decoration:none;flex:1;" title="02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md">• MCP-Server, Ollama (:11434) &amp; Ports (Archiv: Proxy)</a><a class="doku-arch-badge" href="../.vscode/mcp.json" title="Direktlink: .vscode/mcp.json">mcp.json</a></div>
 <div class="doku-arch-row"><a href="./02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md" style="color:inherit;text-decoration:none;flex:1;" title="02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md">• Gemini Ökosystem, API-Keys & Hardware</a><a class="doku-arch-badge" href="./02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md" title="Direktlink: 02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md">AI Studio</a></div>
+<div class="doku-arch-row"><a href="./02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md" style="color:inherit;text-decoration:none;flex:1;" title="02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">• 5-Knoten-Verbund, 7-Rollen-Registry &amp; Parity</a><a class="doku-arch-badge" href="./02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md" title="Direktlink: 02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">Verbund</a></div>
 </div>
 </div>
 <div class="doku-arch-card r3">
@@ -69,6 +71,7 @@ Willkommen in der neu strukturierten Dokumentation des **`git-labor` Test- und L
 <div class="doku-arch-row"><a href="./05_Agents/02_agenten-erstellen-instructions-rules-und-prompts.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/02_agenten-erstellen-instructions-rules-und-prompts.md">• Erstellen: Instructions & *.agent.md</a><a class="doku-arch-badge" href="../AGENTS.md" title="Direktlink: AGENTS.md">AGENTS.md</a></div>
 <div class="doku-arch-row"><a href="./05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">• Ausrüsten: Skills, geminiDocs MCP, llms.txt</a><a class="doku-arch-badge" href="../.agents/skills/live-transfer-status-monitor/SKILL.md" title="Direktlink: .agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></div>
 <div class="doku-arch-row"><a href="./05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">• Trainieren: Priming, Memory & General Agent</a><a class="doku-arch-badge" href="./05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md" title="Direktlink: 05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">Orchestrator</a></div>
+<div class="doku-arch-row"><a href="./05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">• Verbund-Kommunikation &amp; Test-Suite T1–T7</a><a class="doku-arch-badge" href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md" title="Letztstand 02.12.2026">02.12.</a></div>
 </div>
 </div>
 <div class="doku-arch-card r6">
@@ -92,11 +95,26 @@ Willkommen in der neu strukturierten Dokumentation des **`git-labor` Test- und L
 <summary><b>1. Rubrik: Linux (Bash), Systemsteuerung & Container (<code>01_Linux_Bash/</code>)</b></summary>
 
 * **[Übersicht der Rubrik 01](./01_Linux_Bash/README.md)**
-* **[01_bash-grundlagen-und-skripting.md](./01_Linux_Bash/01_bash-grundlagen-und-skripting.md)** – Terminal vs. Shell vs. Kernel, Navigation, Textfilter (`grep`, `awk`, `cut`, `sort`), Streams (0, 1, 2, `2>&1`, `&>`), Here-Docs, Pipes, `tee`, Environment (`$PATH`), Aliases, ANSI-Prompts (`PS1`) und Shell Expansions.
-* **[02_linux-systemadministration-und-interna.md](./01_Linux_Bash/02_linux-systemadministration-und-interna.md)** – Inodes, Hard-/Softlinks, `/etc/passwd` & `/etc/shadow`, Dateirechte & Spezial-Bits (SUID, SGID, Sticky-Bit `1777`), Prozesse, Signale, Job Control (`&`, `jobs`, `nohup`), Boot-Prozess (UEFI/GRUB/systemd Targets), LVM Online-Expansion, systemd-Timer, Netzwerkdiagnose (`ss`, `tcpdump`) & Firewalls (`firewalld`, SELinux).
-* **[03_arch-linux-omarchy-und-remote-ssh.md](./01_Linux_Bash/03_arch-linux-omarchy-und-remote-ssh.md)** – Rolling-Release-Wartung mit `pacman`, systemd-Dienste (`systemctl`, `journalctl`), Omarchy (Hyprland inkl. `idle_inhibit`), SSH-Keys (`ed25519`), `~/.ssh/config`, VS Code Remote-SSH, Nginx sowie **Caddy (`:80`) & gehärtete Node.js-API (`gitlabor-api.service` / [`strikerpi-services/`](../labs/01_linux_bash/strikerpi-services/))**.
-* **[04_fortgeschrittenes-bash-skripting-und-automatisierung.md](./01_Linux_Bash/04_fortgeschrittenes-bash-skripting-und-automatisierung.md)** – Advanced Bash: Arithmetik (`$((...))` & `bc`), Kontrollstrukturen (`if [[ ... ]]`, Regex `=~`), Schleifen, Arrays (`declare -A`), Funktionen (`local`), `getopts`, API-Fetch mit `curl`/`jq`, Backup-Rotation (`tar.gz`), Verzeichnis-Monitor und Dialoge (`whiptail`).
-* **[05_docker-und-sbx-micro-vms.md](./01_Linux_Bash/05_docker-und-sbx-micro-vms.md)** – Klassisches Docker vs. Docker Sandboxes CLI (`sbx`), isolierte Linux-Micro-VMs ohne Docker Desktop, Secret-Proxy und Read-Only-Mounts (`:ro`).
+
+* **[01_bash-grundlagen-und-skripting.md](./01_Linux_Bash/01_bash-grundlagen-und-skripting.md)**
+
+  Terminal vs. Shell vs. Kernel, Navigation, Textfilter (`grep`, `awk`, `cut`, `sort`), Streams (0, 1, 2, `2>&1`, `&>`), Here-Docs, Pipes, `tee`, Environment (`$PATH`), Aliases, ANSI-Prompts (`PS1`) und Shell Expansions.
+
+* **[02_linux-systemadministration-und-interna.md](./01_Linux_Bash/02_linux-systemadministration-und-interna.md)**
+
+  Inodes, Hard-/Softlinks, `/etc/passwd` & `/etc/shadow`, Dateirechte & Spezial-Bits (SUID, SGID, Sticky-Bit `1777`), Prozesse, Signale, Job Control (`&`, `jobs`, `nohup`), Boot-Prozess (UEFI/GRUB/systemd Targets), LVM Online-Expansion, systemd-Timer, Netzwerkdiagnose (`ss`, `tcpdump`) & Firewalls (`firewalld`, SELinux).
+
+* **[03_arch-linux-omarchy-und-remote-ssh.md](./01_Linux_Bash/03_arch-linux-omarchy-und-remote-ssh.md)**
+
+  Rolling-Release-Wartung mit `pacman`, systemd-Dienste (`systemctl`, `journalctl`), Omarchy (Hyprland inkl. `idle_inhibit`), SSH-Keys (`ed25519`), `~/.ssh/config`, VS Code Remote-SSH, Nginx sowie **Caddy (`:80`) & gehärtete Node.js-API (`gitlabor-api.service` / [`strikerpi-services/`](../labs/01_linux_bash/strikerpi-services/))**.
+
+* **[04_fortgeschrittenes-bash-skripting-und-automatisierung.md](./01_Linux_Bash/04_fortgeschrittenes-bash-skripting-und-automatisierung.md)**
+
+  Advanced Bash: Arithmetik (`$((...))` & `bc`), Kontrollstrukturen (`if [[ ... ]]`, Regex `=~`), Schleifen, Arrays (`declare -A`), Funktionen (`local`), `getopts`, API-Fetch mit `curl`/`jq`, Backup-Rotation (`tar.gz`), Verzeichnis-Monitor und Dialoge (`whiptail`).
+
+* **[05_docker-und-sbx-micro-vms.md](./01_Linux_Bash/05_docker-und-sbx-micro-vms.md)**
+
+  Klassisches Docker vs. Docker Sandboxes CLI (`sbx`), isolierte Linux-Micro-VMs ohne Docker Desktop, Secret-Proxy und Read-Only-Mounts (`:ro`).
 
 </details>
 
@@ -104,10 +122,26 @@ Willkommen in der neu strukturierten Dokumentation des **`git-labor` Test- und L
 <summary><b>2. Rubrik: VS Code Environment, Git, MCP & LLM (<code>02_VSCode_Env/</code>)</b></summary>
 
 * **[Übersicht der Rubrik 02](./02_VSCode_Env/README.md)**
-* **[01_vscode-architektur-lsp-und-remote.md](./02_VSCode_Env/01_vscode-architektur-lsp-und-remote.md)** – Projekt Monaco, Electron, Prozesstrennung (Renderer vs. Extension Host), Language Server Protocol (LSP) und Dev Containers.
-* **[02_git-github-und-multi-root-workspaces.md](./02_VSCode_Env/02_git-github-und-multi-root-workspaces.md)** – Der 4-Stufen-Workflow in Git (`Strg+Shift+G`), `.git`-Interna, `.gitignore` gegen das 100-MB-Limit, `.code-workspace` vs. Codespaces.
-* **[03_mcp-server-localhost-proxy-und-ports.md](./02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md)** – Konsolidierte MCP-Server (`4` global + `2` Workspace), Dual-Node **Ollama (`:11434`)**, legitimer Antigravity Hub (`agy.exe` `:8317`), StrikerPi Pitwall (`:8080`), NVIDIA App MCP (`13508`), `geminiDocs` &amp; Archiv der entfernten Proxy-Altlasten.
-* **[04_gemini-oekosystem-ai-studio-und-api-keys.md](./02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md)** – Google AI Pro Abo vs. Gemini API, Google AI Studio Playground, Authorization API Keys, Umgebungsvariablen und RAM-Management auf dem MSI Cyborg 15 (16 GB DDR5).
+
+* **[01_vscode-architektur-lsp-und-remote.md](./02_VSCode_Env/01_vscode-architektur-lsp-und-remote.md)**
+
+  Projekt Monaco, Electron (`disable-hardware-acceleration`), Prozesstrennung (Renderer vs. Extension Host), Language Server Protocol (LSP), `VS Code 1.146` Agents Window (`applyToAllProfiles`, `ollama.ollama`) und Remote-SSH über `5` Knoten inkl. `docker.context: "simracer"`.
+
+* **[02_git-github-und-multi-root-workspaces.md](./02_VSCode_Env/02_git-github-und-multi-root-workspaces.md)**
+
+  Der 4-Stufen-Workflow in Git (`Strg+Shift+G`), `.git`-Interna, `.gitignore` gegen das 100-MB-Limit, **5-Ordner-Multi-Root-Workspace ([`git-labor.code-workspace`](../git-labor.code-workspace))** inkl. `5_StrikerPi-Hub` und bereinigter `10 + 10` Agenten-/Infra-Tasks.
+
+* **[03_mcp-server-localhost-proxy-und-ports.md](./02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md)**
+
+  MCP-Inventar (`User`/`Workspace` `1+1`, `.mcp.json` `17`, `.copilot` `19` mit **`128`-Tool-Budget `"tools": []`** & NTFS-`0600`-ACLs), **Ollama (`:11434`, `C:\OllamaModels`, `OLLAMA_KEEP_ALIVE="-1"`)**, `antigravity.serverPort: 0`, StrikerPi `telemetry_relay v2.0.0` (`:8080`, `52` Routen), VR Radio Bridge (`:8092`) & Proxy-Archiv (`8317`/`8318`).
+
+* **[04_gemini-oekosystem-ai-studio-und-api-keys.md](./02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md)**
+
+  Google AI Pro vs. Gemini API, `google-genai 3.2.0` (`Interactions` & `Decisions API`), Vertex AI (`gen-lang-client-0668043276`, `europe-west3`), StrikerPi LAN-Bridge `/api/llm/gemini`, **Google ToS Audit (`26.11.`, `✅ KONFORM`)**, `VanstrikeCyborg`-Hardware (`MS-15Q3`) & **Ollama `0.40.18` Fallback**.
+
+* **[05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md](./02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)**
+
+  **5-Knoten-Topologie (`30.11.2026`)**, verifizierte Hardware (`SimRacer` `12c/24t` & `90 Hz` VR, Host-4K-Replay `119,98 FPS`, `ac-win11-sandbox` WARP + `step0`–`step3`), kanonische **7-Rollen-Registry**, `FrozenAgentCore`, `50-ms`-Handshake & Test-Suite `T1`–`T6` (`PASS`).
 
 </details>
 
@@ -115,9 +149,26 @@ Willkommen in der neu strukturierten Dokumentation des **`git-labor` Test- und L
 <summary><b>3. Rubrik: Python Coding, Notebooks & GenAI (<code>03_Python_Coding/</code>)</b></summary>
 
 * **[Übersicht der Rubrik 03](./03_Python_Coding/README.md)**
-* **[01_python-setup-uv-venv-und-notebooks.md](./03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md)** – Warum man niemals global `pip install` nutzt, Paketmanagement mit `uv` (`pyproject.toml`, `uv.lock`), `.venv`-Aktivierung und Jupyter Notebooks (`notebook-agent-environments/`).
-* **[02_gemini-api-python-sdk-und-interactions.md](./03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md)** – Das aktuelle `google-genai` SDK (statt `google-generativeai`), `client.interactions.create`, Structured Outputs mit Pydantic und Function Calling.
-* **[03_python-automatisierung-datenanalyse-und-tests.md](./03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md)** – Statische Typannotationen für Pylance, plattformunabhängige Pfade mit `pathlib.Path`, Unit-Tests mit `pytest` und BigFrames-Grundlagen.
+
+* **[01_python-setup-uv-venv-und-notebooks.md](./03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md)**
+
+  Warum man niemals global `pip install` nutzt, Paketmanagement mit `uv` (`pyproject.toml`, `uv.lock`), `.venv`-Aktivierung und Jupyter Notebooks (`notebook-agent-environments/`).
+
+* **[02_gemini-api-python-sdk-und-interactions.md](./03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md)**
+
+  Das aktuelle `google-genai` SDK (statt `google-generativeai`), `client.interactions.create`, Structured Outputs mit Pydantic und Function Calling.
+
+* **[03_python-automatisierung-datenanalyse-und-tests.md](./03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md)**
+
+  Statische Typannotationen für Pylance, plattformunabhängige Pfade mit `pathlib.Path`, Unit-Tests mit `pytest` und BigFrames-Grundlagen.
+
+* **[04_python-labor-skripte-architektur-und-datenfluss.md](./03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md)**
+
+  Vollständige Code-Analyse aller Skripte in [`labs/03_python/`](../labs/03_python/README.md): `sensor_demo.py`, `sim_agent_bridge.py`, `hybrid_llm_router.py`, `agent_priming_forge.py` & `monitor_testdrive_cyborg.py`.
+
+* **[NOTEBOOKLM_VIDEO_BERICHT_PYTHON_LABOR_2026-11-30.md](./03_Python_Coding/NOTEBOOKLM_VIDEO_BERICHT_PYTHON_LABOR_2026-11-30.md)**
+
+  Flacher Gemini-NotebookLM-Bericht mit Szenen, Ablaufgrafiken und Original-Code-Karten für die Videoübersicht des Python-Labors.
 
 </details>
 
@@ -125,9 +176,18 @@ Willkommen in der neu strukturierten Dokumentation des **`git-labor` Test- und L
 <summary><b>4. Rubrik: JS & TS, HTML & CSS (<code>04_JS_TS_Web/</code>)</b></summary>
 
 * **[Übersicht der Rubrik 04](./04_JS_TS_Web/README.md)**
-* **[01_html-css-und-dom-grundlagen.md](./04_JS_TS_Web/01_html-css-und-dom-grundlagen.md)** – Zusammenspiel von HTML5, CSS3 und Browser-DOM, Typumwandlung von Texteingaben (`Number()`) und das komplette Praxisprojekt `rechner.html`.
-* **[02_modernes-javascript-und-typescript.md](./04_JS_TS_Web/02_modernes-javascript-und-typescript.md)** – Browser vs. Node.js, ES6+ Syntax, `async/await` mit `fetch`, statische Typsicherheit in TypeScript (`interface`, Union Types), `tsconfig.json` sowie das **StrikerPi Live-Lab ([`ts-linux-lab/`](../labs/04_js_ts_web/ts-linux-lab/))** mit Deployment via [`Deploy-ToStrikerPi.ps1`](../labs/04_js_ts_web/Deploy-ToStrikerPi.ps1).
-* **[03_gemini-sdk-typescript-und-web-apps.md](./04_JS_TS_Web/03_gemini-sdk-typescript-und-web-apps.md)** – Das aktuelle `@google/genai` SDK in TypeScript/Node.js, JSON-Schemata (`Type.OBJECT`) und sichere Trennung von Frontend und Backend-API-Keys.
+
+* **[01_html-css-und-dom-grundlagen.md](./04_JS_TS_Web/01_html-css-und-dom-grundlagen.md)**
+
+  Zusammenspiel von HTML5, CSS3 und Browser-DOM, Typumwandlung von Texteingaben (`Number()`) und das komplette Praxisprojekt `rechner.html`.
+
+* **[02_modernes-javascript-und-typescript.md](./04_JS_TS_Web/02_modernes-javascript-und-typescript.md)**
+
+  Browser vs. Node.js, ES6+ Syntax, `async/await` mit `fetch`, statische Typsicherheit in TypeScript (`interface`, Union Types), `tsconfig.json` sowie das **StrikerPi Live-Lab ([`ts-linux-lab/`](../labs/04_js_ts_web/ts-linux-lab/))** mit Deployment via [`Deploy-ToStrikerPi.ps1`](../labs/04_js_ts_web/Deploy-ToStrikerPi.ps1).
+
+* **[03_gemini-sdk-typescript-und-web-apps.md](./04_JS_TS_Web/03_gemini-sdk-typescript-und-web-apps.md)**
+
+  Das aktuelle `@google/genai` SDK in TypeScript/Node.js, JSON-Schemata (`Type.OBJECT`) und sichere Trennung von Frontend und Backend-API-Keys.
 
 </details>
 
@@ -135,46 +195,160 @@ Willkommen in der neu strukturierten Dokumentation des **`git-labor` Test- und L
 <summary><b>5. Rubrik: Agents – Erstellen, Ausrüsten, Trainieren & Orchestrieren (<code>05_Agents/</code>)</b></summary>
 
 * **[Übersicht der Rubrik 05](./05_Agents/README.md)**
-* **[01_agent-stilfibel-und-didaktik-ruler.md](./05_Agents/01_agent-stilfibel-und-didaktik-ruler.md)** – Die verbindlichen Regeln aus `Agent-guidline.md` und `agent_ruler.md`: Schreibstil, `<details>`-Einklapp-Pflicht, 7-Stufen-Aufbau und Chips.
-* **[02_agenten-erstellen-instructions-rules-und-prompts.md](./05_Agents/02_agenten-erstellen-instructions-rules-und-prompts.md)** – Unterschied Prompt vs. Instruction vs. Rule vs. Custom Agent (`*.agent.md`), Speicherorte (`AGENTS.md`, `.github/instructions/`, `.github/agents/`) und `applyTo`.
-* **[03_agenten-ausruesten-skills-und-mcp-tools.md](./05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md)** – Agenten gegen veraltetes Wissen ausrüsten (`Agent_setup.md` & `SKILL.md`): `geminiDocs` MCP, `llms.txt`, offizielle Gemini-Skills (`skills.sh` / Context7) und eigene `SKILL.md`-Pakete.
-* **[04_agenten-trainieren-primen-und-orchestrieren.md](./05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md)** – Priming-Methodik, 3-Stufen-Memory (`/memories/`), Evaluierung (`analyze-prompt`) und die Architektur um den **General Agenten** auf `VanstrikeCyborg`.
-* **[05_workspace-schnittstelle-simracer-und-agenten-terminals.md](./05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md)** – Task-Queue (`inbox/` $\rightarrow$ `outbox/`), Freigabe-Gate (`@rig`/`@light` ↔ `@general`) inkl. Policy `AUTO`/`MANUAL` & MQTT-Anbindung, SSH-Launcher (`Agent-Terminals.ps1` / `-ClientMode`), `@rick` auf StrikerPi (`simrig.git`), [`AGENT_KOMMUNIKATION_HISTORIE.md`](../../assetto-corsa-content/ac-sandbox/shared/agents/general-SIM/logs/AGENT_KOMMUNIKATION_HISTORIE.md) und Bridge-Skripte.
-* **[05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md](./05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)** – 5-Knoten-Topologie (Laptop, SimRacer, Sandbox, Archibald, StrikerPi), Multi-Root-Workspace, Port-Matrix, **7-Rollen-Verbund** (`@cyborg`, `@general-sim [LIVE auf StrikerPi]` + Legacy `@general`), Dual-GPU Ollama und Handshake mit Pre-Flight-Check.
-* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md)** – **Letztstand 29.11.2026** (Archibald Chromium API-Key-Fix, NVMe `C:\OllamaModels`, Terminal-DECSTBM &amp; 50-ms-Handshake, Sandbox UTF-8 `graphics_adjustments.ini` Fix, CM-Replay-Start &amp; Grafikstufen `step0`–`step3`, Hot-Reload vs. Neustart, `@dark`-Priming &amp; **Agenten-Doku-Schnittstelle `/api/docs/*`**).
-* **[NOTEBOOKLM_AUDIO_BERICHT_2026-11-29.md](./05_Agents/NOTEBOOKLM_AUDIO_BERICHT_2026-11-29.md)** – NotebookLM Audio-Bericht &amp; flache Systemzusammenfassung (`29.11.2026`).
-* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md)** – Stand 28.11.2026 (Labs `06_AC_KN5_Modding` &amp; `07_VR_Engineering`, `.kn5`-Repair &amp; VR-Startlog-Auswertung, Workspace-/Task-Cleanup `10+10`, direkter `-ClientMode`, `79` Altlasten entfernt, `D3` aktiv).
-* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-27.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-27.md)** – Stand 27.11.2026 (Host-vs.-Sandbox-Trennung, Light/Rig-Koordination, Pitwall SQLite/Tool-Swap/Touch-Terminals, Auto-Dual-GPU-Routing &amp; Nachmittags-Härtung: Timeouts, `:2222`-SSH/WebSocket, Token-Limits, `@light`-Executors &amp; `@dark`-Grafik/Replay/`SkipIfPresent`).
-* **[NOTEBOOKLM_AUDIO_BERICHT_2026-11-27.md](./05_Agents/NOTEBOOKLM_AUDIO_BERICHT_2026-11-27.md)** – NotebookLM Audio-Bericht &amp; flache Systemzusammenfassung (`27.11.2026`).
-* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md)** – Stand 26.11.2026 (Cyborg Ollama `0.40.18`-Reparatur, Pro-GPU-Kontextprofile für RTX 5070 Ti &amp; 5060, Fallback-Routing `ollama_router.py`, zentrale **KI-Schaltweiche**, Pitwall-Tab `🧠 GPU-Modelle`, 7-Rollen-Registry **LIVE auf StrikerPi** &amp; Archibald-Lüfter-Entwurf).
-* **[Rollen-, Terminal- und Pitwall-Umsetzung](../../assetto-corsa-content/docs/03_agenten_system/rollen-terminals-pitwall-umsetzung.md)** – Kanonische Rollen-IDs (`agent_registry.json`), General-Cyborg/General-Sim-Trennung (**LIVE** auf StrikerPi) und Legacy-Übergang.
-* **[PITWALL_STEUERUNG_UND_FUNKTIONSREFERENZ_NOTEBOOKLM.md](./05_Agents/PITWALL_STEUERUNG_UND_FUNKTIONSREFERENZ_NOTEBOOKLM.md)** – Komplette Pitwall- (`v2.2.0`) &amp; Architektur-v5-Referenz (inkl. GPU-Modelle, KI-Schaltweiche &amp; REST/WS-API) für NotebookLM.
-* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md)** – Stand 25.11.2026 (Architektur v5, Werkzeugkoffer, `light_verifier.py` QA, Pitwall v2.1 &amp; 64K-Ollama-Umstellung).
-* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-24.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-24.md)** – Stand 24.11.2026 (`C: -> D:`-Archivierung, 76-Ext-Parity, `qwen3.5:9b`/`4b`, RTX-5070-Ti-Lastbeweis, Workspace-Agenten-Filter, XOR-Mutex, Parallel-Limits &amp; **9-Fälle-Nacharbeiten-Register**).
-* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-23.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-23.md)** – ToS-Bereinigung (`:8317`-Proxy-Rückbau), 2-Knoten-Ollama-GPU-Setup, Change-Freeze, Pitwall `v1.5.0` &amp; Testfahrt-Auswertung (`testdrive_20261123_070115`).
-* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-11.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-11.md)** – Änderungsprotokoll (MQTT, Gatekeeper, Relay-Logik, Caddy `:80` + `gitlabor-api.service` `:8085` + TS-Labs & Pitwall-Display) mit verifiziertem Ist-Stand.
+
+* **[01_agent-stilfibel-und-didaktik-ruler.md](./05_Agents/01_agent-stilfibel-und-didaktik-ruler.md)**
+
+  Die verbindlichen Regeln aus `Agent-guidline.md` und `agent_ruler.md`: Schreibstil, offene Doku-Navigation &amp; `Kernkonzepte`, geschlossene &amp; `2` Tabulatorsprünge eingerückte Subklappen, farbige Gestaltung via [`.vscode/doku-minimap.css`](../.vscode/doku-minimap.css), 7-Stufen-Aufbau und Chips.
+
+* **[02_agenten-erstellen-instructions-rules-und-prompts.md](./05_Agents/02_agenten-erstellen-instructions-rules-und-prompts.md)**
+
+  Unterschied Prompt vs. Instruction vs. Rule vs. Custom Agent (`*.agent.md`), Speicherorte (`AGENTS.md`, `.github/instructions/`, `.github/agents/`) und `applyTo`.
+
+* **[03_agenten-ausruesten-skills-und-mcp-tools.md](./05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md)**
+
+  Agenten gegen veraltetes Wissen ausrüsten (`Agent_setup.md` & `SKILL.md`): `geminiDocs` MCP, `llms.txt`, offizielle Gemini-Skills (`skills.sh` / Context7) und eigene `SKILL.md`-Pakete.
+
+* **[04_agenten-trainieren-primen-und-orchestrieren.md](./05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md)**
+
+  Priming-Methodik, 3-Stufen-Memory (`/memories/`), Evaluierung (`analyze-prompt`) und die Architektur um den **General Agenten** auf `VanstrikeCyborg`.
+
+* **[05_workspace-schnittstelle-simracer-und-agenten-terminals.md](./05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md)**
+
+  Task-Queue (`inbox/` $\rightarrow$ `outbox/`), Freigabe-Gate (`@rig`/`@light` ↔ `@general`) inkl. Policy `AUTO`/`MANUAL` & MQTT-Anbindung, SSH-Launcher (`Agent-Terminals.ps1` / `-ClientMode`), `@rick` auf StrikerPi (`simrig.git`), [`AGENT_KOMMUNIKATION_HISTORIE.md`](../../assetto-corsa-content/ac-sandbox/shared/agents/general-SIM/logs/AGENT_KOMMUNIKATION_HISTORIE.md) und Bridge-Skripte.
+
+* **[05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md](./05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)**
+
+  5-Knoten-Topologie (Laptop, SimRacer, Sandbox, Archibald, StrikerPi), Multi-Root-Workspace, Port-Matrix, **7-Rollen-Verbund** (`@cyborg`, `@general-sim [LIVE auf StrikerPi]` + Legacy `@general`), Dual-GPU Ollama und Handshake mit Pre-Flight-Check.
+
+* **[06_agentenverbund-kommunikation-und-testlaeufe.md](./05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md)**
+
+  **Verbund-Referenz &amp; Test-Suite `T1`–`T7`** (5 Transportkanäle, `LEITSTAND_API_TOKEN`, 50/50 Dual-GPU `9B ↔ 4B`, 2-Stufen-Modular-Priming &amp; HMAC-Manifest v2).
+
+* **[07_charakterbereiche-primen-erstellen-und-verteilen.md](./05_Agents/07_charakterbereiche-primen-erstellen-und-verteilen.md)**
+
+  **Charakter-Praxishandbuch:** Charakterbereiche (`4B`/`9B`/Cloud) primen, neue `AgentCharacter`-JSONs &amp; Skill-Playbooks erstellen, per HMAC-Manifest v2 signieren/ausrollen und `allowed_hosts`-Kompatibilitätsmatrix nutzen.
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md)**
+
+  **Letztstand 02.12.2026** (VR-Testlauf `00:45–01:05` Forensik &amp; [Testlauf-Bericht 02.12.](./05_Agents/BERICHT_VR_TESTLAUF_UND_SARAH_OPTIMIERUNG_2026-12-02.md), `video.ini` `OPENVR`/`VSYNC=0`/`90 Hz` SteamVR-Fix, `adb` 3s-Timeout, **Cyborg `.145` `qwen3.5:4b` Failover**, **Parakeet-TDT-STT (`1,013 s`)**, **`:8092` Queue-Worker + `POST /flush`**, echter `@light -> @rig` Leitstand-Dispatch &amp; **`sarah_gemini_live.py` (`--check-ready`)**).
+
+* **[BERICHT_VR_TESTLAUF_UND_SARAH_OPTIMIERUNG_2026-12-02.md](./05_Agents/BERICHT_VR_TESTLAUF_UND_SARAH_OPTIMIERUNG_2026-12-02.md)**
+
+  Auswertung des 20-minütigen Red-Bull-Ring-VR-Testlaufs (`Bestzeit 1:16.904`, `142× AcquireSync`), Compositor- und Voice-Latenzbehebung (`24–162 s` &rarr; `1,2 s` LLM / `11,5 s` Live-E2E) inklusive Verifikation `voice_1796171912411`.
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md)**
+
+  Stand 01.12.2026 (VR-Audio-/Mikrofon-Audit `:8092`, `sarah_worker.py` Gemini-422-Fix, **`sarah_chat.py` + `voxtype small` DE**, **kontinuierliches VAD-Freisprechen (`pitwall_vad`)**, **bidirektionaler Sprachmodus-Switch `Pitwall :8080` &harr; `UDP :9996`** &amp; **Qwen vs. Gemini für `@sarah`**).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md)**
+
+  Stand 30.11.2026 (`T1`–`T7` PASS, Host-4K-Replay `119,98 FPS`, Watchdog-/Pitwall-Kalibrierung, P1-Dedup `489 → 230`, T2a-VR-Audit, §4-Diff-Umsetzung, **2-Stufen-Modular-Priming (`priming_loader.py`)**, **HMAC-Manifest v2 (`8+8`)** &amp; **50/50 Dual-GPU-Lastausgleich**).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md)**
+
+  Stand 29.11.2026 (Archibald Chromium API-Key-Fix, NVMe `C:\OllamaModels`, Terminal-DECSTBM &amp; 50-ms-Handshake, Sandbox UTF-8 `graphics_adjustments.ini` Fix, CM-Replay-Start &amp; Grafikstufen `step0`–`step3`, Hot-Reload vs. Neustart, `@dark`-Priming &amp; **Agenten-Doku-Schnittstelle `/api/docs/*`**).
+
+* **[NOTEBOOKLM_AUDIO_BERICHT_2026-11-29.md](./05_Agents/NOTEBOOKLM_AUDIO_BERICHT_2026-11-29.md)**
+
+  NotebookLM Audio-Bericht &amp; flache Systemzusammenfassung (`29.11.2026`).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md)**
+
+  Stand 28.11.2026 (Labs `06_AC_KN5_Modding` &amp; `07_VR_Engineering`, `.kn5`-Repair &amp; VR-Startlog-Auswertung, Workspace-/Task-Cleanup `10+10`, direkter `-ClientMode`, `79` Altlasten entfernt, `D3` aktiv).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-27.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-27.md)**
+
+  Stand 27.11.2026 (Host-vs.-Sandbox-Trennung, Light/Rig-Koordination, Pitwall SQLite/Tool-Swap/Touch-Terminals, Auto-Dual-GPU-Routing &amp; Nachmittags-Härtung: Timeouts, `:2222`-SSH/WebSocket, Token-Limits, `@light`-Executors &amp; `@dark`-Grafik/Replay/`SkipIfPresent`).
+
+* **[NOTEBOOKLM_AUDIO_BERICHT_2026-11-27.md](./05_Agents/NOTEBOOKLM_AUDIO_BERICHT_2026-11-27.md)**
+
+  NotebookLM Audio-Bericht &amp; flache Systemzusammenfassung (`27.11.2026`).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md)**
+
+  Stand 26.11.2026 (Cyborg Ollama `0.40.18`-Reparatur, Pro-GPU-Kontextprofile für RTX 5070 Ti &amp; 5060, Fallback-Routing `ollama_router.py`, zentrale **KI-Schaltweiche**, Pitwall-Tab `🧠 GPU-Modelle`, 7-Rollen-Registry **LIVE auf StrikerPi** &amp; Archibald-Lüfter-Entwurf).
+
+* **[Rollen-, Terminal- und Pitwall-Umsetzung](../../assetto-corsa-content/docs/03_agenten_system/rollen-terminals-pitwall-umsetzung.md)**
+
+  Kanonische Rollen-IDs (`agent_registry.json`), General-Cyborg/General-Sim-Trennung (**LIVE** auf StrikerPi) und Legacy-Übergang.
+
+* **[PITWALL_STEUERUNG_UND_FUNKTIONSREFERENZ_NOTEBOOKLM.md](./05_Agents/PITWALL_STEUERUNG_UND_FUNKTIONSREFERENZ_NOTEBOOKLM.md)**
+
+  Komplette Pitwall- (`v2.2.0`) &amp; Architektur-v5-Referenz (inkl. GPU-Modelle, KI-Schaltweiche &amp; REST/WS-API) für NotebookLM.
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md)**
+
+  Stand 25.11.2026 (Architektur v5, Werkzeugkoffer, `light_verifier.py` QA, Pitwall v2.1 &amp; 64K-Ollama-Umstellung).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-24.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-24.md)**
+
+  Stand 24.11.2026 (`C: -> D:`-Archivierung, 76-Ext-Parity, `qwen3.5:9b`/`4b`, RTX-5070-Ti-Lastbeweis, Workspace-Agenten-Filter, XOR-Mutex, Parallel-Limits &amp; **9-Fälle-Nacharbeiten-Register**).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-23.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-23.md)**
+
+  ToS-Bereinigung (`:8317`-Proxy-Rückbau), 2-Knoten-Ollama-GPU-Setup, Change-Freeze, Pitwall `v1.5.0` &amp; Testfahrt-Auswertung (`testdrive_20261123_070115`).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-11.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-11.md)**
+
+  Änderungsprotokoll (MQTT, Gatekeeper, Relay-Logik, Caddy `:80` + `gitlabor-api.service` `:8085` + TS-Labs & Pitwall-Display) mit verifiziertem Ist-Stand.
+
 * **Direktlinks (Agent-Dateien, Skills & Regeln):**
   * **Custom Agents:** [`General Cyborg` (Global)](../../.copilot/agents/general.agent.md) · [`General Sim` (AC-Legacy)](../../assetto-corsa-content/.github/agents/general.agent.md) · [`general_sim_terminal.py` (Pi `LIVE`)](../../strikerpi-hub/general-sim/general_sim_terminal.py) · [`rig.agent.md`](../.github/agents/rig.agent.md) · [`light.agent.md`](../.github/agents/light.agent.md) · [`dark.agent.md`](../.github/agents/dark.agent.md) · [`sarah.agent.md`](../.github/agents/sarah.agent.md) · [`rick.agent.md`](../.github/agents/rick.agent.md)
   * **Launcher & StrikerPi:** [`Agent-Terminals.ps1`](../labs/Agent-Terminals.ps1) · [`agent_registry.json`](../../strikerpi-hub/telemetry-relay/agent_registry.json) · [`strikerpi-hub/README.md`](../../strikerpi-hub/README.md)
   * **Regeln & Instructions:** [`AGENTS.md`](../AGENTS.md) · [`gemini-api.instructions.md`](../.github/instructions/gemini-api.instructions.md) · [`vscode-experte.instructions.md`](../../.copilot/instructions/vscode-experte.instructions.md)
   * **Skills (`SKILL.md`):** [`live-transfer-status-monitor` (Workspace)](../.agents/skills/live-transfer-status-monitor/SKILL.md) · [`live-transfer-status-monitor` (Gemini)](../.gemini/skills/live-transfer-status-monitor/SKILL.md) · [`managing-python-dependencies`](../../.copilot/skills/managing-python-dependencies/SKILL.md)
+
 </details>
 
 <details>
 <summary><b>6. Rubrik <code>06_AC_KN5_Modding/</code> (Assetto Corsa `.kn5`-Format, Modding &amp; Sandbox-Gate)</b></summary>
 
-* [`06_AC_KN5_Modding/README.md`](./06_AC_KN5_Modding/README.md) – Rubrik-Übersicht für `.kn5`-Modding und Asset-Inspektion
-* [`06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md`](./06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md) – `.kn5`-Containeraufbau, Blender/`ksEditor`/CM Showroom, non-destruktives `ext_config.ini` &amp; `@dark` Sandbox-Test
-* **Praxis-Lab:** [`labs/06_ac_kn5_modding/README.md`](../labs/06_ac_kn5_modding/README.md) · [`inspect_kn5.py`](../labs/06_ac_kn5_modding/inspect_kn5.py) · [`ext_config_template.ini`](../labs/06_ac_kn5_modding/templates/ext_config_template.ini)
+* **[Übersicht der Rubrik 06 (`06_AC_KN5_Modding/README.md`)](./06_AC_KN5_Modding/README.md)**
+
+  Rubrik-Übersicht für `.kn5`-Modding und Asset-Inspektion.
+
+* **[01_kn5-format-entwicklungsumgebung-und-setup.md](./06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md)**
+
+  `.kn5`-Containeraufbau, Blender/`ksEditor`/CM Showroom, non-destruktives `ext_config.ini` &amp; `@dark` Sandbox-Test.
+
+* **Praxis-Lab 06 (`labs/06_ac_kn5_modding/`)**
+
+  [`README.md`](../labs/06_ac_kn5_modding/README.md) · [`inspect_kn5.py`](../labs/06_ac_kn5_modding/inspect_kn5.py) · [`ext_config_template.ini`](../labs/06_ac_kn5_modding/templates/ext_config_template.ini)
 
 </details>
 
 <details>
 <summary><b>7. Rubrik <code>07_VR_Engineering/</code> (VR-Architektur, Frametime-Diagnose &amp; Invarianten)</b></summary>
 
-* [`07_VR_Engineering/README.md`](./07_VR_Engineering/README.md) – Rubrik-Übersicht für 90-Hz-VR-Betrieb am SimRacer
-* [`07_VR_Engineering/01_vr-architektur-frametimes-und-diagnose.md`](./07_VR_Engineering/01_vr-architektur-frametimes-und-diagnose.md) – VR-Signalweg, `11,111 ms`-Budget, SteamVR-Compositor-Diagnose (`AcquireSync`), CSP-Invarianten &amp; `@dark -> @rig`
-* **Praxis-Lab:** [`labs/07_vr_engineering/README.md`](../labs/07_vr_engineering/README.md) · [`analyze_vr_compositor.py`](../labs/07_vr_engineering/analyze_vr_compositor.py) · [`Check-VrInvariants.ps1`](../labs/07_vr_engineering/Check-VrInvariants.ps1)
+* **[Übersicht der Rubrik 07 (`07_VR_Engineering/README.md`)](./07_VR_Engineering/README.md)**
+
+  Rubrik-Übersicht für 90-Hz-VR-Betrieb am SimRacer.
+
+* **[01_vr-architektur-frametimes-und-diagnose.md](./07_VR_Engineering/01_vr-architektur-frametimes-und-diagnose.md)**
+
+  VR-Signalweg, `11,111 ms`-Budget, SteamVR-Compositor-Diagnose (`AcquireSync`), CSP-Invarianten &amp; `@dark -> @rig`.
+
+* **[02_vr-audio-und-sarah-boxenfunk-checkliste.md](./07_VR_Engineering/02_vr-audio-und-sarah-boxenfunk-checkliste.md)**
+
+  4-Phasen-Prüfliste für den nächsten VR-Testlauf (`:8092` Bridge-Trockencheck, `VIVE Focus Vision` Audio-Routing, Cockpit-Mikrofon &amp; Lenkrad-PTT-Auslegung).
+
+* **Praxis-Lab 07 (`labs/07_vr_engineering/`)**
+
+  [`README.md`](../labs/07_vr_engineering/README.md) · [`analyze_vr_compositor.py`](../labs/07_vr_engineering/analyze_vr_compositor.py) · [`Check-VrInvariants.ps1`](../labs/07_vr_engineering/Check-VrInvariants.ps1)
+
+</details>
+
+<details>
+<summary><b>8. Ausgegliederte Workspace-Fachdokumentationen (Integrierte Teilbände)</b></summary>
+
+Während `git-labor/Doku/` alle `7` Fachrubriken übergreifend bündelt, führen fokussierte Teil-Workspaces eigene schlanke `docs/`- bzw. `README`-Bäume ausschließlich für ihre Domäne — bleiben aber hier zentral verankert und über den gemeinsamen KI-Wissensindex ([`build_docs_knowledge_index.py`](../../assetto-corsa-content/ac-sandbox/shared/scripts/build_docs_knowledge_index.py) $\rightarrow$ `http://192.168.178.86:8080/api/docs/index`) abrufbar:
+
+| Workspace-Ordner (`git-labor.code-workspace`) | Ausgegliederter Doku-Teilband | Enthaltene Fachbereiche (ohne fachfremden Ballast) |
+| :--- | :--- | :--- |
+| **`4_Assetto-Corsa-Content`** (`assetto-corsa-content`) | **[`assetto-corsa-content/docs/README.md`](../../assetto-corsa-content/docs/README.md)** (`19` Dokumente) | SimRacer-Host &amp; Hardware (`01_simracer_architektur/`), Docker-Win11-Sandbox `ac-win11-sandbox` (`02_docker_sandbox/`), operativer SimRacing-Agentenbetrieb ([`simracing-agenten-praxisbetrieb-und-workflows.md`](../../assetto-corsa-content/docs/03_agenten_system/simracing-agenten-praxisbetrieb-und-workflows.md), [`rollen-terminals-pitwall-umsetzung.md`](../../assetto-corsa-content/docs/03_agenten_system/rollen-terminals-pitwall-umsetzung.md)) sowie [`ac-sandbox/README.md`](../../assetto-corsa-content/ac-sandbox/README.md) |
+| **`3_AC-CM-CSP-Lab`** (`ac-cm-csp-sandbox`) | **[`ac-cm-csp-sandbox/README.md`](../../ac-cm-csp-sandbox/README.md)** | Modulares Content-Manager- &amp; Custom-Shaders-Patch-Konfigurationsarchiv ([`03_CM_AppData_Presets_Data`](../../ac-cm-csp-sandbox/03_CM_AppData_Presets_Data/Data/README.md)) |
+| **`5_StrikerPi-Hub`** (`strikerpi-hub`) | **[`strikerpi-hub/README.md`](../../strikerpi-hub/README.md)** · **[`BIBLIOTHEKS_ORGANISATION_LEITFADEN.md`](../../strikerpi-hub/general-sim/BIBLIOTHEKS_ORGANISATION_LEITFADEN.md)** | 24/7 Edge-Hub (`telemetry_relay.py v2.0.0`, MQTT, Caddy, Bare-Git) &amp; SQLite-Leitstand-Governance (`SCHEMA_VERSION=2`) |
+| **`2_Local-Cyborg`** (`C:\local_Cyborg`) | **[`local_Cyborg/README.md`](../../../../local_Cyborg/README.md)** | Lokale Hardware-, Treiber-, BIOS- &amp; Arbeitsplatz-Dokumentation für `VanstrikeCyborg` |
 
 </details>
 
@@ -231,7 +405,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="./README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../README.md">Repo-README</a> · <a href="../AGENTS.md">AGENTS.md</a> · <a href="../notebook-agent-environments/README.md">Notebooks</a> · <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="./README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../README.md">Repo-README</a> · <a href="../AGENTS.md">AGENTS.md</a> · <a href="../notebook-agent-environments/README.md">Notebooks</a> · <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="./01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -250,7 +424,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="./02_VSCode_Env/02_git-github-und-multi-root-workspaces.md">02 • Git, GitHub Workflow &amp; Multi-Root Workspaces</a> <a class="doku-arch-badge" href="../git-labor.code-workspace">Workspace</a></li>
 <li>├─ <a href="./02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md">03 • MCP-Server, Ollama (:11434) &amp; Ports (Archiv: Proxy)</a> <a class="doku-arch-badge" href="../.vscode/mcp.json">mcp.json</a></li>
 <li>├─ <a href="./02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md">04 • Gemini Ökosystem, Google AI Studio &amp; API-Keys</a></li>
-<li>└─ <a href="./02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, Parity &amp; Parallel-Limits</a></li>
+<li>└─ <a href="./02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, 7-Rollen-Registry &amp; Parity</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r3">
@@ -258,7 +432,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <ul class="doku-arch-lines">
 <li>├─ <a href="./03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md">01 • Python Setup: uv, .venv, Pylance &amp; Notebooks</a> <a class="doku-arch-badge" href="../notebook-agent-environments/agent_demo.ipynb">.ipynb</a></li>
 <li>├─ <a href="./03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md">02 • Google GenAI SDK (google-genai) &amp; Interactions API</a></li>
-<li>└─ <a href="./03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>├─ <a href="./03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>└─ <a href="./03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md">04 • Python-Labor &amp; Skript-Architektur</a> <a class="doku-arch-badge" href="../labs/03_python/README.md">Lab 03</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r4">
@@ -277,9 +452,9 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="./05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">03 • Agenten ausrüsten: Skills &amp; MCP-Tools</a> <a class="doku-arch-badge" href="../.agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></li>
 <li>├─ <a href="./05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="./05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
-<li>├─ <a href="./05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">06 • Multi-Workspace Netzwerk &amp; 7-Rollen-Verbund</a></li>
-<li>├─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Stand 28.11. (Labs 06/07, Cleanup &amp; KN5-Fix)</a></li>
-<li>└─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11. (Sandbox step0–3, Doku-API &amp; Terminals)</a></li>
+<li>├─ <a href="./05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T7</a></li>
+<li>├─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md">Stand 01.12. (VAD, Switch &amp; VR-Audio)</a></li>
+<li>└─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12. (90 Hz Fix, Parakeet &amp; Live-Ready)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">

@@ -1,9 +1,9 @@
-> **Thema:** Visual Studio Code – Entstehung, Multi-Prozess-Architektur, Protokolle (LSP) & KI-Evolution
+> **Thema:** Visual Studio Code – Entstehung, Multi-Prozess-Architektur, Protokolle (LSP), Remote-SSH & Agents Window (`1.146`)
 > **Autor:** Michael Stürmer
-> **Datum:** 07.11.2026
+> **Datum:** 30.11.2026 *(Aktualisiert: VS Code `1.146` Agents Window, `applyToAllProfiles` & Remote-SSH-Verbund)*
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (02 VS Code & MCP)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 02 VS Code & MCP](./README.md) · **Vorheriges:** *(Erstes Modul)* · **Nächstes:** [02 • Git, GitHub Workflow & Multi-Root Workspaces ➡️](./02_git-github-und-multi-root-workspaces.md)
@@ -13,7 +13,7 @@
 - [02 • Git, GitHub Workflow & Multi-Root Workspaces](./02_git-github-und-multi-root-workspaces.md) · `Workspace`
 - [03 • MCP-Server, Ollama (:11434) & Ports (Archiv: Proxy)](./03_mcp-server-localhost-proxy-und-ports.md) · `mcp.json`
 - [04 • Gemini Ökosystem, Google AI Studio & API-Keys](./04_gemini-oekosystem-ai-studio-und-api-keys.md)
-- [05 • 5-Knoten-Verbund, Parity & Parallel-Limits](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
+- [05 • 5-Knoten-Verbund, 7-Rollen-Registry & Parity](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)
 
 **Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🏎️ 06 AC KN5 Modding](../06_AC_KN5_Modding/README.md) · [🥽 07 VR Engineering](../07_VR_Engineering/README.md)
 
@@ -24,47 +24,47 @@
 <summary><b>Lernziele</b></summary>
 
 * Das architektonische Zusammenspiel zwischen **Renderer-Prozess**, **Extension Host** und dem **Language Server Protocol (LSP)** sowie dessen Einfluss auf Stabilität und Performance verstehen.
-* Das Funktionsprinzip von **Remote Development** und **Dev Containern** zur Entkopplung lokaler Benutzeroberflächen von Server-, Container- und Cloud-Laufzeitumgebungen beherrschen.
-* Die Evolution von Entwicklerwerkzeugen – von statischer Autovervollständigung über Multi-Datei-Edits hin zu agentischen Workflows (**Agent Mode**) – einordnen und steuern können.
+* Das Funktionsprinzip von **Remote Development (Remote-SSH)**, **Remote-Docker-Kontexten (`docker.context: "simracer"`)** und **Dev Containern** zur Entkopplung lokaler Oberflächen von Ziel-Hosts beherrschen.
+* Die Evolution von KI-Werkzeugen in **VS Code `1.146`** – vom Ghost-Text über Agent Mode und MCP bis zum **Agents Window (`profiles/builtin/agents`)** inklusive `applyToAllProfiles`, `ollama.ollama`-Freischaltung und `128`-Tool-Budget – sicher steuern können.
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>
-<summary>1.1 Ursprung, Philosophie & Projekt Monaco</summary>
+<summary>1.1 Ursprung, Philosophie &amp; Projekt Monaco</summary>
 
 Bis etwa 2010 konzentrierte sich Microsoft vorrangig auf Windows und C#/C++. Mit dem Aufstieg moderner Web-Applikationen wandelte sich das Leitmotiv zu **„Meet developers where they are“** – plattformübergreifend für Windows, Linux und macOS.
 
 Unter der Leitung von **Erich Gamma** (Mitautor von *Design Patterns*) entstand in Zürich das Kernstück:
 * **Monaco Editor:** Eine hochperformante, rein webbasierte Editor-Komponente (*„born of the web“*), die DOM-Interaktionen direkt steuert und selbst riesige Dateien verzögerungsfrei darstellt.
 * **TypeScript-Symbiose:** Die parallele Entwicklung von **TypeScript** gab dem Projekt statische Typsicherheit für hunderttausende Zeilen Code.
-* **Electron-Desktop-App:** Über **Electron** erhielt der Web-Editor vollen Zugriff auf das lokale Dateisystem und Betriebssystem-Prozesse.
+* **Electron-Desktop-App:** Über **Electron** erhielt der Web-Editor vollen Zugriff auf das lokale Dateisystem und Betriebssystem-Prozesse (auf `VanstrikeCyborg` mit deaktivierter Electron-GPU-Beschleunigung `"disable-hardware-acceleration": "true"` zugunsten der 8-GB-RTX-5060-VRAM-Reserve).
 
 </details>
 
 <details>
-<summary>1.2 Performance & Multi-Prozess-Architektur</summary>
+<summary>1.2 Performance &amp; Multi-Prozess-Architektur</summary>
 
 Damit der Cursor beim Tippen niemals einfriert, trennt VS Code alle Aufgaben strikt in isolierte Betriebssystem-Prozesse:
 
 | Komponente | Prozess / Laufzeit | Verantwortung | Fehlerfolge bei Absturz |
 | :--- | :--- | :--- | :--- |
 | **UI / Renderer** | Electron-Renderer (Chromium UI-Thread) | Cursor-Animation, Syntax-Highlighting, Layout & Eingabe. | Editor friert ein (wird verhindert, da hier keine Berechnungen stattfinden). |
-| **Extension Host** | Separater Node.js-Hintergrundprozess | Ausführung aller installierten Erweiterungen (GitLens, Linter, KI-Plugins). | Nur Erweiterungen starten neu; der Editor bleibt voll bedien- und speicherbar. |
+| **Extension Host** | Separater Node.js-Hintergrundprozess | Ausführung aller installierten Erweiterungen (GitLens, Python, Ollama, KI-Plugins). | Nur Erweiterungen starten neu; der Editor bleibt voll bedien- und speicherbar. |
 | **Language Server** | Eigenständiger externer Prozess | Semantische Code-Analyse, Typprüfung (z. B. Pylance), Refactoring. | Nur Code-Intelligenz fällt kurz aus; Textbearbeitung läuft ungestört weiter. |
 
 ```mermaid
 flowchart TB
     subgraph Electron ["VS Code Desktop (Electron)"]
-        UI["<b>Renderer-Prozess (UI)</b><br/>• Flüssiger Cursor<br/>• Token-Darstellung"]
-        MAIN["<b>Main-Prozess</b><br/>• Fenster-Lifecycle<br/>• Dateisystem-Zugriff"]
+        UI["Renderer-Prozess (UI): Cursor & Token-Darstellung"]
+        MAIN["Main-Prozess: Fenster-Lifecycle & Dateisystem"]
         UI <-->|"IPC"| MAIN
     end
 
-    EXT["<b>Extension Host (Node.js)</b><br/>• Isolierte Erweiterungen<br/>• Stabile Public API"]
-    LSP["<b>Language Server</b><br/>• z.B. Pylance, tsserver, gopls<br/>• Typprüfung & Referenzen"]
+    EXT["Extension Host (Node.js): Isolierte Erweiterungen & Public API"]
+    LSP["Language Server: z. B. Pylance, tsserver, gopls"]
 
     UI <-->|"IPC"| EXT
     EXT <-->|"JSON-RPC (LSP)"| LSP
@@ -99,11 +99,17 @@ $$\text{Komplexität ohne LSP} = M \times N \quad \longrightarrow \quad \text{Ko
 </details>
 
 <details>
-<summary>1.4 Remote Development & Dev Containers</summary>
+<summary>1.4 Remote Development, Remote-SSH im Verbund &amp; Dev Containers</summary>
 
 Da UI und Backend (Extension Host + Language Server) ohnehin über Protokolle getrennt sind, lässt sich das Backend problemlos auf andere Systeme verlagern:
-* **Remote-SSH / WSL:** Die Oberfläche läuft lokal auf dem Laptop, während Terminal, Git und Sprachserver auf einem Linux-Server, Raspberry Pi oder in WSL2 arbeiten.
-* **Dev Containers (`devcontainer.json`):** Definiert eine komplette Entwicklungsumgebung (Image, Extensions, Settings, Abhängigkeiten) deterministisch als Code:
+
+* **Remote-SSH im 5-Knoten-Verbund (`~/.ssh/config` & `git-labor.code-workspace`):**
+  Auf `VanstrikeCyborg` läuft die VS-Code-Oberfläche lokal, während Remote-SSH-Verbindungen und Terminal-Profile direkt auf die Zielknoten zugreifen:
+  * `simracer` (`Mike@192.168.178.68:22`, in `User\settings.json` über `"remote.SSH.remotePlatform": { "192.168.178.68": "windows" }` markiert).
+  * `ac-sandbox` (`Docker@192.168.178.68:2222`) für den Windows-11-Container.
+  * `archibald` (`archibald@192.168.178.98:22`) und `strikerpi` (`root@192.168.178.86:22` bzw. `strikerpi-ext` via NetBird `100.95.181.226`).
+  * In `git-labor.code-workspace` sorgen `"remote.SSH.remoteServerListenOnSocket": true` und `"docker.context": "simracer"` dafür, dass Remote-Sockets sauber arbeiten und Container-Befehle vom Laptop direkt auf dem SimRacer laufen, ohne Docker Desktop lokal auf dem 16-GB-Laptop zu starten.
+* **WSL2 & Dev Containers (`devcontainer.json`):** Definiert eine komplette Entwicklungsumgebung (Image, Extensions, Settings, Abhängigkeiten) deterministisch als Code:
 
 ```json
 {
@@ -113,11 +119,13 @@ Da UI und Backend (Extension Host + Language Server) ohnehin über Protokolle ge
     "vscode": {
       "extensions": [
         "ms-python.python",
-        "GitHub.copilot",
+        "ms-python.vscode-pylance",
+        "google.geminicodeassist",
         "GitHub.copilot-chat"
       ],
       "settings": {
-        "editor.formatOnSave": true
+        "editor.formatOnSave": true,
+        "python.analysis.typeCheckingMode": "standard"
       }
     }
   }
@@ -127,11 +135,15 @@ Da UI und Backend (Extension Host + Language Server) ohnehin über Protokolle ge
 </details>
 
 <details>
-<summary>1.5 Die KI-Evolution: Von Ghost-Text zum Agent Mode</summary>
+<summary>1.5 Die KI-Evolution: Vom Ghost-Text zum Agents Window (VS Code <code>1.146</code>)</summary>
 
 1. **Inline Completions (Ghost Text):** Schnelle Vorhersage einzelner Codezeilen direkt während des Tippens.
 2. **Multi-File Edits:** Koordinierte Anpassung mehrerer zusammengehöriger Dateien über einen Arbeitsauftrag.
 3. **Agent Mode & MCP:** Der Agent plant mehrstufige Aufgaben, liest Compiler-/Linter-Fehler, ruft über das **Model Context Protocol (MCP)** Werkzeuge auf und führt Terminal-Tests selbstständig durch.
+4. **VS Code `1.146` Agents Window & Profil-Architektur (Stand 26.–30.11.2026):**
+   * **Eigenes internes Profil (`profiles/builtin/agents`):** Das neue Agents Window in VS Code `1.146` startet mit einem getrennten Profil. Globale Schutz- und KI-Keys (`chat.mcp.discovery.enabled`, `chat.agentHost.githubMcpServer.enabled`, `chat.agentHost.computerUse.enabled`, `ollama.thinkingLevels`, `antigravity.serverPort`) greifen dort nur, wenn sie in `User\settings.json` unter **`workbench.settings.applyToAllProfiles`** eingetragen sind.
+   * **Ollama BYOK-Umstellung (`vendor: "ollama-models"`):** Der alte interne Provider `vendor: "ollama"` ist in VS Code `1.146` abgekündigt; die offizielle Extension **`ollama.ollama`** wird im Agents Window explizit über `"extensions.supportAgentsWindow": { "ollama.ollama": true }` freigeschaltet.
+   * **Hardlimit `128` Tools (`ByokLmProxyService`):** Das Agents Window bzw. BYOK-Proxy-Routing verwirft Tools oberhalb von `128` registrierten Funktionen und verlangsamt kleine lokale Modelle (z. B. `qwen3.5:4b`), wenn zu viele MCP-Tools gleichzeitig aktiv sind (daher gezielte Deaktivierung via `"tools": []` in `.mcp.json` / `.copilot/mcp-config.json`).
 
 </details>
 
@@ -142,28 +154,29 @@ Da UI und Backend (Extension Host + Language Server) ohnehin über Protokolle ge
 
 1. **Fehlerdiagnose am Editor:** Dein VS Code lässt sich flüssig bedienen, aber bei Python-Dateien fehlen plötzlich alle Unterringelungen (Squiggles) und `Go to Definition` reagiert nicht mehr. Welcher Prozess aus der Multi-Prozess-Architektur hängt und wie behebst du das ohne kompletten PC-Neustart?
 2. **LSP-Rechnung:** Wie viele Einzel-Integrationen wären für 8 Programmiersprachen und 6 Editoren ohne LSP nötig ($M \times N$) und wie viele mit LSP ($M + N$)?
-3. **Dev Container:** Erkläre, welchen Vorteil eine `.devcontainer/devcontainer.json`-Datei bietet, wenn du ein Projekt sowohl auf dem Windows-Laptop als auch auf einem Linux-Gerät öffnest.
+3. **Agents Window (`1.146`) & Profile:** Warum ignoriert das VS Code Agents Window Einstellungen wie `ollama.thinkingLevels` oder `chat.agentHost.computerUse.enabled`, solange sie nicht in `workbench.settings.applyToAllProfiles` stehen?
 
 </details>
 
 <details>
-<summary><b>Weiterführende Links & Quellen</b></summary>
+<summary><b>Weiterführende Links &amp; Quellen</b></summary>
 
 * [Offizielle VS Code Dokumentation](https://code.visualstudio.com/docs)
 * [Language Server Protocol Spezifikation](https://microsoft.github.io/language-server-protocol/)
 * [Development Containers (`containers.dev`)](https://containers.dev/)
+* [Systemänderungen 26.11.2026 (Abschnitt 12: VS Code 1.146 Agents Window &amp; Tool-Budget)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md)
 * [Monaco Editor auf GitHub](https://github.com/microsoft/monaco-editor)
 
 </details>
 
 <details>
-<summary><b>Chips & Kernaussagen</b></summary>
+<summary><b>Chips &amp; Kernaussagen</b></summary>
 
-* **Born of the Web:** VS Code nutzt den schnellen *Monaco Editor* in einer *Electron*-Hülle.
+* **Born of the Web:** VS Code nutzt den schnellen *Monaco Editor* in einer *Electron*-Hülle (`disable-hardware-acceleration: true` auf Cyborg schont Laptop-VRAM).
 * **Strikte Prozesstrennung:** Renderer (UI), Extension Host und Language Server laufen isoliert – ein abgestürztes Plugin friert niemals den Editor ein.
 * **LSP reduziert Komplexität von $M \times N$ auf $M + N$:** Ein einziger Language Server pro Sprache versorgt alle kompatiblen Editoren über JSON-RPC.
-* **Entkoppeltes Backend:** Remote-SSH, WSL2 und Dev Containers verlagern Rechenlast und Toolchains sauber in Container oder auf Server.
-* **Vom Tipper zum Architekten:** Im *Agent Mode* steuert der Entwickler autonome KI-Werkzeuge über klare Vorgaben, Diffs und Tests.
+* **Remote-SSH & `docker.context: "simracer"`:** Rechenlast, Container und Host-Terminals bleiben auf SimRacer, StrikerPi und Archibald, während auf dem Laptop nur das UI läuft.
+* **VS Code `1.146` Agents Window:** Benötigt `extensions.supportAgentsWindow` für `ollama.ollama`, `workbench.settings.applyToAllProfiles` für `profiles/builtin/agents` und ein sauberes `&le; 128`-Tool-Budget.
 
 </details>
 
@@ -220,7 +233,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md">Letztstand 30.11.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="../01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -239,7 +252,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../02_VSCode_Env/02_git-github-und-multi-root-workspaces.md">02 • Git, GitHub Workflow &amp; Multi-Root Workspaces</a> <a class="doku-arch-badge" href="../../git-labor.code-workspace">Workspace</a></li>
 <li>├─ <a href="../02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md">03 • MCP-Server, Ollama (:11434) &amp; Ports (Archiv: Proxy)</a> <a class="doku-arch-badge" href="../../.vscode/mcp.json">mcp.json</a></li>
 <li>├─ <a href="../02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md">04 • Gemini Ökosystem, Google AI Studio &amp; API-Keys</a></li>
-<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, Parity &amp; Parallel-Limits</a></li>
+<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, 7-Rollen-Registry &amp; Parity</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r3">
@@ -247,7 +260,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <ul class="doku-arch-lines">
 <li>├─ <a href="../03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md">01 • Python Setup: uv, .venv, Pylance &amp; Notebooks</a> <a class="doku-arch-badge" href="../../notebook-agent-environments/agent_demo.ipynb">.ipynb</a></li>
 <li>├─ <a href="../03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md">02 • Google GenAI SDK (google-genai) &amp; Interactions API</a></li>
-<li>└─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>├─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>└─ <a href="../03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md">04 • Python-Labor &amp; Skript-Architektur</a> <a class="doku-arch-badge" href="../../labs/03_python/README.md">Lab 03</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r4">
@@ -266,9 +280,9 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">03 • Agenten ausrüsten: Skills &amp; MCP-Tools</a> <a class="doku-arch-badge" href="../../.agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></li>
 <li>├─ <a href="../05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
-<li>├─ <a href="../05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">06 • Multi-Workspace Netzwerk &amp; 7-Rollen-Verbund</a></li>
-<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Stand 28.11. (Labs 06/07, Cleanup &amp; KN5-Fix)</a></li>
-<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11. (Sandbox step0–3, Doku-API &amp; Terminals)</a></li>
+<li>├─ <a href="../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T6</a></li>
+<li>├─ <a href="../05_Agents/ANALYSE_LOGFILES_UND_DOKU_ABGLEICH_2026-11-29.md">Forensik 29.11. (L1–L8 &amp; Q1–Q6)</a></li>
+<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md">Letztstand 30.11. (T1–T6, Host-4K &amp; Dedup)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">

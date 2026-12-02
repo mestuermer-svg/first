@@ -1,0 +1,68 @@
+[
+    {
+        "agent_id":  "light",
+        "role":  "qa_orchestrator (@light)",
+        "model":  "gemini-3.8-flash",
+        "duration_sec":  21.45,
+        "input_tokens":  4712,
+        "output_tokens":  2325,
+        "thought_tokens":  0,
+        "text_chars":  7017,
+        "file":  "C:\\Users\\strik\\git-labor\\Systemtests\\Grenztest_Phase3_gemini_optimization_20261201_163521\\proposal_light_gemini.md"
+    },
+    {
+        "agent_id":  "rig",
+        "role":  "vr_rig_specialist (@rig)",
+        "model":  "gemini-3.8-flash",
+        "duration_sec":  19.3,
+        "input_tokens":  5662,
+        "output_tokens":  1590,
+        "thought_tokens":  0,
+        "text_chars":  4954,
+        "file":  "C:\\Users\\strik\\git-labor\\Systemtests\\Grenztest_Phase3_gemini_optimization_20261201_163521\\proposal_rig_gemini.md"
+    },
+    {
+        "agent_id":  "dark",
+        "role":  "sandbox_validator (@dark)",
+        "model":  "gemini-3.8-flash",
+        "duration_sec":  16.9,
+        "input_tokens":  6103,
+        "output_tokens":  1568,
+        "thought_tokens":  0,
+        "text_chars":  4537,
+        "file":  "C:\\Users\\strik\\git-labor\\Systemtests\\Grenztest_Phase3_gemini_optimization_20261201_163521\\proposal_dark_gemini.md"
+    },
+    {
+        "agent_id":  "sarah",
+        "role":  "pitwall_race_engineer (@sarah)",
+        "model":  "gemini-3.8-flash",
+        "duration_sec":  29.59,
+        "input_tokens":  3283,
+        "output_tokens":  3762,
+        "thought_tokens":  0,
+        "text_chars":  12029,
+        "file":  "C:\\Users\\strik\\git-labor\\Systemtests\\Grenztest_Phase3_gemini_optimization_20261201_163521\\proposal_sarah_gemini.md"
+    },
+    {
+        "agent_id":  "rick",
+        "role":  "edge_infra_guardian (@rick)",
+        "model":  "gemini-3.8-flash",
+        "duration_sec":  19.23,
+        "input_tokens":  1713,
+        "output_tokens":  2049,
+        "thought_tokens":  0,
+        "text_chars":  6489,
+        "file":  "C:\\Users\\strik\\git-labor\\Systemtests\\Grenztest_Phase3_gemini_optimization_20261201_163521\\proposal_rick_gemini.md"
+    },
+    {
+        "agent_id":  "general-sim",
+        "role":  "leitstand_commander (@general-sim)",
+        "model":  "gemini-3.8-flash",
+        "duration_sec":  42.07,
+        "input_tokens":  14046,
+        "output_tokens":  5164,
+        "thought_tokens":  0,
+        "text_chars":  15126,
+        "file":  "C:\\Users\\strik\\git-labor\\Systemtests\\Grenztest_Phase3_gemini_optimization_20261201_163521\\proposal_general-sim_gemini.md"
+    }
+]

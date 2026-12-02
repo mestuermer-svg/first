@@ -3,7 +3,7 @@
 > **Datum:** 07.11.2026
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (04 JS/TS Web)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 04 JS/TS Web](./README.md) · **Vorheriges:** *(Erstes Modul)* · **Nächstes:** [02 • Modernes JavaScript (ES6+) & TypeScript ➡️](./02_modernes-javascript-und-typescript.md)
@@ -27,7 +27,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>

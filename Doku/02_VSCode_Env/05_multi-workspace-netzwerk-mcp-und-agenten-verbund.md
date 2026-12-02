@@ -1,429 +1,268 @@
-> **Thema:** Multi-Workspace &amp; Multi-PC-Verbund: Standorte, MCP-Server, Ports, Ollama, Pitwall-Steuerung &amp; Agenten-Rollen
-> **Autor:** Michael Stürmer
-> **Datum:** 26.11.2026 *(Dual-GPU Ollama-Fallback, KI-Schaltweiche &amp; 7-Rollen-Registry LIVE auf StrikerPi)*
+# Modul 2.5: 5-Knoten-Verbund, 7-Rollen-Registry & Parity
+
+- **Thema:** 5-Knoten-Topologie (`VanstrikeCyborg`, `SimRacer`, `ac-win11-sandbox`, `StrikerPi`, `Archibald`), `git-labor.code-workspace` (5 Repos), ausgegliederter AC-Doku-Teilband (`docs/`), kanonische 7-Rollen-Registry (`FrozenAgentCore`), 50-ms-Handshake, XOR-Mutex & Test-Suite `T1`–`T7`
+- **Autor:** Michael Stürmer
+- **Datum:** 02.12.2026
 
 <!-- DOKU-SUBNAV-START -->
-<details>
-<summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (02 VS Code & MCP)</b></summary>
+<details open>
+<summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (02 VS Code &amp; MCP)</b></summary>
 
-**Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 02 VS Code & MCP](./README.md) · **Vorheriges:** [⬅️ 04 • Gemini Ökosystem, Google AI Studio & API-Keys](./04_gemini-oekosystem-ai-studio-und-api-keys.md) · **Nächstes:** *(Letztes Modul)*
+**Zentrale:** [🏠 Startseite](../../README.md) › [📚 Doku-Index](../README.md) › [🧩 02_VSCode_Env](./README.md) · **Vorheriges:** [04 • Gemini Ökosystem, Google AI Studio & API-Keys](./04_gemini-oekosystem-ai-studio-und-api-keys.md) · **Nächstes:** [🧩 Übersicht 02_VSCode_Env](./README.md)
 
 **Alle Module in `02_VSCode_Env/`:**
 - [01 • VS Code Architektur, Sprachserver (LSP) & Remote](./01_vscode-architektur-lsp-und-remote.md)
 - [02 • Git, GitHub Workflow & Multi-Root Workspaces](./02_git-github-und-multi-root-workspaces.md) · `Workspace`
 - [03 • MCP-Server, Ollama (:11434) & Ports (Archiv: Proxy)](./03_mcp-server-localhost-proxy-und-ports.md) · `mcp.json`
 - [04 • Gemini Ökosystem, Google AI Studio & API-Keys](./04_gemini-oekosystem-ai-studio-und-api-keys.md)
-- 👉 **[05 • 5-Knoten-Verbund, Parity & Parallel-Limits](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)** *(aktuell)*
+- 👉 **[05 • 5-Knoten-Verbund, 7-Rollen-Registry & Parity](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md)** *(aktuell)*
 
 **Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🏎️ 06 AC KN5 Modding](../06_AC_KN5_Modding/README.md) · [🥽 07 VR Engineering](../07_VR_Engineering/README.md)
 
 </details>
 <!-- DOKU-SUBNAV-END -->
 
+---
+
 <details>
 <summary><b>Lernziele</b></summary>
 
-* Die **verteilte Multi-PC- &amp; Multi-Workspace-Architektur** zwischen dem Entwicklungs-Laptop (`VanstrikeCyborg`), der SimRacing-Workstation (`SimRacer`), der Windows-11-Sandbox (`ac-win11-sandbox`), dem Pitwall-Node (`Archibald` / Omarchy Linux) und dem 24/7-Edge-Hub (`StrikerPi` / Arch Linux ARM) im Detail verstehen.
-* Die zentrale Konfigurationsdatei **`git-labor.code-workspace`**, ihr SimRacer-Gegenstück **`simracer.code-workspace`** und deren **Single-Writer-1-zu-1-Synchronisation** (VS Code Settings Sync mit 26er-Extensions-Sperrliste &amp; GitHub-Sync) sicher administrieren.
-* Die **aktuelle Netzwerk- und Port-Matrix** aller beteiligten Dienste beherrschen (`11434` Dual-GPU Ollama + Fallback-Routing &amp; KI-Schaltweiche `ollama`/`auto`/`gemini`, `8317` legitimer Antigravity Hub `agy.exe`, `13508` NVIDIA App MCP, `8006` VNC/Kasm, `8090` Lobby-Stream, `8080` StrikerPi Pitwall Hub + GPU-Modelle/Leitstand, `1883`/`9001` Mosquitto MQTT, `22` Host-SSH, `2222` Sandbox-SSH).
-* Die Entwicklung vom **6-Rollen-Modell** (`@general`, `@rig`, `@light`, `@dark`, `@sarah`, `@rick`) zur kanonischen **7-Rollen-Registry** (`@cyborg` lokal, `@general-sim` **LIVE** auf StrikerPi + Legacy `@general`), die **Host-Orchestrierung durch `@light` (Architektur v5)** sowie die **Trennung zwischen lokalem Host-Terminal und SSH-Client-Mode** (`Agent-Terminals.ps1`) souverän orchestrieren.
-* Den **Handshake- &amp; Task-Queue-Mechanismus** (`inbox/` $\rightarrow$ Pre-Flight-Check $\rightarrow$ Execution $\rightarrow$ `outbox/`) über PowerShell und Python im laufenden Betrieb fehlerfrei einsetzen.
-
-</details>
-
-<details>
-<summary><b>Kernkonzepte</b></summary>
-
-<details>
-<summary>1.1 Die 5-Knoten-Topologie: Standorte, Hardware &amp; Rollen</summary>
-
-Um maximale Rechenleistung für Simulation und KI bereitzustellen und den Entwicklungsrechner frei von riesigen Mod- und Spieldaten zu halten, ist das Gesamtsystem auf fünf physische bzw. virtuelle Knoten verteilt:
-
-```mermaid
-flowchart TD
-    subgraph NODE1 ["1. Dev-Station: VanstrikeCyborg (MSI Laptop / Windows 11)"]
-        DEV_IDE["VS Code &amp; Google Antigravity Hub (:8317)"]
-        OLL_LAP["Ollama Laptop (127.0.0.1:11434)<br/>qwen3.5:4b &amp; gemma4:e4b (RTX 5060 8 GB)"]
-        GEN_AGENT["@general Agent (General Cyborg &amp; General Sim)"]
-        WS_CORE["Workspace: git-labor (Single-Writer Master)"]
-    end
-
-    subgraph NODE2 ["2. Gaming-Rig: SimRacer (192.168.178.68 / Windows 11)"]
-        HW["Ryzen 9 &amp; RTX 5070 Ti (16 GB)<br/>Fanatec DD &amp; SteamVR (90/120 Hz)"]
-        OLL_SIM["Ollama SimRacer (0.0.0.0:11434)<br/>qwen3.5:9b, gemma4:12b &amp; qwen2.5-coder:14b"]
-        NV_MCP["NVIDIA App MCP (Port 13508)"]
-        RIG_AGENT["@rig Agent (Hardware &amp; VR Mechaniker)"]
-        LIGHT_AGENT["@light Agent (Docker, Content &amp; Light-Mandat)"]
-        HOST_AC["Native Steam Assetto Corsa &amp; CM"]
-    end
-
-    subgraph NODE3 ["3. Testlabor: ac-win11-sandbox (Docker Container auf SimRacer)"]
-        VM["Isoliertes Windows 11 (dockurr/windows)<br/>Ports: 8006 (Web-GUI), 3390 (RDP), 2222 (SSH)"]
-        DARK_AGENT["@dark Agent (In-Container Test &amp; Setup-Worker)"]
-        SHARED_MOUNT["Mount: \\host.lan\Data (C:\ac-sandbox\shared)"]
-    end
-
-    subgraph NODE4 ["4. Pitwall: Archibald (192.168.178.98 / Omarchy Arch Linux)"]
-        SARAH_AGENT["@sarah Coach (Live-Telemetrie, Voice &amp; Replays)"]
-        CHROMIUM["Chromium Fullscreen (:8080 Pitwall + Sprachchat)"]
-    end
-
-    subgraph NODE5 ["5. Telemetrie-Hub: StrikerPi (192.168.178.86 / .125 / Raspberry Pi 4)"]
-        RELAY["telemetry_relay.py (Live 26.11.: Dual-GPU, KI-Schaltweiche &amp; Registry)<br/>(:50005/:9996 UDP, :8080 Pitwall, /api/llm/gemini &amp; @general-sim /opt/general-sim/)"]
-        CACHE["Mosquitto MQTT (:1883/:9001)<br/>Caddy (:80) &amp; Bare-Git (/srv/git/simrig.git)"]
-    end
-
-    DEV_IDE <== "VS Code Remote-SSH (:22) + Settings Sync" ==> NODE2
-    GEN_AGENT -->|"Delegiert Hardware-Aufgaben"| RIG_AGENT
-    GEN_AGENT -->|"Delegiert Session &amp; Content (+ Light-Mandat)"| LIGHT_AGENT
-    LIGHT_AGENT -->|"Pre-Flight Check &amp; Handshake (:2222)"| DARK_AGENT
-    HOST_AC -.->|"UDP 50005 Raw Telemetrie"| RELAY
-    RELAY -->|"UDP 9996 / WebSocket 8080 / MQTT"| SARAH_AGENT
-    RELAY -.->|"SSH Freigaben / Pause / GPU-Gate"| NODE2
-```
-
-| Knoten | Hostname / IP | Betriebssystem | Primäre Aufgabe | Verwendete Tools &amp; Ports |
-| :--- | :--- | :--- | :--- | :--- |
-| **Knoten 1** | `VanstrikeCyborg`<br/>`192.168.178.172` (LAN) / `.145` (WLAN) | Windows 11 Home | Master-Planung, Code-Entwicklung, Doku, Single-Writer-Lead &amp; GPU-Fallback (`RTX 5060`) | VS Code, Antigravity Hub (`8317`), Ollama `0.40.18` (`11434`, `32K`), `geminiDocs` MCP |
-| **Knoten 2** | `SimRacer`<br/>`192.168.178.68` | Windows 11 Pro | Simulation, Content Manager, CSP-Shader, VR, LAN-Ollama-Compute | RTX 5070 Ti, Ollama (`11434`), NVIDIA MCP (`13508`), OpenSSH (`22`), Docker |
-| **Knoten 3** | `ac-win11-sandbox`<br/>*(SimRacer Container)* | Windows 11 Ent. | Isoliertes Testlabor für fremde Mods, Setup-Validierung, CM-Tests | KasmVNC (`8006`), RDP (`3390`), Gast-SSH (`2222`) |
-| **Knoten 4** | `Archibald`<br/>`192.168.178.98` | Omarchy Linux | Pitwall-Display (`:8080`), Telemetrie-Auswertung, Voice-Funk &amp; Videoschnitt | Python 3.14, FFmpeg, Chromium Kiosk, SSH (`22`), UDP (`9996`) |
-| **Knoten 5** | `StrikerPi`<br/>`192.168.178.86` (WLAN)<br/>`192.168.178.125` (`end0`)<br/>NetBird `100.95.181.226` | Arch Linux ARM | 24/7 Telemetrie-Relay, **Pitwall-Steuerungskonsole + Gemini LAN-Bridge**, MQTT, Caddy, Bare-Git &amp; **NetBird Routing-Peer (`192.168.178.0/24`)** *(Live-Host für `general-sim` unter `/opt/general-sim/`)* | Python 3.14 (`uv`), FastAPI/Uvicorn (`8080`), Mosquitto (`1883`/`9001`), Caddy (`80`), `:8085`, `netbird` (`51820`) |
-
-</details>
-
-<details>
-<summary>1.2 Die Multi-Root Workspace-Architektur (<code>git-labor.code-workspace</code>)</summary>
-
-In VS Code und Antigravity werden alle Projekte über die zentrale Workspace-Datei `c:\Users\strik\git-labor\git-labor.code-workspace` in einem einzigen Fenster gebündelt (`4` globale MCP-Server in `User\mcp.json` + `2` exklusive in `.vscode\mcp.json`; keine `"mcp"`-Dubletten mehr im Workspace):
-
-```json
-{
-  "folders": [
-    { "name": "1_Git-Labor (mestuermer-svg/first)", "path": "." },
-    { "name": "2_Local-Cyborg (mestuermer-svg/local_Cyborg)", "path": "../../../local_Cyborg" },
-    { "name": "3_AC-CM-CSP-Lab (mestuermer-svg/ac-cm-csp-sandbox)", "path": "../ac-cm-csp-sandbox" },
-    { "name": "4_Assetto-Corsa-Content (mestuermer-svg/assetto-corsa-content)", "path": "../assetto-corsa-content" },
-    { "name": "5_StrikerPi-Hub (strikerpi/simrig.git)", "path": "../strikerpi-hub" }
-  ],
-  "settings": {
-    "antigravity.serverPort": 0,
-    "inlineChat.defaultModel": "gemma4:e4b (ollama-models)",
-    "python.defaultInterpreterPath": "C:\\Users\\strik\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
-    "docker.context": "simracer",
-    "task.allowAutomaticTasks": "off"
-  }
-}
-```
-
-> [!TIP]
-> **Vorteil des Multi-Root- &amp; Single-Writer-Ansatzes:**
-> - Du bearbeitest alle 5 Repositories in **einem** Editor ohne Fensterwechsel (`VanstrikeCyborg` als führender Schreib-Master).
-> - Alle VS-Code-Chats auf `VanstrikeCyborg` starten direkt lokal mit **Ollama (`gemma4:e4b` auf `:11434`)** statt entfernter Proxy-Gateways; `task.allowAutomaticTasks` steht kontrolliert auf `"off"`.
-> - Über den Task **`🧭 Agent-Terminals Menü (SSH-Launcher)`** (`labs/Agent-Terminals.ps1`) lassen sich alle 6 Agenten-Terminals vom Laptop aus übersichtlich per SSH aufrufen.
-
-</details>
-
-<details>
-<summary>1.3 SimRacer-Gegenstück: Der Host-Workspace (<code>simracer.code-workspace</code>) &amp; 1-zu-1-Synchronisation</summary>
-
-Auf der SimRacing-Workstation (`SimRacer` / `192.168.178.68`) wird das bereinigte Host-Workspace **`C:\ac-sandbox\simracer.code-workspace`** *(die riskante NTFS-Junction `D:\ac-sandbox` wurde am 24.11.2026 sauber entfernt; `C:` hat nach Archivierung `176,54 GB` frei)* betrieben — als **1-zu-1-Parität zu `VanstrikeCyborg` ohne SQLite-Konflikte**:
-
-#### 1. Warum Settings Sync + Read-Only SMB-Shares statt geteiltem `.vscode`-Profil?
-- VS Code schreibt laufend in lokale SQLite-Datenbanken (`globalStorage\state.vscdb`). Ein direkter SMB-Zugriff von zwei PCs auf dasselbe `AppData\Roaming\Code\User\` würde zu DB-Locks und Korruption führen.
-- **Sauberes Single-Writer-Modell:**
-  1. **IDE-Einstellungen &amp; Extensions:** Beide PCs nutzen eine **identische 26-ID-Sperrliste** (`settingsSync.ignoredExtensions`) und **17 geschützte Maschinen-Keys** (`settingsSync.ignoredSettings` für `python.defaultInterpreterPath`, `ollama.endpoint`, lokale `chat.*Model`-Defaults). Über **VS Code Settings Sync** bleiben UI, Themes und saubere Extensions automatisch 1-zu-1 synchron.
-  2. **Code-Repositories &amp; Cyborg Read-Only Shares:** `VanstrikeCyborg` ist führender Schreiber (`git push`); `SimRacer` greift auf die aktiven Cyborg-Repos schreibgeschützt über **`Cyborg-GitLabor-RO`** und **`Cyborg-AC-Content-RO`** (`VANSTRIKECYBORG\strik | Allow | Read` + `files.readonlyInclude`) zu bzw. synchronisiert `D:\git-labor` per **`git pull`**.
-
-#### 2. Bereinigter SimRacer-Stand (24.11.2026)
-- **Extensions &amp; Tooling:** Alle `19` Proxy-/Wrapper-Altlasten deinstalliert; am 24.11.2026 weitere `50` fehlende Extensions (`OK=50, FAIL=0`) auf volle **`76` identische Extensions** nachgezogen sowie **`uv 0.13.9` / `uvx 0.13.9`** für `markitdown` (`5` globale MCP-Server in `User\mcp.json`) installiert.
-- **Lokale RTX 5070 Ti Defaults:** `chatLanguageModels.json` definiert `"Ollama"` (`http://127.0.0.1:11434`), installiert sind **`qwen3.5:9b`** (`6,6 GB`), `gemma4:12b` und Legacy `qwen2.5-coder:14b` unter `D:\OllamaModels` (`21,94 GB`), `task.allowAutomaticTasks` = `"off"`, **`0` Klartext-API-Keys** in Settings.
-
-#### 3. Verzeichnis-Bündelung auf dem SimRacer (`simracer.code-workspace`, `[HOST]` + `[CYBORG RO]`)
-```json
-{
-  "folders": [
-    { "name": "[HOST] AC Sandbox & Docker", "path": "." },
-    { "name": "[HOST] Native Assetto Corsa (Steam)", "path": "C:/Program Files (x86)/Steam/steamapps/common/assettocorsa" },
-    { "name": "[HOST] Assetto Corsa Documents", "path": "C:/Users/Mike/Documents/Assetto Corsa" },
-    { "name": "[HOST] Git-Labor (Lokal-Klon D:)", "path": "D:/git-labor" },
-    { "name": "[HOST] Local-Simracer (Doku & Configs)", "path": "C:/local_Simracer" },
-    { "name": "[CYBORG RO] Git-Labor (Read-Only)", "path": "//VanstrikeCyborg/Cyborg-GitLabor-RO" },
-    { "name": "[CYBORG RO] Assetto-Corsa-Content (Read-Only)", "path": "//VanstrikeCyborg/Cyborg-AC-Content-RO" }
-  ],
-  "settings": {
-    "files.readonlyInclude": { "//VanstrikeCyborg/**": true, "D:/git-labor/**": true }
-  }
-}
-```
-
-</details>
-
-<details>
-<summary>1.4 Die aktuelle Port- und Netzwerk-Architektur im Überblick</summary>
-
-Zur reibungslosen Kommunikation ohne Portkonflikte gilt folgende aktive Portbelegung *(frühere Proxy-Ports `:8317` CLIProxyAPI &amp; `:8420` llm-gateway wurden am 23.11.2026 entfernt)*:
-
-| Port | Protokoll | Host | Dienst / Komponente | Funktion |
-| :--- | :--- | :--- | :--- | :--- |
-| **`11434`** | HTTP / REST | `127.0.0.1` (Laptop) &amp; `0.0.0.0` (SimRacer) | **Ollama Server (`ollama.exe`)** | Lokale (`qwen3.5:4b`, `gemma4:e4b`) &amp; LAN-Inferenz (`qwen3.5:9b`, `gemma4:12b`, `qwen2.5-coder:14b`) |
-| **`8317` / `0`** | TCP | `127.0.0.1` (Cyborg `8317`, SimRacer `0`) | **Google Antigravity Hub (`agy.exe`)** | Offizieller IDE-Extension-Hub (`antigravity.serverPort`) |
-| **`13508`** | HTTP / MCP | `127.0.0.1` (SimRacer) | NVIDIA App MCP (`NvAppMcpServer.exe`) | GPU-Telemetrie &amp; App-Steuerung für den SimRacer |
-| **`8006`** | HTTPS / Web | `192.168.178.68` | KasmVNC Web-Display | Browser-Zugriff auf die Windows-11-Sandbox-Oberfläche |
-| **`8090`** | HTTP / MJPEG | `192.168.178.68` | `sim_stream_server.py` (`SimRacer-Lobby-Stream`) | On-Demand-Stream der aktiven Sim-Perspektive (`acs.exe` / VR View) |
-| **`3390`** | RDP | `192.168.178.68` | Windows Remote Desktop | Direkte RDP-Verbindung in den virtuellen Windows-11-Gast |
-| **`22`** | SSH | `192.168.178.68` | Windows OpenSSH Server (Host) | Nativer Shell-Zugriff auf den SimRacer (`Mike@192.168.178.68`) |
-| **`2222`** | SSH | `192.168.178.68` | Gast OpenSSH Server (Sandbox) | Shell-Zugriff für den Dark Agent (`Docker@192.168.178.68`) |
-| **`22`** | SSH | `192.168.178.98` | OpenSSH Server (`Archibald`) | LAN-Freigabe `192.168.178.0/24` für Laptop &amp; SimRacer |
-| **`9996`** | UDP | `192.168.178.98` | `sarah_telemetry_listener.py` | Direkter 50 Hz-AC-Telemetrie-Stream (StrikerPi $\rightarrow$ Pitwall) |
-| **`9` / `7`** | UDP (WoWLAN) | `192.168.178.98` | Intel AX201 (`14:18:c3:b4:3e:85`) | Magic-Packet-Broadcast zum Wecken aus `s2idle` |
-| **`50005` / `9996`** | UDP | `192.168.178.86` / `.125` | StrikerPi Telemetrie-Relay | Empfang der AC-Telemetrie, Weiterleitung an `Archibald:9996` &amp; MQTT |
-| **`1883` / `9001`** | TCP / WS | `192.168.178.86` / `.125` | Mosquitto MQTT-Broker | Topics `simrig/mode`, `simrig/agent_control` &amp; `simrig/telemetry` |
-| **`8080`** | HTTP / WS | `192.168.178.86` / `.125` | StrikerPi Pitwall Hub &amp; Steuerungskonsole | Live-Telemetrie (`/`), Lobby-Streams, Sandbox-Steuerung, **Agenten &amp; Light Freigabe-Konsole (`/api/approvals/*`)** + **Antigravity Sprachchat-Button** |
-| **`22`** | SSH / Git | `192.168.178.86` / `.125` | Arch Linux ARM SSH &amp; Bare-Git | Administration &amp; zentrales Repo `/srv/git/simrig.git` |
-
-</details>
-
-<details>
-<summary>1.5 Das Agenten-Rollenmodell: Hardware-Standorte, 7-Rollen-Registry &amp; Architektur v5</summary>
-
-> [!NOTE]
-> **Fortschreibung (25.–26.11.2026):**
-> - **Host-Orchestrierung (Architektur v5):** Auf dem `SimRacer` koordiniert **`@light`** als alleiniger Host-Orchestrator &amp; 2-Stufen-QA-Prüfer (`light_verifier.py`) alle Facharbeiter-Läufe an `@rig` und `@dark`; die lokale Ollama-Tool-Runtime (`ollama_router.py`) weicht bei `LIVE_RACE` oder 5070-Ti-Sperre auf **Cyborg RTX 5060** oder über die zentrale **KI-Schaltweiche (`ollama` / `auto` / `gemini`)** auf Google Gemini aus (siehe [SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md)).
-> - **Kanonische 7-Rollen-Registry (`strikerpi-hub/telemetry-relay/agent_registry.json`, `LIVE` auf StrikerPi):** Trennt **`General Cyborg` (`@cyborg`)** auf `VanstrikeCyborg` strikt von **`General Sim` (`@general-sim`)** unter `/opt/general-sim/` auf `StrikerPi` (`READY` / `available`). Die alte `@general`-Queue bleibt bis zum vollständigen E2E-Cutover als Legacy-Pfad bestehen (siehe [Rollen-, Terminal- und Pitwall-Umsetzung](../../../assetto-corsa-content/docs/03_agenten_system/rollen-terminals-pitwall-umsetzung.md)).
-> - **NetBird-Mesh, ToS-Audit &amp; Pi-Thermik (26.11.2026):** `routing-peer.netbird.cloud` (`100.95.181.226`) &harr; `vanstrikecyborg.netbird.cloud` (`100.95.101.63`, SSH-Alias `strikerpi-ext`) routet ohne FRITZ!Box-Portfreigabe per `192.168.178.0/24`-Subnetz und `MASQUERADE` **unabhängig vom Interface** (aktiv über `wlan0`, LAN-Kabel optional); `_is_lan_client_ip()` akzeptiert `100.64.0.0/10`. Google-ToS-Audit ohne Beanstandung (**konform**); StrikerPi-Lüftersteuerung fehlt (`37 °C`, `enable_uart=1` belegt GPIO 14 / Pin 8 — Details im [Tagesprotokoll](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md)).
-
-Um Missverständnisse und Kompetenzüberschneidungen zu vermeiden, ist jeder Agent sowohl einer festen **Domäne** als auch einem klaren **Hardware-Knoten** zugewiesen:
-
-```
-[Nutzer am Laptop VanstrikeCyborg (Core 7 240H / RTX 5060 / 16 GB DDR5)]
-   ├──> [General Cyborg]  (Global: Laptop-Hardware, MSI/VIVE-VR, NVIDIA-MCP, VS Code & Workspaces)
-   └──> [General Sim]     (Workspace-Leitstand & @general-Terminal → steuert Verbund per LAN/SSH)
-           ├──> [@rig]    (Nativ auf SimRacer 192.168.178.68: Ryzen 9, RTX 5070 Ti, SteamVR, Fanatec)
-           ├──> [@light]  (Nativ auf SimRacer 192.168.178.68: Docker Desktop, Content, race.ini)
-           │        └──> [@dark]   (Docker-Gast ac-win11-sandbox auf SimRacer: Isolierte Tests)
-           ├──> [@sarah]  (Nativ auf IdeaPad 5 omARCHy: Telemetrie-Coaching & Videoschnitt)
-           └──> [@rick]   (Nativ auf StrikerPi 192.168.178.86: 24/7 Relay :8080, MQTT :1883, Bare-Git)
-```
-
-1. **`General Cyborg` & `General Sim` (Ebene 1 – laufen physisch auf Laptop `VanstrikeCyborg`):**
-   - Beide nutzen ausschließlich die **Hardware-Ressourcen von `VanstrikeCyborg`**, unterscheiden sich aber in ihrer Aufgabe:
-     - **`General Cyborg`** (`C:\Users\strik\.copilot\agents\general.agent.md`): Globaler Experte für das lokale Laptop-System (`MSI Cyborg 15 B2RWFKG`), Treiber/BIOS/MSI Center, VIVE VR, lokalen NVIDIA App MCP (`127.0.0.1:13508`), VS Code Profile & Workspaces (Standard-General-Agent im `git-labor`).
-     - **`General Sim`** (`assetto-corsa-content/.github/agents/general.agent.md`): Leitstand für den **SimRacer (`192.168.178.68`)**, pflegt die eigenständige AC-Doku, erteilt Aufträge per SSH/SMB und betreibt das Freigabe-Gate (`ok`/`nein`/`reply`). Aus `git-labor` erfolgt die Anbindung über **SSH & Bridge-Skripte** (`labs/Agent-Terminals.ps1`, `labs/Send-SimAgentTask.ps1`).
-2. **`@rig` (Ebene 2 – läuft nativ auf der SimRacer-Hardware `192.168.178.68`):**
-   - Überwacht RTX 5070 Ti (Taktraten, VRAM, Temperaturen via Port `13508` auf dem SimRacer).
-   - Zuständig für SteamVR (120 Hz Frametimes), Fanatec Direct-Drive Force Feedback und Peripherie.
-3. **`@light` (Ebene 2 – läuft nativ auf der SimRacer-Hardware `192.168.178.68`):**
-   - **Auf dem Host:** Steuert die native `race.ini` (Fahrzeug- & Streckenauswahl), schaltet Content-Manager- & CSP-Presets um, verwaltet Backups (`backup-simracer-configs.ps1`) und Staging.
-   - **An der Sandbox:** Startet/stoppt Docker Desktop und `ac-win11-sandbox` und delegiert Prüfaufträge an `@dark`.
-4. **`@dark` (Ebene 3 – läuft in der Docker-VM `ac-win11-sandbox` auf der SimRacer-Hardware):**
-   - Läuft gekapselt im Windows-11-Container mit den von Docker zugeteilten Ressourcen des SimRacers.
-   - Validiert fremde Mods, testet `.ini`-Setups auf Syntaxfehler und prüft Python-Apps im isolierten Umfeld, ohne den Host zu gefährden.
-5. **`@sarah` (Pitwall – läuft nativ auf IdeaPad 5 / `Archibald` `192.168.178.98`):**
-   - Liest Telemetriedaten (`acs.exe` Shared Memory via `ac_telemetry_sender.py` bzw. StrikerPi-Relay).
-   - Berechnet optimale Boxenstopp-Strategien (`Sarah_Opt_Stint.ini`) und steuert den automatisierten FFmpeg-Videoschnitt (`sarah_replay_cutter.py`).
-6. **`@rick` (24/7 Edge Hub – läuft nativ auf `StrikerPi` `192.168.178.86`):**
-   - Betreibt rund um die Uhr das Telemetrie-Relay (`telemetry-relay.service`, Port `8080`, UDP `50005`/`9996`), den Mosquitto-MQTT-Broker (`1883`/`9001`), den MJPEG-Lobby-Stream-Proxy (`/api/stream/mjpeg`) sowie den LAN-Watchdog (`rick-agent.service`) und das Bare-Git-Repository `/srv/git/simrig.git`.
-
-</details>
-
-<details>
-<summary>1.6 Das Handshake-Prinzip mit Pre-Flight-Check</summary>
-
-Die Kommunikation zwischen dem Laptop (`git-labor`), dem Host (`@light`/`@rig`) und der Sandbox (`@dark`) erfolgt über eine dateibasierte Queue mit synchroner Handshake-Garantie:
-
-```mermaid
-sequenceDiagram
-    participant Laptop as Laptop / @general
-    participant Host as SimRacer / @light
-    participant Gast as Sandbox / @dark
-
-    Laptop->>Host: Pre-Flight Check: docker inspect ac-win11-sandbox
-    alt Container läuft nicht
-        Host-->>Laptop: [Abbruch] Sandbox offline! Kein Timeout-Wait.
-    else Container aktiv
-        Laptop->>Host: Schreibe task_id.json in shared/agents/dark/inbox/
-        Host->>Gast: Trigger via SSH (:2222) worker.ps1 -RunOnce
-        Gast->>Gast: Führt Aktion isoliert aus (z.B. ValidateSetups)
-        Gast->>Host: Schreibt result_task_id.json in shared/agents/dark/outbox/
-        Host-->>Laptop: Handshake ERFOLGREICH (Status, Exit-Code, Dauer)
-    end
-```
-
-#### Wichtige Skripte für den Handshake:
-- **Vom Laptop senden:** `.\labs\Send-SimAgentTask.ps1 -TargetAgent dark -Action ValidateSetups -Wait`
-- **Status aller Inboxen prüfen:** `.\labs\Send-SimAgentTask.ps1 -QueryStatus`
-- **Host-intern an Dark übergeben:** `.\ac-sandbox\Send-DarkAgentTask.ps1 -Action ValidateSetups`
-
-</details>
-
-<details>
-<summary>1.7 Knoten 4 (Archibald / Omarchy Linux): Sarah Coach, Voice-Engine, Display &amp; Headset</summary>
-
-Um den SimRacer während anspruchsvoller Rennsessions mit 120-Hz-SteamVR maximal zu entlasten (100% CPU/GPU für Assetto Corsa Simulation und Physik), übernimmt der autarke Pitwall-Knoten **Archibald** (`192.168.178.98`, omARCHy Linux / Hyprland) alle Sekundäraufgaben für `@sarah`.
-
-```mermaid
-flowchart LR
-    subgraph SIMRACER ["SimRacer (Knoten 2 / Windows 11)"]
-        VR_MIC["Vive Headset Mikrofon"]
-        VR_AUDIO["Vive Headset Audio"]
-        AC_SIM["Assetto Corsa (120 Hz SteamVR)"]
-    end
-
-    subgraph ARCHIBALD ["Archibald / Pitwall (Knoten 4 / omARCHy Linux)"]
-        SARAH["@sarah Coach (sarah_voice.py)"]
-        TTS["Edge-TTS (Seraphina Multilingual)"]
-        DASH["Pitwall-Dashboard &amp; Gast-Trackview"]
-        SAVER["Screensaver-Manager (omarchy-toggle)"]
-    end
-
-    VR_MIC -->|"Audio-Stream (LAN)"| SARAH
-    SARAH --> TTS -->|"Boxenfunk (Apex, Delta, Stint)"| VR_AUDIO
-    AC_SIM -.->|"Telemetrie &amp; Replays"| DASH
-    SARAH -->|"Pausieren bei Session / Render"| SAVER
-```
-
-#### 1. Die Dual-Modus-Architektur: VR-Fahrer vs. Pitwall-Gäste
-Da der Fahrer im Renncockpit eine geschlossene VR-Brille trägt, kann er das physische Notebook-Display während des Fahrens nicht sehen. Daher teilt sich die Schnittstelle in zwei spezialisierte Kanäle:
-- **Kanal A: Fahrer-Boxenfunk (Audio / Voice):**
-  - **Inbound (Mikrofon):** Spracheingabe über das HTC Vive / VR-Headset-Mikrofon am SimRacer, gestreamt an Sarahs Audio-Listener an der Pitwall.
-  - **Outbound (Sarahs Stimme):** Live-Feedback direkt auf die Kopfhörer des Fahrers (Sektor-Deltas, Reifentemperaturen, Boxenstopp-Aufrufe, Apex-Pace).
-- **Kanal B: Pitwall-Dashboard &amp; Gast-Trackview (Display):**
-  - Für Zuschauer, Gäste und Ingenieure an der Pitwall zeigt das IdeaPad-Display eine interaktive Streckenübersicht mit Fahrzeug-Beacon, Telemetrie-Widgets (Delta, Reifenhitze FL/FR/RL/RR, Tankverbrauch) und einer ressourcenschonenden Streckenkamera-Ansicht (Spectator-Stream).
-
-#### 2. High-Quality Multilingual Voice-Engine (`edge-tts`)
-- **Modell:** `de-DE-SeraphinaMultilingualNeural` (integriert in `sarah_voice.py`).
-- **Phonetische Optimierung:** Mehrsprachige Aussprache für fehlerfreie Artikulation englischer SimRacing- und Ingenieurbegriffe (*Apex*, *Delta*, *Trail-Braking*, *Stint*, *Box-Box*, *Pit-Limiter*, *Throttle-Trace*).
-- **Audio-Backend:** PipeWire / WirePlumber (`wpctl`, Sink: Speaker/Headphones, Source: Digital Mic).
-
-#### 3. Basisbetrieb, Screensaver- &amp; WoWLAN-/Sleep-Steuerung
-- **Basisbetrieb ohne Auto-Suspend:** `/etc/systemd/logind.conf.d/disable-sleep.conf` (`HandleLidSwitch=ignore`, `IdleAction=ignore`) und `~/.config/omarchy/shell.json` (`screensaver: 150`, `lock: 300`) aktivieren im Leerlauf den Bildschirmschoner ohne automatischen Standby.
-- **Renneinsatz / Render-Betrieb:** Sobald eine Session oder ein FFmpeg-Replay-Schnitt gestartet wird, pausiert Sarah den Schoner automatisch via `omarchy-toggle screensaver-off on` und `pkill -f org.omarchy.screensaver`. Im Leerlauf wird er wieder scharfgeschaltet (`screensaver-off off`).
-- **Remote-Suspend &amp; Wake-on-WLAN (`s2idle`):** `sleep.target`/`suspend.target` sind entmaskiert; über `/etc/sudoers.d/archibald-suspend` (`NOPASSWD: /usr/bin/systemctl suspend`) dürfen `VanstrikeCyborg` und `SimRacer` (`192.168.178.68`, eigener `ed25519`-Key) Archibald via `sleep_archibald.ps1` gezielt schlafen legen. Die Intel-AX201-Schnittstelle `wlp0s20f3` (`14:18:c3:b4:3e:85`, `nmcli wake-on-wlan=8`, `udev`-Regel `50-wowlan.rules`) wacht über `wake_archibald.ps1` (Dual-Broadcast `255.255.255.255` &amp; `192.168.178.255`, UDP `9`/`7`) wieder auf.
-- **UFW-Firewall (`Archibald`):** LAN-Ausnahmen (`192.168.178.0/24`) für `22/tcp` (vor `omarchy-sshd LIMIT IN`) und `9996/udp` (`sarah_telemetry_listener.py`); *[ENTFERNT / ARCHIVIERT – 23.11.2026]* der frühere `cli-proxy-api.service` (`:8317`) ist deaktiviert (`inactive`).
-
-</details>
-
-<details>
-<summary>1.8 Knoten 5 (StrikerPi / Arch Linux ARM): Agent <code>@rick</code>, Bare-Git, Pitwall <code>:8080</code> &amp; Terminal-Trennung</summary>
-
-Der Raspberry Pi 4 (**`StrikerPi`**, WLAN `192.168.178.86`, LAN `end0` `.125`, Arch Linux ARM `aarch64`) bildet den dauerhaft laufenden **24/7-Infrastruktur-Anker** im Verbund:
-
-1. **Dienste &amp; Infrastruktur auf StrikerPi:**
-   - **`telemetry-relay.service` (`/opt/telemetry-relay/telemetry_relay.py`, `v1.4.0`):** Nimmt 50 Hz-UDP-Pakete von `SimRacer` (`SimRacer-Telemetry-Sender` $\rightarrow$ `192.168.178.86:50005`) entgegen, leitet sie an `Archibald:9996` weiter, liefert unter `http://192.168.178.86:8080/` das Pitwall-Web-UI inklusive der **Steuerungskonsole (`🛡️ Agenten & Light`)**, des **`🎙️ Antigravity Sprachchat`**-Buttons und der Live-GPU-/Ollama-Telemetrie (`GET/POST /api/approvals/*`) und proxyt den Lobby-Stream (`http://192.168.178.68:8090` $\rightarrow$ `/api/stream/mjpeg`).
-   - **`mosquitto.service` (`:1883` / `:9001`):** Verwaltet Echtzeit-Status-Topics wie `simrig/mode` und `simrig/agent_control`.
-   - **`rick-agent.service` (`/opt/rick-agent/rick_worker.py`):** Überwacht alle LAN-Endpunkte (`status.json` alle 15 s) und verarbeitet Aufgaben aus `/opt/rick-agent/inbox/` nach `outbox/`.
-   - **Bare-Git-Hub (`/srv/git/simrig.git`):** Erreichbar per `git@192.168.178.86:/srv/git/simrig.git` (`git-shell`) und als 5. Workspace-Ordner **`5_StrikerPi-Hub`** (`C:\Users\strik\strikerpi-hub`) direkt in `git-labor.code-workspace` eingebunden.
-
-2. **Saubere Terminal-Trennung: Host-Lokal vs. SSH-Client-Mode:**
-   - **Auf den Hostsystemen (`SimRacer`, `ac-sandbox`, `Archibald`, `StrikerPi`):** Die Agenten-Konsolen und Hintergrund-Worker laufen **lokal** (`launch_simracer_host_terminals.ps1` bzw. `launch_guest_terminals.ps1` als Scheduled Tasks mit `ExecutionTimeLimit = 0` &amp; `AtLogOn`, auf Linux als `systemd`-Services).
-   - **Vom Master-Laptop (`VanstrikeCyborg`) per SSH:** Alle `connect_*_terminal.ps1`-Skripte sowie das zentrale Auswahlmenü **`labs/Agent-Terminals.ps1`** öffnen eine **SSH-Client-Sitzung** (`-ClientMode` bei PowerShell-Agenten, `SSH-CLIENT`-Modus bei `@sarah` und `@rick`). Diese beendet **niemals** das auf dem Zielhost laufende Worker-Terminal, vermeidet doppelte Inbox-Abarbeitung und dient sicher als Live-Monitor und Prompt-Eingabe.
-
-</details>
-
-<details>
-<summary>1.9 VS Code Parity Sync, Parallel-Ressourcenlimits &amp; bereinigte Workspace-Settings (Stand: 24.11.2026)</summary>
-
-Um SQLite-Datenbankkorruption in `%APPDATA%\Code\User\globalStorage\state.vscdb` auszuschließen, teilen `VanstrikeCyborg` und `SimRacer` **keinen** gemeinsamen SMB-Profilordner. Stattdessen laufen beide Windows-Knoten im **1-zu-1-Parity-Sync** (identische **`76`** Extensions am 24.11.2026 nachgezogen, `uvx 0.13.9` + `5` MCP-Server auf SimRacer, Single-Writer-GitHub + Read-Only-SMB-Shares) mit symmetrischem Maschinenschutz:
-
-- **Identische Sync-Sperrliste auf beiden PCs (`User\settings.json`):**
-  - `settingsSync.ignoredExtensions` (**`26`** entfernte Proxy-/Gateway-/Wrapper-IDs, damit gelöschte Extensions nicht zurücksynchronisiert werden).
-  - `settingsSync.ignoredSettings` (**`17`** maschinenlokale Keys inkl. `python.defaultInterpreterPath`, `whispering.pythonPath`, `ollama.endpoint`, `antigravity.serverPort`, `chat.agent.sandbox.fileSystem.userConfiguredPaths`, damit sich Windows-Pfade und lokale GPU-Endpoints nicht überschreiben).
-- **Bereinigte LLM-, Agenten- &amp; Parallel-Ressourcen-Basis (24.11.2026):**
-  - **Ollama Single-Source-of-Truth (`chatLanguageModels.json`):** Laptop (`http://127.0.0.1:11434`, `qwen3.5:4b` &amp; `gemma4:e4b`) kommt einmalig über `settings.json`; `chatLanguageModels.json` hält für den SimRacer ausschließlich **`Ollama (SimRacer RTX 5070 Ti)`** (`192.168.178.68:11434`, `qwen3.5:9b`, `gemma4:12b`, Legacy `qwen2.5-coder:14b`).
-  - **Parallel-Schutz auf `SimRacer` (Host + Ollama + AC-Sandbox):** `.wslconfig` auf `memory=14GB` / `processors=6` (`autoMemoryReclaim=gradual`), beide `docker-compose*.yml` auf `RAM_SIZE: "10G"` / `CPU_CORES: "6"` (`cpus: 6.0`, `mem_limit: 12g`), `start-ollama-simracer.ps1` auf `OLLAMA_KEEP_ALIVE=30m` &amp; `OLLAMA_NUM_PARALLEL=1` *(offener Admin-Fix auf SimRacer: `bcdedit /deletevalue "{current}" numproc` hebt den 6-Kern-/12-Thread-Deckel auf alle 12 Kerne / 24 Threads)*.
-
-#### Python-Standardumgebung auf `VanstrikeCyborg`
-- **Systemweiter User-`PATH` (Position 1):** `C:\Users\strik\.local\python-env\Scripts\` (`Python 3.14.7`, `pip 26.3`, eingerichtet via `uv venv --seed --python 3.14`), inkl. **`google-antigravity 0.1.23`**, **`google-genai 3.2.0`** und **`mcp 2.3.0`**.
-- **Projekt-`.venv` (`uv 0.12.10`):** `notebook-agent-environments\.venv` enthält `google-genai 3.1.0`, `google-antigravity 0.1.23`, `ipykernel`, `ipywidgets`, `matplotlib`.
-
-#### Aktuelle Workspace-Settings pro Knoten
-
-| Workspace | Aktives Profil / Knoten | KI-Endpunkt &amp; Auth | Agent- &amp; Sandbox-Settings | MCP-Server &amp; Besonderheiten |
-| :--- | :--- | :--- | :--- | :--- |
-| **`git-labor.code-workspace`** *(Laptop)* | `VanstrikeCyborg` (`Default`) | Ollama lokal (`http://127.0.0.1:11434`, `qwen3.5:4b`/`gemma4:e4b`) + SimRacer (`192.168.178.68:11434`, `qwen3.5:9b`) + Vertex ADC | `chat.agentFilesLocations` (filtert fremde Agents), `user-invocable: false` auf SSH-Workern, XOR-Mutex, `task.allowAutomaticTasks: "off"` | `4` globale MCP + `2` Workspace-MCP (`git-labor/.vscode/mcp.json`); 5 SSH-Profile (`@rig`, `@light`, `@dark`, `@sarah`, `@rick`) |
-| **`simracer.code-workspace`** *(SimRacer `192.168.178.68`)* | Host `Mike` (`76` offizielle Extensions) | `ollama.endpoint: "http://127.0.0.1:11434"` (`qwen3.5:9b`, `gemma4:12b`, `qwen2.5-coder:14b` unter `D:\OllamaModels`) | `[HOST]` + `[CYBORG RO]` SMB-Shares (`files.readonlyInclude`), `.wslconfig` `14GB`/`6`, Compose `10G`/`6` | `geminiDocs`, `nvidia-app`, `microsoft-learn`, `chrome-devtools`, `markitdown` (`User\mcp.json`) + `local-workspace-filesystem` (`C:\ac-sandbox\.vscode\mcp.json`) |
-| **`pitwall.code-workspace`** *(Archibald `192.168.178.98`)* | Linux `archibald` *(Sleep / ausstehender Abgleich)* | Legacy `:8317` bei nächster Aktivierung auf Ollama / Google SDK umzustellen | `~/ac-pitwall/.venv` für `@sarah` | AC-UDP `9996`, StrikerPi-Anbindung (`192.168.178.86`) |
-
-</details>
-
-<details>
-<summary>1.10 End-to-End-Stabilisierung &amp; Pitwall-Steuerungskonsole (Stand: 23.11.2026)</summary>
-
-| Komponente | Problem / Aufgabe | Lösung &amp; Verifizierter Live-Stand |
-| :--- | :--- | :--- |
-| **Dark Agent (`runner.ps1`, `worker.ps1`, `start_dark_terminal.ps1`)** | Generische Prompts terminierten mit Exit-Code `0` (`Success`); `prompt` übersteuerte `action`. | Intent-Parser (`LaunchCM`, `StopCM`, `Status`, `SetTimezone`, `SyncCoreAssets`), `action` vor `prompt`, Exit-Code `2` $\rightarrow$ `status: "Ignored"`. |
-| **Light Agent (`start_light_terminal.ps1`) &amp; Delegations-Gate** | `action: "Status"` fehlte; zudem brauchte `@light` ein zentral vom Nutzer &amp; Pitwall steuerbares Mandat. | `Get-PitwallControlPolicy`, `Get-LightTaskCategory` &amp; `Test-LightDelegatedApproval` an **`pitwall_control_policy.json`** gekoppelt (`mode: "DELEGATED"`, 5 Kategorien, `agents_paused`- und `gpu_background_allowed`-Gate). |
-| **General Sim (`start_general_terminal.ps1`) &amp; Pitwall-Konsole (`:8080`)** | `approval_policy.json` steht unter Change-Freeze; Freigaben, globale Pause &amp; GPU-Nutzung sollten im Web-UI steuerbar sein. | `pitwall_control_policy.json` (Laufzeit-Policy neben unberührter `approval_policy.json`), Pitwall-Seite `🛡️ Agenten & Light` (`GET/POST /api/approvals/*`), **`🎙️ Antigravity Sprachchat`**-Button, Not-Aus (`Emergency Revoke`) sowie Live-`nvidia-smi` (RTX 5070 Ti) &amp; Ollama-Telemetrie; `general-SIM` synchronisiert `pending_requests` automatisch. |
-| **Sarah Coach &amp; VM SMB-Cache** | `telemetry\inbox` staute Tasks; SMB-Cache (`10s`/`5s`) verzögerte Dateien; `[Console]::KeyAvailable`-Crashes. | Polling + Outbox; `LanmanWorkstation\Parameters` (`DirectoryCacheLifetime`, `FileNotFoundCacheLifetime`, `FileInfoCacheLifetime`) in der VM auf **`0`**; atomares JSON-Retry. |
-
-</details>
-
-<details>
-<summary>1.11 [ENTFERNT / ARCHIVIERT – 23.11.2026] Historische Proxy-Profile, Ports (<code>:8317</code> / <code>:8420</code>) &amp; Alt-Extensions</summary>
-
-> [!NOTE]
-> Die folgenden Komponenten aus dem Ausbaustand **12.11.2026** wurden am **23.11.2026** im Zuge der ToS-Bereinigung und 1-zu-1-Sync-Vereinheitlichung vollständig entfernt und dienen ausschließlich als historischer Rückblick.
-
-- **Entfernte VS-Code-Extensions (`26` gesperrte IDs in `settingsSync.ignoredExtensions`):** U. a. alle inoffiziellen Proxy-/Gateway-/Custom-LLM-/Wrapper-Extensions (`19` Stück auf SimRacer am 23.11.2026 deinstalliert, `16` Stück auf Laptop bereits zuvor entfernt; `"printfn.gemini-improved"` aus `git-labor.code-workspace` entfernt und durch `"ollama.ollama"` ersetzt).
-- **Entfernte Lokal-Proxys &amp; Plaintext-Secrets:**
-  - `CLIProxyAPI` (`cli-proxy-api.exe` / Port `:8317` als externer LLM-Proxy), `llm-gateway.serverUrl` (`:8317` / `:8420`), `antigravityCopilot.server.*`, `acpHub.agents.google.authPreference: "oauth"`, `mcp_proxy.js`, `"Google 2"` in `chatLanguageModels.json`, Klartext-Keys in `settings.json` und `simracer.code-workspace`. *(Hinweis: Ein aktiver lokaler Port `127.0.0.1:8317` stammt ausschließlich regulär von `agy.exe`, nicht vom entfernten Wrapper-Proxy.)*
-- **Archivierte Laptop-Mehrprofil-Aufteilung (Stand 12.11.2026):** Die getrennten Profile `General SIM` (`-4f926864`, gekoppelt an `assetto-corsa-content.code-workspace` mit `Abyss`-Theme) und `General Cyborg` (`-37467b98`, `Default High Contrast`) mit ehemals `55` Extensions und Proxy-Pfaden wurden in den bereinigten `27`-Extensions-Parity-Stand überführt.
-
-</details>
-
-</details>
-
-<details>
-<summary><b>Übungsaufgaben</b></summary>
-
-1. **Workspace-Prüfung:** Öffne die Datei `git-labor.code-workspace` in VS Code. Verifiziere, dass alle vier Verzeichnisse sauber im Datei-Explorer angezeigt werden.
-2. **Knoten-Konnektivität testen:** Führe in der PowerShell auf dem Laptop folgenden Befehl aus, um die Erreichbarkeit des SimRacers zu prüfen:
-   ```powershell
-   ssh -o BatchMode=yes -o ConnectTimeout=3 Mike@192.168.178.68 "echo SimRacer Host Online"
-   ```
-3. **Queue-Status abfragen:** Starte die Statusabfrage für alle Agenten-Terminals:
-   ```powershell
-   .\labs\Send-SimAgentTask.ps1 -QueryStatus
-   ```
-4. **Pre-Flight-Verhalten beobachten:** Führe `.\ac-sandbox\Send-DarkAgentTask.ps1` aus, wenn die Sandbox gestoppt ist, und überprüfe, ob das Skript sofort mit dem Pre-Flight-Hinweis abbricht, anstatt in ein 30-Sekunden-Timeout zu laufen.
-
-</details>
-
-<details>
-<summary><b>Weiterführende Links & Quellen</b></summary>
-
-* [Letztstand 29.11.2026: Sandbox Grafikstufen, CM-Start, Doku-API `/api/docs/*` &amp; Terminal-/NVMe-Härtung (`SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md`)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md)
-* [Letztstand 26.11.2026: Dual-GPU Ollama, KI-Schaltweiche &amp; 7-Rollen-Registry (`SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md`)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md)
-* [Stand 25.11.2026: Architektur v5, Toolbox &amp; Pitwall v2.1 (`SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md`)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-25.md)
-* [Rollen-, Terminal- und Pitwall-Umsetzung (7-Rollen-Status LIVE auf StrikerPi)](../../../assetto-corsa-content/docs/03_agenten_system/rollen-terminals-pitwall-umsetzung.md)
-* [Stand 24.11.2026 &amp; Nacharbeiten-Register (`SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-24.md`)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-24.md)
-* [Letztstand 23.11.2026 (`SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-23.md`)](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-23.md)
-* [02 – Git, GitHub & Multi-Root Workspaces](./02_git-github-und-multi-root-workspaces.md)
-* [03 – MCP-Server, Localhost-Proxy & Port-Diagnose](./03_mcp-server-localhost-proxy-und-ports.md)
-* [05 – Workspace-Schnittstelle SimRacer & Agenten-Terminals](../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md)
-* [VS Code Multi-Root Workspaces Dokumentation](https://code.visualstudio.com/docs/editor/multi-root-workspaces)
-* [Official Google Antigravity Documentation](https://antigravity.google)
-
-</details>
-
-<details>
-<summary><b>Chips & Kernaussagen</b></summary>
-
-* `Multi-Root Workspace`: Bündelt `git-labor`, `local_Cyborg`, `ac-cm-csp-sandbox` und `assetto-corsa-content` in einer zentralen VS-Code-Instanz.
-* `Standort-Trennung`: Laptop (`VanstrikeCyborg`) für Code & Steuerung; SimRacer (`192.168.178.68`) für Simulation, GPU & Docker; Archibald (`192.168.178.98`) für Pitwall & Linux-Telemetrie.
-* `Port 11434 vs. 8317 (Abgrenzung)`: **`11434`** ist der produktive Ollama-Endpunkt (Cyborg &amp; SimRacer), **`8317`** gehört auf Cyborg ausschließlich dem offiziellen Antigravity Hub (`agy.exe`); der frühere `CLIProxyAPI`-Proxy ist entfernt.
-* `Pitwall &amp; Light-Mandat (:8080)`: Auf `http://192.168.178.86:8080/` verwaltet die Steuerungskonsole (`🛡️ Agenten &amp; Light`) globale Agenten-Pause, GPU-/Hintergrund-Freigabe, `pitwall_control_policy.json` sowie den Antigravity Sprachchat-Tab.
-* `Aufgabenteilung @rig vs. @light`: `@rig` steuert ausschließlich physische Hardware, GPU und VR; `@light` steuert Content Manager, native Sessions (`race.ini`), Presets und Docker von außen.
-* `Pre-Flight Check`: Verhindert hängende Skripte, indem vor jedem Dark-Agent-Task geprüft wird, ob `ac-win11-sandbox` läuft.
-* `Sarah Voice & Pitwall`: `de-DE-SeraphinaMultilingualNeural` spricht englische Fachbegriffe (*Apex*, *Delta*, *Stint*, *Trail-Braking*) akzentfrei aus; der omARCHy-Bildschirmschoner wird bei aktiver Session/Render automatisch pausiert.
-* `StrikerPi als 24/7 Edge Hub & @rick`: Raspberry Pi 4 (`192.168.178.86`) bündelt Telemetrie-Relay (`:8080`, UDP `50005`), Mosquitto MQTT (`:1883`), `rick-agent.service` und das Bare-Git-Repo `/srv/git/simrig.git` (`5_StrikerPi-Hub`).
-* `Host-Lokal vs. SSH-Client-Mode`: Hostsysteme starten ihre Terminals lokal (`ExecutionTimeLimit = 0` / `systemd`); `VanstrikeCyborg` greift über `labs/Agent-Terminals.ps1` im SSH-Client-Mode zu, ohne Host-Worker abzuschießen.
+Nach der Durcharbeitung dieses Moduls kannst du:
+1. Die **5-Knoten-Topologie** (`VanstrikeCyborg`, `SimRacer`, `ac-win11-sandbox`, `StrikerPi`, `Archibald`) inklusive Hardware-Realität (`12c/24t` auf `SimRacer`, `90 Hz` VR, `4 vCPU / 10G RAM` Sandbox) und **NetBird-Mesh** (`100.95.101.63` ↔ `100.95.181.226`) exakt beschreiben.
+2. Den Multi-Root-Leitstand [`git-labor.code-workspace`](../../git-labor.code-workspace) (5 Repos, `docker.context: "simracer"`, `antigravity.serverPort: 0`, `10` Agenten-Tasks) vom `assetto-corsa-content`-Workspace (`10` Infra-Tasks, leere `mcp.json`) sauber abgrenzen.
+3. Die kanonische **7-Rollen-Registry** (`agent_registry.json`), den Strukturvertrag **`FrozenAgentCore` & `AgentCharacter`** (`AGENTS.md` §5) sowie die Host-vs.-Sandbox-Trennung mit **50-ms-Handshake** und **XOR-Mutex** anwenden.
+4. Den verifizierten Letztstand **`T1`–`T7` (`PASS`)**, den **Host-4K-Replay (`119,98 FPS`)**, den **VR-/Voice-Stand `02.12.2026`** (`90 Hz` VR-Fix, `:8092` Queue/Flush, Parakeet-TDT-STT, Cyborg `.145` Failover), den **StrikerPi-Leitstand `v2.0.0`** (`52` Routen, `leitstand.db` `SCHEMA_VERSION=2`) und bekannte Diagnosen (wie `-StatusOnly` TCP-Check vs. aktiver Worker) sicher handhaben.
 
 </details>
 
 ---
-*Hinweis zur Organisation:* Die erstellte Dokumentation ist am Drehlaufwerk abgelegt und mit einer kurzen Zusammenfassung von den Chips auch in den Notebooks verlinkt.
+
+<details open>
+<summary><b>Kernkonzepte</b></summary>
+
+In einer verteilten Industrieanlage übernimmt jede Station eine fest umrissene Aufgabe — Engineering-PC (PG/TIA-Leitstand), Fertigungszelle, Prüfstand-Sandbox, zentraler Historian/Leitserver und Build-Knoten. Genau nach diesem Prinzip arbeitet der Multi-Workspace- und Agenten-Verbund (Stand **02.12.2026**). *(Hinweis zur Abgrenzung: Dieses Modul behandelt die VS-Code-, Netzwerk-, Port- und Parity-Sicht; tiefe Orchestrierungs-Protokolle liegen in [Modul 06 der Rubrik `05_Agents`](../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md) und im [Changelog 02.12.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md).)*
+
+<details>
+<summary><b>1.1 Die 5-Knoten-Topologie & verifizierte Hardware-Realität (02.12.2026)</b></summary>
+
+| Knoten | Rolle & Host / Adresse | Verifizierte Hardware- & Laufzeit-Spezifikation | Zuständige Agenten |
+| :--- | :--- | :--- | :--- |
+| **1. `VanstrikeCyborg`** | IDE-Leitstand & Primär-Failover (`WLAN: 192.168.178.145`, `LAN: .172`, `NetBird: 100.95.101.63`) | MSI Cyborg 15 (`MS-15Q3`), Core 7 `240H`, `16 GB DDR5`, RTX 5060 `8 GB`, Laufwerke **`C:\`** (NVMe, Modelle unter `C:\Users\strik\.ollama\models`) + **`G:\`** (Google Drive Desktop), `OLLAMA_HOST=0.0.0.0:11434`, Task `\Ollama-Server-Cyborg` (`qwen3.5:4b`, `gemma4:e4b`) | **`General Cyborg` (`@cyborg`)** |
+| **2. `SimRacer` (Host)** | 3D-Sim, VR & Primär-GPU (`192.168.178.68`) | **Echte 12 Kerne / 24 Threads** (im `T2a`-Audit bestätigt: **kein** `bcdedit numproc`-Cap), RTX 5070 Ti (`C:\OllamaModels`: `qwen3.5:9b`, `qwen2.5-coder:14b`, `gemma4:12b`, `KEEP_ALIVE="-1"`), **90 Hz** SteamVR (`VSYNC=0`), `vr_radio_bridge` (`:8092` mit Queue-Worker & `POST /flush`) | **`@light`**, **`@rig`** |
+| **3. `ac-win11-sandbox`** | Isolierte AC-Test-VM (`docker-compose.yml` auf `SimRacer`) | `CPU_CORES: "4"` (`cpus: 4.5`), `RAM_SIZE: "10G"` (`mem_limit: 12g`), D3D11 WARP, CM (`AppIdStarter`) & CSP Core (`ENABLED=1`), `1920x1080` Borderless `step0`–`step3`, Ports `8006` / `3390:3389` / `2222:22` | **`@dark`** |
+| **4. `StrikerPi`** | Zentrales Drehkreuz & DB (`192.168.178.86`, `end0: .125`, `NetBird: 100.95.181.226`) | `telemetry_relay.py v2.0.0` (**52 Routen**, `:8080`), SQLite `leitstand.db` (`SCHEMA_VERSION=2`, `WAL` + `FTS5`), Caddy (`:80`/`:8085`), MQTT (`:1883`/`:9001`), Bare-Git (`/srv/git/simrig.git`), GPIO-14/UART-Lüfter | **`General Sim` (`@general-sim`)**, **`@rick`** |
+| **5. `Archibald`** | Pitwall & Voice-Knoten (`192.168.178.98`, Arch Linux / Omarchy) | IdeaPad 5: `sarah_chat.py` + `voxtype` (**Parakeet-TDT-STT `1,013 s`**), `pitwall_vad`, Chromium Kiosk (`GOOGLE_API_KEY=no`), Opt-in `sarah_gemini_live.py`, UDP `:9996` | **`@sarah`** (`Sarah Coach`) |
+
+```mermaid
+flowchart LR
+    C["VanstrikeCyborg (@cyborg, .145 / 100.95.101.63)"] --- S["StrikerPi Leitstand v2.0.0 (@general-sim, @rick, :8080, 192.168.178.86)"]
+    S --- H["SimRacer Host (@light, @rig, 192.168.178.68)"]
+    H --- D["ac-win11-sandbox (@dark, :2222 / :3390 / :8006)"]
+    S --- A["Archibald Omarchy (@sarah, 192.168.178.98)"]
+    C -. "Ollama :11434 / SSH -ClientMode" .-> H
+```
+
+</details>
+
+<details>
+<summary><b>1.2 Leitstand git-labor.code-workspace (5 reale Repos, 10 Tasks & Sync-Parity)</b></summary>
+
+Die Multi-Root-Datei [`git-labor.code-workspace`](../../git-labor.code-workspace) bündelt auf `VanstrikeCyborg` exakt **5 reale Workspace-Ordner** (Master-Struktur am Laufwerk) und definiert die globalen Leitplanken des Verbunds:
+1. `1_Git-Labor` (`c:\Users\strik\git-labor`, `mestuermer-svg/first`) — Übergeordnete Gesamtdokumentation (`Doku/`), Labs (`01`–`07`), Agenten-Profile und Steuerskripte
+2. `2_Local-Cyborg` (`C:\local_Cyborg`, `mestuermer-svg/local_Cyborg`) — Lokale Cyborg-Systemdokumentation & Hardware-Notizen
+3. `3_AC-CM-CSP-Lab` (`c:\Users\strik\ac-cm-csp-sandbox`, `mestuermer-svg/ac-cm-csp-sandbox`) — Modulares Assetto-Corsa-/CM-/CSP-Konfigurationsarchiv
+4. `4_Assetto-Corsa-Content` (`c:\Users\strik\assetto-corsa-content`, `mestuermer-svg/assetto-corsa-content`) — Ausgegliederter SimRacing-Workspace (eigenes [`assetto-corsa-content.code-workspace`](../../../assetto-corsa-content/assetto-corsa-content.code-workspace), `ac-sandbox` & fokussierter Doku-Teilband `docs/`)
+5. `5_StrikerPi-Hub` (`c:\Users\strik\strikerpi-hub`, `strikerpi/simrig.git`) — Telemetry Relay `v2.0.0`, `agent_registry.json`, `leitstand_db.py` & Pitwall-Web-UI *(ein eigener Ordner `pitwall-ui` existiert auf dem Laufwerk nicht)*
+
+**Wichtige Workspace-, SSH- & User-Einstellungen (`02.12.2026`):**
+- `"docker.context": "simracer"` — Docker-Befehle aus VS Code zielen standardmäßig auf den Remote-Daemon des `SimRacer`.
+- `"antigravity.serverPort": 0` — Dynamische Port-Vergabe (kein statischer Konflikt auf `8317`).
+- `"inlineChat.defaultModel": "gemma4:e4b (ollama-models)"` — Schnelles lokales Inline-Modell (benötigt laufendes Ollama auf Cyborg via `\Ollama-Server-Cyborg`); Standard-Chat in `User\settings.json` auf `ollama-models/Ollama (SimRacer RTX 5070 Ti)/qwen3.5:9b`.
+- `"google.cloud.project": "gen-lang-client-0668043276"` (`europe-west3`), Read-Only GitHub MCP (`enabled`, `lockdown`, `readonly`: `true`), `"markdown.styles": [".vscode/doku-minimap.css"]`.
+- **Bereinigte Task-Liste (`10` Tasks):** `Start All`, `Agent-Terminals Menü`, `@cyborg`, `@general-sim`, `@light`, `@rig`, `@sarah`, `@dark`, `@rick`, `Aktives PS-Skript` (`5` Terminal-Profile + `-ClientMode`).
+- **SSH-Alias (`~/.ssh/config`):** `Host strikerpi pi4 general-sim` verweist direkt auf `192.168.178.86` (`User root`), während `Host vanstrikecyborg` lokal auf `127.0.0.1` bleibt; `~/.copilot/agents` ist per `chat.agentFilesLocations` direkt in `git-labor.code-workspace` eingebunden.
+- **Settings-Sync-Entkopplung (`User\settings.json`):** **`25`** Einträge in `settingsSync.ignoredExtensions` und **`17`** Schlüssel in `settingsSync.ignoredSettings` verhindern, dass hostspezifische GPU-/MCP-/Tunnel-Parameter zwischen Laptops/Stationen überschrieben werden; globale Flags gelten via `workbench.settings.applyToAllProfiles` auch im Agents Window (`profiles/builtin/agents`).
+
+</details>
+
+<details>
+<summary><b>1.3 Ausgegliederter AC-Workspace &amp; Doku-Architektur (Master vs. Teilband)</b></summary>
+
+Während [`git-labor.code-workspace`](../../git-labor.code-workspace) als Leitstand mit der **allumfassenden Hauptdokumentation ([`git-labor/Doku/`](../README.md))** dient, bündelt [`assetto-corsa-content.code-workspace`](../../../assetto-corsa-content/assetto-corsa-content.code-workspace) fokussiert die zwei SimRacing-Repos (`1_Assetto-Corsa-Content` + `2_AC-CM-CSP-Sandbox`):
+- **Gezielte Doku-Ausgliederung & Integration:** `git-labor/Doku/` bleibt das übergeordnete Gesamtarchiv über alle `7` Fachrubriken. [`assetto-corsa-content/docs/`](../../../assetto-corsa-content/docs/README.md) enthält ausgegliedert ausschließlich die für SimRacing, Hardware, VR-Betrieb & Sandbox relevanten Fachdokumente (`01_simracer_architektur/`, `02_docker_sandbox/`, `03_agenten_system/`) — bleibt aber per Navigation, Abschnitt 8 im `Doku/README.md` und dem gemeinsamen KI-Wissensindex ([`build_docs_knowledge_index.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/build_docs_knowledge_index.py) $\rightarrow$ `/api/docs/*`) fest in `git-labor` integriert.
+- **`assetto-corsa-content/.vscode/mcp.json`:** Bewusst leer (`{"servers": {}}`), damit Worker auf der Simulationsebene kein unnötiges MCP-Budget verbrauchen.
+- **`assetto-corsa-content/.vscode/tasks.json`:** Bietet **10 dedizierte Infrastruktur-Tasks** für Build-, Sandbox- und Content-Läufe.
+- **`ac-sandbox/docker-compose.yml`:** Bindet Host-Daten strikt getrennt ein — `Native_AC_cfg` les-/schreibbar (`:rw`), `Original_AC_*` schreibgeschützt (`:ro`), plus `D_Backups` und `D_SteamLibrary`.
+- **Legacy-Bereinigung (`28.11.2026`):** `79` veraltete Dateien wurden entfernt, `26` Backups sauber archiviert und `AgentTerminal_General` (`D3`) als laufender Service stabilisiert.
+
+</details>
+
+<details>
+<summary><b>1.4 Vollständige Port- & Mesh-Matrix (02.12.2026)</b></summary>
+
+| Host / Container | Port / IP | Dienst & Protokoll | Verbund-Funktion |
+| :--- | :--- | :--- | :--- |
+| **`VanstrikeCyborg`** | `127.0.0.1:11434` & `192.168.178.145:11434` | Ollama `0.40.18` (`C:\Users\strik\.ollama\models`, Task `\Ollama-Server-Cyborg`) | Lokales Inline-/Chat-Modell & primäres Dual-GPU-Failover (`qwen3.5:4b`, `gemma4:e4b`) |
+| **`VanstrikeCyborg`** | `127.0.0.1:13508` | NVIDIA App MCP (`/mcp`) | Lokale GPU-Diagnose (via `"tools": []` gedrosselt) |
+| **`VanstrikeCyborg`** | `100.95.101.63` | NetBird WireGuard Overlay | Sicherer Mesh-Tunnel zum `StrikerPi` (`100.95.181.226`) |
+| **`SimRacer` Host** | `192.168.178.68:11434` | Ollama RTX 5070 Ti (`C:\OllamaModels`, `KEEP_ALIVE="-1"`) | Primär-Inferenz (`qwen3.5:9b` `5.622 MiB`, `num_ctx=16384`; Entladung bei VR/Live-Race) |
+| **`SimRacer` Host** | `192.168.178.68:8092` | `simracer_vr_radio_bridge.py` (HTTP) | VR- & Boxenfunk-Steuerbrücke (Queue-Worker + `POST /flush`) |
+| **`SimRacer` Host** | `192.168.178.68:22` | OpenSSH Server | Direkter Host-Terminal-Zugang (`-ClientMode`) |
+| **`ac-win11-sandbox`** | `192.168.178.68:2222` | Sandbox SSH (`2222:22` in `docker-compose.yml`) | Direkter `@dark`-Task-Zugang (ohne Host-Hop) |
+| **`ac-win11-sandbox`** | `:3390` / `:8006` | RDP (`3390:3389`) & QEMU Web-VNC (`8006`) | Grafik-/Desktop-Kontrolle der Windows-11-Sandbox |
+| **`StrikerPi`** | `192.168.178.86:8080` | `telemetry_relay.py v2.0.0` (REST/WS) | **52 Routen** (`/health`, `/api/docs/*`, `/api/agents/ensure`, `/api/llm/gemini`) |
+| **`StrikerPi`** | `192.168.178.86:80` / `:8085` | Caddy Reverse Proxy -> Pitwall/Web | Cockpit-Oberfläche & Status-Dashboard |
+| **`StrikerPi`** | `192.168.178.86:1883` / `:9001` | MQTT Broker (TCP / WebSockets) | Asynchrone Rig-/Agenten-Ereignisbusse |
+| **`Archibald`** | `192.168.178.98:22` / `:9996` | SSH (`22`) & Telemetrie-Listener (`UDP :9996`) | `@sarah` Pitwall, Parakeet-TDT-STT & Coaching-Audio |
+| *Legacy-Archiv* | *`8317` / `8318`* | *abgeschaltet (`serverPort: 0`)* | *Frühere Proxys seit `23.11.` außer Betrieb* |
+
+</details>
+
+<details>
+<summary><b>1.5 Kanonische 7-Rollen-Registry, FrozenAgentCore & Host-vs.-Sandbox</b></summary>
+
+Die verbindliche Quelle aller Agenten-Identitäten ist **`C:\Users\strik\strikerpi-hub\telemetry-relay\agent_registry.json`** (live auf dem StrikerPi, mit `aliases: {"general": "general-sim"}` und `tool_governance`). Die Rollenverteilung entspricht exakt der Übersicht in [`06_agentenverbund-kommunikation-und-testlaeufe.md`](../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md):
+
+| Kürzel | Knoten | Kernaufgabe im Verbund (`02.12.2026`) |
+| :--- | :--- | :--- |
+| **`@cyborg`** (`General Cyborg`) | `VanstrikeCyborg` | Leitstand, Planung, Code-/Doku-Pflege & IDE-Steuerung |
+| **`@general-sim`** (`General Sim`) | `StrikerPi` (`.86`) | Zentrale Freigabe (**`leitstand_confirmed=1`** in `/opt/general-sim/data/leitstand.db`) & Rollen-Vergabe |
+| **`@light`** | `SimRacer` Host (`.68`) | **2-Stufen-QA** (`light_verifier.py`) & Host-4K-Replay (`119,98 FPS`) |
+| **`@rig`** | `SimRacer` Host (`.68`) | **90-Hz-SteamVR**-Integrität, Frametimes & Compositor-Audits |
+| **`@sarah`** | `Archibald` (`.98`) | Pitwall-Coaching (`sarah_chat.py`, Parakeet-STT), Telemetrie (`UDP :9996`) & VR-Radio |
+| **`@dark`** | `ac-win11-sandbox` (`:2222`) | Isolierte AC-/CSP-/WARP-Tests in der Sandbox (`step0`–`step3`) |
+| **`@rick`** | `StrikerPi` (`.86`) | 24/7 Edge-Hub (`telemetry_relay :8080`, MQTT `:1883`, Caddy `:80`, Bare-Git) |
+
+**Verbindlicher Strukturvertrag (`AGENTS.md` §5 — `FrozenAgentCore` & `AgentCharacter`):**
+- **Pflicht-Rückmeldung:** Kein Auftrag gilt lokal als erledigt — erforderlich ist `VerifiedSuccess` aus **`@light`-2-Stufen-QA** **und** **Leitstand-Bestätigung (`leitstand_confirmed=1`)** durch `General Sim`.
+- **Berufstausch mit Auto-Revert & Wipe:** `General Sim` weist ausschließlich vorab freigegebene (`approved`) `AgentCharacter`-Profile zu; nach Auftragsende erfolgt per `finally` sofortiger Rückfall auf `default_character` inklusive `wipe_ephemeral_state()`.
+- **Host-vs.-Sandbox-Trennung (`27.11.`):** Produktive 3D-/VR-Läufe auf dem Host (`@light`, `@rig`) und riskante Config-/Shader-Tests in `ac-win11-sandbox` (`@dark`, Image `2026.11.27-v2` mit CM-Installer) werden strikt getrennt und über `Update-HostCoordinationProtocol` (`host_coordination_state.json`) protokolliert.
+
+</details>
+
+<details>
+<summary><b>1.6 5 Kommunikationskanäle, 50-ms-Handshake & XOR-Mutex</b></summary>
+
+1. **SMB / File-IPC mit `50-ms`-Atom-Handshake (`29.11.`):** Gemeinsame Status- und Lock-Dateien nutzen atomares Schreiben mit **`50-ms`-Handshake** sowie **`DECSTBM`**-Terminal-Steuerung. Der **XOR-Mutex (`execution_mutex.lock`)** stellt sicher, dass Host und Sandbox nie gleichzeitig schreibend in AC-Arbeitsdateien kollidieren.
+2. **StrikerPi REST/WS (`telemetry_relay.py v2.0.0`, `:8080`, `52` Routen):** Führt Auftrags-, Session- und Health-Endpunkte — darunter **`POST /api/agents/ensure`** (Session-1-Terminal-Check für `AgentTerminal_Dark`), **`GET /health`** (Clock-Sync) und **`/api/docs/{index,search,read}`** (für `lookup_system_docs`).
+3. **MQTT (`:1883` / `:9001`):** Echtzeit-Status-Publishes für Pitwall und Rig-Sensoren.
+4. **Direkt-SSH (`-ClientMode`, `:22` / `:2222`):** [`Agent-Terminals.ps1`](../../labs/Agent-Terminals.ps1) und [`Send-SimAgentTask.ps1`](../../labs/Send-SimAgentTask.ps1) starten/adressieren Agenten mit **`45 s` / `150 s` Timeouts** und **`-SkipIfPresent`** (`6,34 s` Verbindungsaufbau).
+5. **Dual-GPU Ollama / Gemini (`ollama_router.py`):** Dynamische 50/50-Verteilung über `ollama_balance_state.json` und `/api/llm/gemini`; bei `LIVE_RACE` bzw. VR-Sperre deterministischer Failover auf `VanstrikeCyborg` (`192.168.178.145:11434`, `qwen3.5:4b`).
+
+> [!WARNING]
+> **Bekannte Diagnose-Falle (`L8` aus der Forensik `29.11.`):** `Agent-Terminals.ps1 -StatusOnly` prüft nur, ob der **TCP-Port** lauscht — nicht ob der Agenten-Worker aktiv Jobs abnimmt. Bei Verdacht auf hängende Terminals (oder `agent_registry.json`-Anomalien wie `deployment_state: "deployed"` trotz `terminal_available: false`) immer `POST /api/agents/ensure` sowie die echten Session-Logs prüfen. Zusätzlich wurde in `P1` am `30.11.` `agent_comm_history.jsonl` per Deduplizierung von `489` auf `230` bereinigte Einträge verdichtet.
+
+</details>
+
+<details>
+<summary><b>1.7 Archibald (Arch Linux / Omarchy) & Chromium-Fix</b></summary>
+
+`Archibald` (`192.168.178.98`) dient im Verbund als dedizierter Pitwall- und Voice-Knoten für **`@sarah`** (`sarah-agent.service`, `sarah-voice-daemon.service`, `sarah-pitwall-telemetry.service`, `voxtype.service` mit Parakeet-TDT-STT). Am **29.11.2026** wurde dort zudem ein wiederkehrendes Chromium-Start-/API-Key-Problem dauerhaft behoben, indem fehlende Cloud-Client-Parameter sauber deaktiviert wurden:
+
+```bash
+export GOOGLE_API_KEY="no"
+export GOOGLE_DEFAULT_CLIENT_ID="no"
+export GOOGLE_DEFAULT_CLIENT_SECRET="no"
+```
+
+Dadurch starten Headless-/Browser-Sessions unter Omarchy ohne API-Key-Fehlermeldungen oder ungewollte OAuth-Dialoge.
+
+</details>
+
+<details>
+<summary><b>1.8 StrikerPi Leitstand v2.0.0, SQLite (`SCHEMA_VERSION=2`) & SSH -ClientMode</b></summary>
+
+Auf dem `StrikerPi` (`192.168.178.86`) bündelt **`telemetry_relay.py v2.0.0`** (**52 API-Routen**) zusammen mit **`leitstand_db.py`** (`SCHEMA_VERSION=2`, SQLite im **`WAL`-Modus mit `FTS5`-Volltextsuche**) die Zustandshaltung des gesamten Verbunds:
+- **Historie & Forensik-Stand:** Die Datenbank `/opt/general-sim/data/leitstand.db` verwaltet Tools, Protokoll-Einträge (`VerifiedSuccess`) sowie das Pflichtfeld `leitstand_confirmed=1`.
+- **Pitwall-Bedienkomfort (`26.11.–02.12.`):** Integrierte SQLite-Statusleiste mit **`db swap`**, Touch-Fullscreen, sicherem Docker-Stop, **`🧠 GPU-Modelle`**-Ansicht und dem zentralen KI-Schalter (`ollama` / `auto` / `gemini` plus Sprachmodus-Switch `:8080` &harr; `UDP :9996`).
+- **Automatisierte Wartung:** `systemd`-Timer **`leitstand-db-sync.timer`** und **`backup.timer`** sichern Zustände regelmäßig ohne manuelles Eingreifen.
+- **Direkt-SSH im `-ClientMode`:** [`Agent-Terminals.ps1`](../../labs/Agent-Terminals.ps1) verbindet gezielt via `-ClientMode` über Port `:22` (`SimRacer` Host) oder `:2222` (`ac-win11-sandbox`), statt alte Wrapper-Skripte zu kaskadieren.
+
+</details>
+
+<details>
+<summary><b>1.9 Parity-Governance, Python-Umgebungen (venv + uv) & Change-Freeze</b></summary>
+
+Um Drift zwischen `VanstrikeCyborg`, `SimRacer`, `StrikerPi` und `Archibald` auszuschließen, gelten drei Parity-Mechaniken:
+1. **Einheitliche Python-Toolchains:** [`.vscode/settings.json`](../../.vscode/settings.json) registriert unter `python-envs.pythonProjects` explizit `venv` und `uv`. Globales `pip install` ist gemäß [`AGENTS.md`](../../AGENTS.md) §3 untersagt (`uv add`, `uv run`, lokale `.venv`).
+2. **Doku- & Link-Hygiene (`30.11.–02.12.2026`):** `66` Dokumentations-Links wurden bereinigt, die `05_Agents`-Kernfiles abgestimmt und der Abgleich zwischen `git-labor/Doku/` (Master) und `assetto-corsa-content/docs/` (ausgegliederter Teilband) samt `/api/docs/index` synchronisiert.
+3. **Verbindlicher Change-Freeze (`AGENTS.md` §4):** Konfigurationsdateien wie `AGENTS.md`, `*.agent.md`, `*.instructions.md`, `SKILL.md`, `*.code-workspace`, `settings.json`, `mcp.json`, `tasks.json` und `approval_policy.json` dürfen niemals ohne vorherige Diff-Vorschau und ausdrückliche Nutzer-Freigabe verändert werden.
+
+</details>
+
+<details>
+<summary><b>1.10 Verifikation & Test-Suite T1–T7 + Stand 02.12.2026</b></summary>
+
+Alle sieben End-to-End-Tests **`T1` bis `T7`** (`30.11.`) sowie die VR-/Voice-Abnahme am **`02.12.2026`** stehen auf **`PASS`** ([Changelog 30.11.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md) · [Changelog 02.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md)):
+
+| Bereich | Verifiziertes Ergebnis (`30.11.–02.12.2026`) | Technische Basis |
+| :--- | :--- | :--- |
+| **`T6` Sandbox (WARP)** | **`4,4 FPS`**, ca. `150 s` Laufzeit | CM (`AppIdStarter`) + CSP Core (`ENABLED=1`), `1920x1080` Borderless `step0`–`step3` (`RenderScale 0.45..1.00`, `gui.ini=1`), `runner.ps1` `Set-IniFileSections` UTF-8-no-BOM |
+| **`@light` Host-4K-Replay** | **`119,98 FPS`**, `1,76 s` parallele Inferenz | `video.ini` + `vr_tweaks.ini` SHA-256 Restore, Session-1 Priority 4 Fokus, `acpmf_physics=0` im Replay, `qwen3.5:9b` (`5.622 MiB`) via `OLLAMA_KEEP_ALIVE="-1"` (`2.901 MiB` VRAM frei) |
+| **`T2a` & `02.12.` VR-Fix (`@rig`)** | **`90 Hz`**, **`0` Drops** über **`142.674` Frames** | Real `12c/24t`, `video.ini` `OPENVR`/`VSYNC=0`, `Invoke-AdbWithTimeout` (`3s`), `ANISOTROPIC=16`, `grass_fx QUALITY=3` + `SMOOTHER_BLENDING=1`, `FSR ACTIVE=0` |
+| **Voice, Parakeet & `.145` Failover** | **`1,013 s` STT**, **`1,2 s` LLM**, `11,5 s` Live-E2E | `voxtype` Parakeet-TDT, `:8092` Queue-Worker + `POST /flush`, Cyborg `.145:11434` (`qwen3.5:4b`) bei `0 %` SimRacer-GPU-Last, Opt-in `sarah_gemini_live.py` |
+
+</details>
+
+<details>
+<summary><b>1.11 Archiv: Entwicklungssprung vom 24.11. auf den Stand 02.12.2026</b></summary>
+
+> [!NOTE]
+> **Chronologisches Archiv:** Zusammenfassung der Meilensteine zwischen der Erstfassung vom `26.11.` und dem aktuellen Produktivstand vom `02.12.2026`.
+
+- **24.–26.11.2026:** Abschaltung der alten Localhost-Proxys (`8317`/`8318`), Google ToS Audit **`✅ KONFORM`**, Ollama `0.40.18` Fix auf Cyborg, NetBird-Tunnel, `telemetry_relay v2.0.0` mit SQLite `WAL`/`FTS5` sowie Eindämmung des 66.281-Token-/128-Tool-Limits in VS Code `1.146`.
+- **27.–28.11.2026:** Strikte Host-/Sandbox-Trennung, `ollama_router.py` Dual-GPU-Plan, Direkt-SSH `:2222`, Ausbau auf `7` Fachrubriken (`06` KN5 & `07` VR), `79` Legacy-Dateien bereinigt.
+- **29.–30.11.2026:** Umzug auf `SimRacer` `C:\OllamaModels` (NVMe), `50-ms`-Atomic-Handshake, WARP + CM/CSP Core (`step0`–`step3`), `T1`–`T7` alles `PASS`, Host-4K-Replay (`119,98 FPS`) + `T2a` VR (`0` Drops), 2-Stufen-Modular-Priming + HMAC-Manifest v2 und `FrozenAgentCore` (`AGENTS.md` §5).
+- **01.–02.12.2026:** VR-Audio-/VAD-Pipeline auf Archibald (`Parakeet-TDT-STT`, `:8092` Queue-Worker + `POST /flush`), `video.ini` `90 Hz`/`VSYNC=0`-Fix, Cyborg `.145` Failover (`0 %` SimRacer-GPU-Last), Opt-in `sarah_gemini_live.py` sowie Abgleich der Master-/Teilband-Doku.
+
+</details>
+
+</details>
+
+---
+
+<details>
+<summary><b>Übungsaufgaben</b></summary>
+
+1. **Multi-Root-Workspace inspizieren:** Öffne [`git-labor.code-workspace`](../../git-labor.code-workspace) und [`assetto-corsa-content.code-workspace`](../../../assetto-corsa-content/assetto-corsa-content.code-workspace) (nur lesend!) und vergleiche die `5` bzw. `2` eingebundenen Verzeichnisse, `docker.context` sowie die Ausgliederung der Doku in `docs/`.
+2. **Verbund-Health-Check durchführen:** Prüfe vom Terminal auf `VanstrikeCyborg` aus:
+   - `Invoke-RestMethod http://192.168.178.86:8080/health` (`StrikerPi` Relay `v2.0.0`),
+   - `Invoke-RestMethod http://192.168.178.86:8080/api/docs/index` (gemeinsamer Dokumentations-Index),
+   - `Test-NetConnection 192.168.178.68 -Port 2222` und `-Port 8092` (`Sandbox` SSH & `VR Radio Bridge`).
+3. **TCP-Port vs. echten Worker abgrenzen:** Erkläre anhand des Forensik-Befunds `L8`, warum `Agent-Terminals.ps1 -StatusOnly` bei blockierten oder nicht konsumierenden Sessions fälschlich „bereit“ signalisieren kann, und welche Rolle `POST /api/agents/ensure` sowie `execution_mutex.lock` (XOR-Mutex) dabei spielen.
+4. **GPU-Routing Replay vs. SteamVR:** Beschreibe, weshalb `qwen3.5:9b` (`5.622 MiB` VRAM, `OLLAMA_KEEP_ALIVE="-1"`) auf `SimRacer` während eines Host-4K-Replays (`119,98 FPS`) problemlos aktiv bleibt, jedoch vor dem Start von SteamVR (`OPENVR`) über `ollama_router.py` entladen wird und auf `VanstrikeCyborg` (`192.168.178.145:11434`, `qwen3.5:4b`) ausweicht.
+
+</details>
+
+---
+
+<details>
+<summary><b>Weiterführende Links & Quellen</b></summary>
+
+- **Vorheriges Modul & Übersicht:** [Modul 2.4: Gemini Ökosystem, Google AI Studio & API-Keys](./04_gemini-oekosystem-ai-studio-und-api-keys.md) | [Übersicht `02_VSCode_Env`](./README.md) | [AC-Teilband `docs/README.md`](../../../assetto-corsa-content/docs/README.md)
+- **Konfiguration & Skripte im Repo:** [`git-labor.code-workspace`](../../git-labor.code-workspace) | [`assetto-corsa-content.code-workspace`](../../../assetto-corsa-content/assetto-corsa-content.code-workspace) | [`.vscode/settings.json`](../../.vscode/settings.json) | [`AGENTS.md`](../../AGENTS.md) | [`labs/Agent-Terminals.ps1`](../../labs/Agent-Terminals.ps1) | [`labs/Send-SimAgentTask.ps1`](../../labs/Send-SimAgentTask.ps1)
+- **Vertiefende Doku in `05_Agents`:** [05 • Schnittstelle, Terminals & XOR-Mutex](../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md) | [06 • Verbund-Kommunikation & Test-Suite T1–T7](../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md) | [Forensik 29.11.2026](../05_Agents/ANALYSE_LOGFILES_UND_DOKU_ABGLEICH_2026-11-29.md)
+- **System-Changelogs:** [26.11.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-26.md) | [27.11.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-27.md) | [28.11.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md) | [29.11.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md) | [30.11.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md) | [01.12.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md) | [02.12.2026](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md)
+- **Externe Dokumentation:** [VS Code Multi-Root Workspaces](https://code.visualstudio.com/docs/editor/multi-root-workspaces) | [Docker Contexts](https://docs.docker.com/engine/manage-resources/contexts/)
+
+</details>
+
+---
+
+<details>
+<summary><b>Chips & Kernaussagen</b></summary>
+
+- `5 Knoten`: `VanstrikeCyborg` (`@cyborg`, `.145`), `SimRacer` (`12c/24t`, `90 Hz`, `@light`/`@rig`), `ac-win11-sandbox` (`4` vCPU, `10G` RAM, `@dark`), `StrikerPi` (`.86`, `@general-sim`/`@rick`), `Archibald` (`.98`, `@sarah`).
+- `Workspaces & Doku`: `git-labor.code-workspace` (`5` reale Repos, Master-Doku `Doku/`) und `assetto-corsa-content.code-workspace` (`2` Repos, ausgegliederter Teilband `docs/`) über `/api/docs/*` verbunden.
+- `7-Rollen-Registry`: Live auf StrikerPi (`agent_registry.json`) mit verbindlichem `FrozenAgentCore` (`@light`-QA + `leitstand_confirmed=1` -> `VerifiedSuccess`).
+- `50-ms-Handshake & XOR-Mutex`: Sichere File-IPC (`DECSTBM`), `execution_mutex.lock`, `P1` Dedup (`489 -> 230`), `telemetry_relay v2.0.0` (`52` Routen) & `leitstand.db` (`SCHEMA_VERSION=2`).
+- `Stand 02.12.`: `T1`–`T7` **`PASS`**, `@light` 4K-Replay `119,98 FPS`, VR `90 Hz`/`VSYNC=0`, `:8092` Queue/Flush, `Parakeet-TDT` (`1,013 s`) & Cyborg `.145` Failover.
+
+</details>
+
+---
+
+> 📝 **Hinweis zur Nutzung:** `Doku-Navigation` und `Kernkonzepte` starten aufgeklappt (`<details open>`); alle Subklappbereiche und die übrigen Abschnitte bleiben standardmäßig eingeklappt und sind um `2` Tabulatorsprünge eingerückt. Aktualisierungsstand: **02.12.2026**.
 
 <!-- DOKU-MINIMAP-START -->
 <style>
@@ -475,7 +314,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="../01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -494,7 +333,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../02_VSCode_Env/02_git-github-und-multi-root-workspaces.md">02 • Git, GitHub Workflow &amp; Multi-Root Workspaces</a> <a class="doku-arch-badge" href="../../git-labor.code-workspace">Workspace</a></li>
 <li>├─ <a href="../02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md">03 • MCP-Server, Ollama (:11434) &amp; Ports (Archiv: Proxy)</a> <a class="doku-arch-badge" href="../../.vscode/mcp.json">mcp.json</a></li>
 <li>├─ <a href="../02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md">04 • Gemini Ökosystem, Google AI Studio &amp; API-Keys</a></li>
-<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, Parity &amp; Parallel-Limits</a></li>
+<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, 7-Rollen-Registry &amp; Parity</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r3">
@@ -502,7 +341,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <ul class="doku-arch-lines">
 <li>├─ <a href="../03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md">01 • Python Setup: uv, .venv, Pylance &amp; Notebooks</a> <a class="doku-arch-badge" href="../../notebook-agent-environments/agent_demo.ipynb">.ipynb</a></li>
 <li>├─ <a href="../03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md">02 • Google GenAI SDK (google-genai) &amp; Interactions API</a></li>
-<li>└─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>├─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>└─ <a href="../03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md">04 • Python-Labor &amp; Skript-Architektur</a> <a class="doku-arch-badge" href="../../labs/03_python/README.md">Lab 03</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r4">
@@ -521,9 +361,9 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">03 • Agenten ausrüsten: Skills &amp; MCP-Tools</a> <a class="doku-arch-badge" href="../../.agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></li>
 <li>├─ <a href="../05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
-<li>├─ <a href="../05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">06 • Multi-Workspace Netzwerk &amp; 7-Rollen-Verbund</a></li>
-<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Stand 28.11. (Labs 06/07, Cleanup &amp; KN5-Fix)</a></li>
-<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11. (Sandbox step0–3, Doku-API &amp; Terminals)</a></li>
+<li>├─ <a href="../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T7</a></li>
+<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md">Stand 01.12. (VAD, Switch &amp; VR-Audio)</a></li>
+<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12. (90 Hz Fix, Parakeet &amp; Live-Ready)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">

@@ -3,7 +3,7 @@
 > **Datum:** 29.11.2026 *(Stand nach Live-Tests auf SimRacer, Sandbox, Archibald & StrikerPi)*
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** [⬅️ Stand 28.11.](./SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md)
@@ -30,7 +30,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>
@@ -82,16 +82,16 @@ In der Windows-11-Sandbox (`ac-win11-sandbox`) traten drei zusammenhängende Gra
 2. **CPU-WARP-Diagnose (`VirtIO GPU` ohne GPU-Passthrough):** `acs.exe` rechnet in der Sandbox rein auf **Microsoft D3D11 WARP** über 4 QEMU-vCPUs (Host-Prozessauslastung bis `395–418 %` Container-CPU). Ursprüngliches `1280x720` (`RenderScale=55 %`) + `SW_MAXIMIZE` (`1056x594`) + `SHADOW_MAP_SIZE=0` (von CSP still auf `2048` Pixel mit `splits=3` angehoben) lieferte nur **`0,66 FPS`** (`4` Frames in `6,03 s`) bei `128,3 s` Ladezeit.
 3. **Warum `CSP=0` &amp; direkter `acs.exe`-Start fehlschlugen:**
    - Tests mit `general.ini [BASIC] ENABLED=0` und direktem `acs.exe`-Start ohne `Content Manager` führten beim BMW-Nordschleife-Replay (`rss_gtm_bayer_i6_evo` @ `fn_nurburgring`) zu **`0,0 FPS` und „Keine Rückmeldung“ nach über 5 Minuten Ladezeit**, weil Car und Strecke CSP-Erweiterungen (`Replay.lua`, `ext_config.ini`) sowie den `NEW_KN5_LOADER` voraussetzen und `Content Manager` wesentliche Pre-Launch-Schritte (`PatchBaseDataUpdater`, `CarRaceTextures`, `AppIdStarter` aus `C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\`) übernimmt.
-   - Ebenso blockierte das pauschale Deaktivieren von CSP-Basis-UI/Behaviour-Modulen (`gui.ini`, `taskbar.ini`, `small_tweaks.ini`, `new_behaviour.ini`) den Grid-Build (`BUILDING GRID FOR PERFORMANCE`). Erst der gezielte Mittelweg — **Start über Content Manager (`AppIdStarter`) + aktives CSP Core (`general.ini ENABLED=1`, `NEW_KN5_LOADER=1`) + `SHADOW_MAP_SIZE=-1` (loggt real `Changing shadow resolution: 0, splits=3`) + `-NoMaximize` (`SW_RESTORE=9`, `640x360`, `SCALE=0.45`) + Deaktivieren schwerer Grafik-FX (`smart_shadows`, `weather_fx`, `extra_fx`, `grass_fx`, `reflections_fx`, `lighting_fx`, `particles_fx`, `rain_fx`, `smart_mirror`, `tyres_fx`, `brakedisc_fx`, `windscreen_fx`, `surfaces_fx`, `shadowed_wheels`, `fake_shadows_fx`, `colorful_shadowing`, `vr_tweaks`, `nice_screenshots`, `skidmarks_fx`)** — reduzierte die Ladezeit (`Sim::Sim`) von **`128,3 s` auf `30,4 s`** (`4,2x` schneller) und steigerte die Live-Replay-Bildrate in `step0` (`PID 2180`, CM `48,5 MB`) auf **`2,69 FPS`** (`14` Frames in `5,2 s` — **`4,1x`** gegenüber `0,66 FPS`, physische Grenze des 4-vCPU-WARP-Software-Rasterizers ohne GPU-Passthrough).
+   - Ebenso blockierte das pauschale Deaktivieren von CSP-Basis-UI/Behaviour-Modulen (`gui.ini`, `taskbar.ini`, `small_tweaks.ini`, `new_behaviour.ini`) den Grid-Build (`BUILDING GRID FOR PERFORMANCE`). Erst der gezielte Mittelweg — **Start über Content Manager (`AppIdStarter`) + aktives CSP Core (`general.ini ENABLED=1`, `NEW_KN5_LOADER=1`) + `gui.ini=1`/`taskbar.ini=1` + `SHADOW_MAP_SIZE=-1` (loggt real `Changing shadow resolution: 0, splits=3`) + `-NoMaximize` (`SW_RESTORE=9`) + Deaktivieren schwerer Grafik-FX (`smart_shadows`, `weather_fx`, `extra_fx`, `grass_fx`, `reflections_fx`, `lighting_fx`, `particles_fx`, `rain_fx`, `smart_mirror`, `tyres_fx`, `brakedisc_fx`, `windscreen_fx`, `surfaces_fx`, `shadowed_wheels`, `fake_shadows_fx`, `colorful_shadowing`, `vr_tweaks`, `nice_screenshots`, `skidmarks_fx`)** — reduzierte die Ladezeit (`Sim::Sim`) von **`128,3 s` auf `30,4 s`** (`4,2x` schneller) und steigerte die Live-Replay-Bildrate in `step0` (im Anschluss von `runner.ps1` `Get-SandboxGraphicsTierSpecs` als **`1920x1080` Borderless mit `RenderScale 0.45..1.00`** vereinheitlicht; erste `640x360`-Benchmarks maßen **`2,69 FPS`** bzw. `14` Frames in `5,2 s` — **`4,1x`** gegenüber `0,66 FPS`, physische Grenze des 4-vCPU-WARP-Software-Rasterizers ohne GPU-Passthrough).
 
-**Neue abgestufte Grafikleiter (`runner.ps1` -> `Get-SandboxGraphicsTierSpecs`):**
+**Aktuelle abgestufte Grafikleiter (`runner.ps1` -> `Get-SandboxGraphicsTierSpecs`):**
 
 | Stufe / Alias | Auflösung &amp; Render-Scale | CSP Core &amp; Schatten | Deaktivierte / Aktive FX | Zweck |
 | :--- | :--- | :--- | :--- | :--- |
-| **`step0`** (`sandbox_stream`) | `640x360`, `NoMaximize`, `SCALE=0.45` | `ENABLED=1`, `SHADOW_MAP_SIZE=-1` (`0` px) | Alle schweren CSP-FX=`0`, `WORLD_DETAIL=0`, `AASAMPLES=1`, `ANISOTROPIC=0` | Maximal flüssige CPU-WARP-Baseline |
-| **`step1`** | `800x450`, `NoMaximize`, `SCALE=0.55` | `ENABLED=1`, `SHADOW_MAP_SIZE=-1` (`0` px) | Alle schweren FX=`0`, `WORLD_DETAIL=1`, `MIP_LOD_BIAS=1` | Größeres/schärferes Bild bei minimaler Renderlast |
-| **`step2`** | `960x540`, `NoMaximize`, `SCALE=0.65` | `ENABLED=1`, `SHADOW_MAP_SIZE=512` | `ANISOTROPIC=2`, reduzierte `LODS` | Moderate Schärfe &amp; Basisschatten |
-| **`step3`** | `1280x720`, `NoMaximize`, `SCALE=0.80` | `ENABLED=1`, `SHADOW_MAP_SIZE=1024` | `WORLD_DETAIL=2`, `ANISOTROPIC=4`, `lighting_fx=1` | Maximale Sandbox-Vorschauqualität |
+| **`step0`** (`sandbox_stream`) | `1920x1080` Borderless, `NoMaximize`, `SCALE=0.45` (~`864x486`) | `ENABLED=1`, `SHADOW_MAP_SIZE=-1` (`0` px) | Schwere FX=`0`, `WORLD_DETAIL=0`, `AASAMPLES=0`, `ANISOTROPIC=0`, `GuiTweaks=1` | Maximal flüssige CPU-WARP-Baseline |
+| **`step1`** | `1920x1080` Borderless, `NoMaximize`, `SCALE=0.60` (~`1152x648`) | `ENABLED=1`, `SHADOW_MAP_SIZE=-1` (`0` px) | Schwere FX=`0`, `WORLD_DETAIL=1`, `AASAMPLES=0`, `MIP_LOD_BIAS=1`, `GuiTweaks=1` | Größeres/schärferes Bild bei minimaler Renderlast |
+| **`step2`** | `1920x1080` Borderless, `NoMaximize`, `SCALE=0.75` (~`1440x810`) | `ENABLED=1`, `SHADOW_MAP_SIZE=512` | `WORLD_DETAIL=1`, `ANISOTROPIC=2`, `SkidFx=1`, `GuiTweaks=1` | Moderate Schärfe &amp; Basisschatten |
+| **`step3`** | `1920x1080` Borderless, `NoMaximize`, `SCALE=1.00` (Nativ) | `ENABLED=1`, `SHADOW_MAP_SIZE=1024` | `WORLD_DETAIL=2`, `ANISOTROPIC=4`, `LightFx=1`, `SkidFx=1`, `GuiTweaks=1` | Maximale Sandbox-Vorschauqualität |
 
 </details>
 
@@ -165,7 +165,7 @@ Damit alle lokalen Ollama- und Gemini-Agenten (`32K`/`64K` bzw. `8K–16K` Runti
 
 `Chromium API-Key=no` · `NVMe C:\OllamaModels` · `DECSTBM Terminals` · `50-ms-Handshake` · `UTF-8 INI ohne BOM` · `CM + CSP Core Pflicht` · `step0..step3 WARP` · `Hot-Reload graphics_adjustments.ini` · `Replay physics=0` · `/api/docs/* + lookup_system_docs`
 
-- **Merksatz 1:** Mod-Replays in `ac-win11-sandbox` müssen zwingend über **Content Manager (`AppIdStarter`) mit aktivem CSP Core (`general.ini ENABLED=1`)** gestartet werden; `Shadows=-1`, `-NoMaximize` (`640x360`) und das Abschalten schwerer Grafik-FX verhindern Standbilder bei minimaler CPU-WARP-Last.
+- **Merksatz 1:** Mod-Replays in `ac-win11-sandbox` müssen zwingend über **Content Manager (`AppIdStarter`) mit aktivem CSP Core (`general.ini ENABLED=1`)** gestartet werden; `1920x1080` Borderless mit `RenderScale=0.45`, `Shadows=-1`, `gui.ini=1`, `-NoMaximize` und das Abschalten schwerer Grafik-FX verhindern Standbilder bei minimaler CPU-WARP-Last.
 - **Merksatz 2:** Die zweistufige Doku-Schnittstelle (`docs_index.json` + `/api/docs/*` + `lookup_system_docs`) hält kleine lokale Ollama-Kontexte schlank und macht trotzdem die gesamte Systemdoku jederzeit exakt nachladbar.
 
 </details>

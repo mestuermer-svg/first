@@ -1,0 +1,9 @@
+{
+    "observer_pid":  1508,
+    "run_dir":  "C:\\Users\\strik\\git-labor\\Systemtests\\Grenztest_Phase2_gemini_20261201_161413",
+    "started_at":  "2026-12-01T16:14:21.9816336+01:00",
+    "ended_at":  "2026-12-01T16:22:50.8675721+01:00",
+    "interval_sec":  5,
+    "ticks":  58,
+    "stopped_by_file":  true
+}

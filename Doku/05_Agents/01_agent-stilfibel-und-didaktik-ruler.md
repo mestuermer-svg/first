@@ -1,9 +1,9 @@
 > **Thema:** Verbindliche Stilfibel (`Agent-guidline.md`) & Didaktik-Ruler (`agent_ruler.md`) für KI-Agenten
 > **Autor:** Michael Stürmer
-> **Datum:** 07.11.2026
+> **Datum:** 30.11.2026
 
 <!-- DOKU-SUBNAV-START -->
-<details>
+<details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (05 Agents)</b></summary>
 
 **Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 05 Agents](./README.md) · **Vorheriges:** *(Erstes Modul)* · **Nächstes:** [02 • Agenten erstellen: Instructions, Rules & Prompts ➡️](./02_agenten-erstellen-instructions-rules-und-prompts.md)
@@ -32,12 +32,12 @@
 <summary><b>Lernziele</b></summary>
 
 * Die persönliche **Stilfibel (`Agent-guidline.md`)** für professionelle, direkte und praxisorientierte Texte ohne leere Floskeln verinnerlichen.
-* Das **7-Stufen-Didaktik-Schema (`agent_ruler.md`)** inklusive der strikten **Einklapp-Regel (`<details>` / `<summary>`)** fehlerfrei auf jedes neue Lernskript anwenden.
+* Die **Klapp-Hierarchie (`agent_ruler.md`)** mit `<details>` für **Doku-Navigation** und **Kernkonzepte**, geschlossenen und **2 Tabulatorsprünge eingerückten Subklappen** sowie zentraler **farbiger Markdown-Gestaltung** über [`.vscode/doku-minimap.css`](../../.vscode/doku-minimap.css) fehlerfrei anwenden.
 * Verstehen, wie ein Agent mit diesem Regelwerk gefüttert („geprimt“) wird, damit er aus rohen Notizen oder Transkripten sofort normgerechte Dokumentationen erzeugt.
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>
@@ -51,16 +51,26 @@ Diese Richtlinie gilt dauerhaft für alle vom Assistenten erstellten Dokumente, 
 </details>
 
 <details>
-<summary>1.2 Wichtigste Formatierungsregel: Alles standardmäßig eingeklappt (<code>&lt;details&gt;</code>)</summary>
+<summary>1.2 Klapp-Hierarchie, 2-Tab-Einrückung &amp; farbige Gestaltung (<code>&lt;details&gt;</code> &amp; CSS)</summary>
 
-Alle Hauptüberschriften und deren Unterkapitel müssen in Lernskripten mit HTML-`<details>`- und `<summary>`-Tags umschlossen werden (**ohne** das Attribut `open`), sodass beim Öffnen der Markdown-Datei in VS Code zunächst eine aufgeräumte, kompakte Gliederung sichtbar ist:
+Beim Öffnen eines Lernskripts in VS Code soll der Leser **sofort Orientierung und Einstieg in die Kernkonzepte** erhalten, ohne von langen Unterkapiteln erschlagen zu werden:
+1. **Standardmäßig aufgeklappt (`<details>`):** Ausschließlich die **Doku-Navigation** (`<!-- DOKU-SUBNAV-START -->`) und der Hauptblock **`Kernkonzepte`**.
+2. **Standardmäßig eingeklappt (`<details>` ohne `open`):** Alle übrigen Hauptblöcke (`Lernziele`, `Übungsaufgaben`, `Weiterführende Links & Quellen`, `Chips & Kernaussagen`, `doku-minimap`) sowie **alle Subklappbereiche** innerhalb von `Kernkonzepte`.
+3. **Subklappen um 2 Tabulatorsprünge eingerückt (CSS statt Rohtabs!):** Im Markdown-Quelltext stehen alle `<details>`-Tags linksbündig auf Spalte 0 — denn in CommonMark erzeugen 4+ Leerzeichen oder Tabs (`\t\t`) nach einer Leerzeile automatisch einen rohen Codeblock (`<pre><code>`), der `<details>` unbenutzbar macht. Die **Einrückung um 2 Tabulatorsprünge (`margin-left: 8ch` / `4rem`)** sowie die **farbige Gestaltung von Überschriften, Texten, Tabellen, Code und Klappen** erfolgen zentral über [`.vscode/doku-minimap.css`](../../.vscode/doku-minimap.css) (`markdown.styles`):
 
 ```markdown
-<details>
-<summary><b>1. Hauptkapitel</b></summary>
+<!-- DOKU-SUBNAV-START -->
+<details open>
+<summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (...)</b></summary>
+...
+</details>
+<!-- DOKU-SUBNAV-END -->
+
+<details open>
+<summary><b>Kernkonzepte</b></summary>
 
 <details>
-<summary>1.1 Unterkapitel</summary>
+<summary>1.1 Unterkapitel (standardmäßig geschlossen, visuell 2 Tabs eingerückt)</summary>
 
 Hier steht der präzise Fachtext mit **fett** hervorgehobenen Schlüsselbegriffen...
 
@@ -76,15 +86,15 @@ Hier steht der präzise Fachtext mit **fett** hervorgehobenen Schlüsselbegriffe
 
 Jedes Lernskript im Workspace muss exakt diese 7 Bausteine in genau dieser Reihenfolge enthalten:
 
-| Stufe | Element | Einklappbar? | Inhaltliche Vorgabe |
+| Stufe | Element | Öffnungszustand | Inhaltliche Vorgabe |
 | :---: | :--- | :---: | :--- |
-| **1** | **Metadaten-Block** | **Nein** (immer sichtbar) | `> **Thema:** ...` / `> **Autor:** Michael Stürmer` / `> **Datum:** ...` |
-| **2** | **`Lernziele`** | **Ja** (`<details>`) | 2–3 konkrete Punkte (Bulletpoints), was der Leser nach dem Skript beherrscht. |
-| **3** | **`Kernkonzepte`** | **Ja** (inkl. Unterkapitel) | Fachliche Tiefe, **fett** gedruckte Erstbegriffe, Codeblöcke mit Syntax-Highlighting und Vergleichstabellen. |
-| **4** | **`Übungsaufgaben`** | **Ja** (`<details>`) | 2–3 praxisnahe Aufgaben oder Leitfragen zur Wissensüberprüfung. |
-| **5** | **`Weiterführende Links & Quellen`** | **Ja** (`<details>`) | Offizielle Dokumentationslinks und interne Querverweise. |
-| **6** | **`Chips & Kernaussagen`** | **Ja** (`<details>`) | Die absolut wichtigsten Kernaussagen („Chips“) als knackige Merkliste. |
-| **7** | **Ablage- & Verlinkungshinweis** | **Nein** (immer sichtbar) | Standardisierter Fußblock unter einer horizontalen Linie (`---`). |
+| **1** | **Metadaten-Block** | **Immer sichtbar** (kein `<details>`) | `> **Thema:** ...` / `> **Autor:** Michael Stürmer` / `> **Datum:** ...` |
+| **2** | **`Doku-Navigation` + `Lernziele`** | Nav **offen** (`<details>`) · Lernziele **zu** (`<details>`) | Rubrik-Navigation oben, danach 2–3 konkrete Lernziele (Bulletpoints). |
+| **3** | **`Kernkonzepte`** | Hauptblock **offen** (`<details>`) · Subklappen **zu** &amp; **2 Tabs** | Fachliche Tiefe in geschlossenen, visuell um `2` Tabulatorsprünge eingerückten Subklappen. |
+| **4** | **`Übungsaufgaben`** | **Eingeklappt** (`<details>`) | 2–3 praxisnahe Aufgaben oder Leitfragen zur Wissensüberprüfung. |
+| **5** | **`Weiterführende Links & Quellen`** | **Eingeklappt** (`<details>`) | Offizielle Dokumentationslinks und interne Querverweise. |
+| **6** | **`Chips & Kernaussagen`** | **Eingeklappt** (`<details>`) | Die absolut wichtigsten Kernaussagen („Chips“) als knackige Merkliste. |
+| **7** | **Ablage- & Verlinkungshinweis** | **Immer sichtbar** (kein `<details>`) | Standardisierter Fußblock unter einer horizontalen Linie (`---`) + `DOKU-MINIMAP`. |
 
 </details>
 
@@ -96,6 +106,15 @@ Jedes Lernskript im Workspace muss exakt diese 7 Bausteine in genau dieser Reihe
 > **Autor:** Michael Stürmer
 > **Datum:** [TT.MM.JJJJ]
 
+<!-- DOKU-SUBNAV-START -->
+<details open>
+<summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht ([Rubrik])</b></summary>
+
+[Navigationslinks]
+
+</details>
+<!-- DOKU-SUBNAV-END -->
+
 <details>
 <summary><b>Lernziele</b></summary>
 
@@ -105,13 +124,13 @@ Jedes Lernskript im Workspace muss exakt diese 7 Bausteine in genau dieser Reihe
 
 </details>
 
-<details>
+<details open>
 <summary><b>Kernkonzepte</b></summary>
 
 <details>
 <summary>1.1 [Erstes Unterkapitel]</summary>
 
-[Erklärung mit **Fachbegriffen**, Tabellen und Codeblöcken]
+[Erklärung mit **Fachbegriffen**, Tabellen und Codeblöcken — im Preview automatisch um 2 Tabulatorsprünge eingerückt]
 
 </details>
 
@@ -151,9 +170,9 @@ Jedes Lernskript im Workspace muss exakt diese 7 Bausteine in genau dieser Reihe
 <details>
 <summary><b>Übungsaufgaben</b></summary>
 
-1. **Format-Prüfung:** Warum darf im `<details>`-Tag eines neuen Lernskripts kein `<details open>` stehen, wenn die Vorgabe aus `agent_ruler.md` und `Agent-guidline.md` eingehalten werden soll?
-2. **Pflichtfelder:** Welche zwei Blöcke eines Lernskripts dürfen ausdrücklich **nicht** eingeklappt werden, damit man beim Öffnen der Datei sofort Thema, Autor und Ablagehinweis sieht?
-3. **Chips-Prinzip:** Was versteht unser Regelwerk unter den **„Chips“** im 6. Abschnitt und wie werden diese mit den Notebooks verknüpft?
+1. **Format-Prüfung:** Warum tragen **Doku-Navigation** (`DOKU-SUBNAV`) und **Kernkonzepte** `<details>`, während alle Subklappbereiche **ohne** `open` bleiben — und warum erfolgt die **2-Tabulatorsprünge-Einrückung** der Subklappen per CSS statt mit `\t\t` im Markdown-Quelltext?
+2. **Pflichtfelder:** Welche Elemente eines Lernskripts dürfen nicht in einem geschlossenen `<details>` verschwinden, damit man beim Öffnen der Datei sofort Thema, Orientierung und Einstieg in die Kernkonzepte sieht?
+3. **Zentrales Styling:** Warum sorgt [`.vscode/doku-minimap.css`](../../.vscode/doku-minimap.css) (`markdown.styles`) sofort in **allen** `.md`-Dateien für einheitliche Farben bei Überschriften, Texten, Tabellen und Subklappen?
 
 </details>
 
@@ -161,6 +180,7 @@ Jedes Lernskript im Workspace muss exakt diese 7 Bausteine in genau dieser Reihe
 <summary><b>Weiterführende Links & Quellen</b></summary>
 
 * [Modul 5.2: Agenten erstellen – Instructions, Rules & Prompts](./02_agenten-erstellen-instructions-rules-und-prompts.md)
+* [Zentrales Markdown-Stylesheet (`.vscode/doku-minimap.css`)](../../.vscode/doku-minimap.css)
 * [GitHub Flavored Markdown – Collapsed Sections (`<details>`)](https://docs.github.com/de/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections)
 
 </details>
@@ -169,14 +189,14 @@ Jedes Lernskript im Workspace muss exakt diese 7 Bausteine in genau dieser Reihe
 <summary><b>Chips & Kernaussagen</b></summary>
 
 * **Direkt, technisch, floskelfrei:** Der Schreibstil verbindet fundierte Inbetriebnahme-/SPS-Praxis mit moderner Software-Architektur.
-* **Geschlossene `<details>`-Blöcke sind Pflicht:** Jedes Haupt- und Unterkapitel bleibt beim Öffnen der Datei zugeklappt für maximale Übersicht.
-* **7 feste Bausteine pro Dokument:** Metadaten $\rightarrow$ Lernziele $\rightarrow$ Kernkonzepte $\rightarrow$ Übungsaufgaben $\rightarrow$ Links $\rightarrow$ Chips $\rightarrow$ Fußnote.
-* **Chips = Destilliertes Kernwissen:** Die wichtigsten Merksätze am Ende jedes Skripts dienen als Schnellreferenz und Notebook-Verknüpfung.
+* **Gezielte Start-Ansicht (`<details>`):** `Doku-Navigation` (`DOKU-SUBNAV`) und `Kernkonzepte` starten aufgeklappt; alle Subklappbereiche und die übrigen Hauptblöcke bleiben geschlossen.
+* **2 Tabulatorsprünge + Farbkonzept via CSS:** [`.vscode/doku-minimap.css`](../../.vscode/doku-minimap.css) rückt Subklappen (`details details`) um `8ch`/`4rem` ein und färbt Überschriften, Texte, Code und Tabellen über alle Markdowns hinweg konsistent ein.
+* **7 feste Bausteine pro Dokument:** Metadaten $\rightarrow$ offene Nav + geschlossene Lernziele $\rightarrow$ offene Kernkonzepte mit geschlossenen Subklappen $\rightarrow$ Übungsaufgaben $\rightarrow$ Links $\rightarrow$ Chips $\rightarrow$ Fußnote.
 
 </details>
 
 ---
-*Hinweis zur Organisation:* Die erstellte Dokumentation ist am Drehlaufwerk abgelegt und mit einer kurzen Zusammenfassung von den Chips auch in den Notebooks verlinkt.
+*Hinweis zur Organisation:* Die erstellte Dokumentation ist am Drehlaufwerk abgelegt und mit einer kurzen Zusammenfassung von den Chips auch in den Notebooks verlinkt. Aktualisierungsstand: **30.11.2026**.
 
 <!-- DOKU-MINIMAP-START -->
 <style>

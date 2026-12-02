@@ -1,21 +1,21 @@
 > **Thema:** Rubrik 02 – VS Code Environment (Architektur, Git, MCP-Server, Ollama `:11434` & Gemini Ökosystem)
 > **Autor:** Michael Stürmer
-> **Datum:** 24.11.2026 *(Altlasten-Abgleich, Qwen 3.5 & Single-Source-of-Truth)*
+> **Datum:** 02.12.2026 *(Abgleich auf Live-Stand 02.12.: Agents Window `1.146`, 128-Tool-Budget, StrikerPi `.86`, Cyborg `.145` & ausgegliederter AC-Doku-Teilband)*
 
 # 02 – VS Code Environment, Git, MCP & LLM-Infrastruktur
 
-Diese Rubrik bündelt das gesamte Wissen rund um deine **Visual Studio Code Entwicklungsumgebung** auf dem Hauptarbeitsplatz (`VanstrikeCyborg`) und dem **SimRacer (`192.168.178.68`)**, die **Git/GitHub-Synchronisation**, die **bereinigte MCP-Server-Architektur (Model Context Protocol)** sowie die **ToS-konforme LLM-Anbindung (Ollama `:11434`, offizielles Google GenAI / Gemini SDK & Antigravity Hub)**. Inoffizielle Proxy-Altlasten (`CLIProxyAPI` als LLM-Proxy, `llm-gateway`) wurden am **23.11.2026** entfernt und in die Archiv-Sektionen der Einzelmodule verschoben.
+Diese Rubrik bündelt das gesamte Wissen rund um deine **Visual Studio Code Entwicklungsumgebung (`1.146`)** auf dem Hauptarbeitsplatz (`VanstrikeCyborg`) und dem **SimRacer (`192.168.178.68`)**, die **Git/GitHub-Synchronisation**, die **auf das 128-Tool-Budget bereinigte MCP-Server-Architektur (Model Context Protocol)** sowie die **ToS-konforme LLM-Anbindung (Dual-GPU Ollama `:11434` mit NVMe-Modellen, offizielles Google GenAI / Gemini SDK & dynamischer Antigravity Hub `serverPort: 0`)**. Inoffizielle Proxy-Altlasten (`CLIProxyAPI` als LLM-Proxy, `llm-gateway`) wurden bereits am **23.11.2026** vollständig entfernt und in die Archiv-Sektionen der Einzelmodule verschoben.
 
 <details>
 <summary><b>Übersicht der Module in dieser Rubrik</b></summary>
 
 | Modul | Datei | Inhalt & Fokus |
 | :--- | :--- | :--- |
-| **Modul 2.1** | [01_vscode-architektur-lsp-und-remote.md](./01_vscode-architektur-lsp-und-remote.md) | Entstehung (Monaco & Electron), Multi-Prozess-Trennung (Renderer vs. Extension Host), Language Server Protocol (LSP) und Dev Containers. |
-| **Modul 2.2** | [02_git-github-und-multi-root-workspaces.md](./02_git-github-und-multi-root-workspaces.md) | Der 4-Stufen-Workflow, `.gitignore`, Multi-Root-Workspaces, `git stash`, essenzielle Git-Funktionen (`switch`, `diff`, `reset`/`revert`) & Feature-Branch-Workflows (GitHub Flow & 3-Way-Merge). |
-| **Modul 2.3** | [03_mcp-server-localhost-proxy-und-ports.md](./03_mcp-server-localhost-proxy-und-ports.md) | Konsolidierte MCP-Architektur (`4` global + `2` Workspace), **Ollama (`11434`)**, legitimer Antigravity Hub (`8317`, `agy.exe`), StrikerPi Pitwall (`8080`), NVIDIA App MCP (`13508`), `geminiDocs` + **Archiv entfernter Proxy-Altlasten**. |
-| **Modul 2.4** | [04_gemini-oekosystem-ai-studio-und-api-keys.md](./04_gemini-oekosystem-ai-studio-und-api-keys.md) | Unterschied AI Pro Abo vs. API, Google AI Studio, Standard- vs. Auth-API-Keys, Umgebungsvariablen und Hardware-Dimensionierung (MSI Cyborg 15). |
-| **Modul 2.5** | [05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md) | Multi-Workspace Verbund, 5-Knoten-Topologie (Laptop, SimRacer, Sandbox, Archibald, StrikerPi), Port-Matrix, Dual-Node Ollama, SimRacer 1-zu-1-Sync, Pitwall-Steuerungskonsole & 6-Rollen-Agentenmodell. |
+| **Modul 2.1** | [01_vscode-architektur-lsp-und-remote.md](./01_vscode-architektur-lsp-und-remote.md) | Entstehung (Monaco & Electron), Multi-Prozess-Trennung (Renderer vs. Extension Host), Language Server Protocol (LSP), Dev Containers, **Remote-SSH im Verbund** und **VS Code `1.146` Agents Window (`applyToAllProfiles`)**. |
+| **Modul 2.2** | [02_git-github-und-multi-root-workspaces.md](./02_git-github-und-multi-root-workspaces.md) | Der 4-Stufen-Workflow, `.gitignore` (`100-MB`- & Cache-Schutz), **5-Repo Multi-Root-Workspace (`git-labor.code-workspace` & `10+10` Agenten-/Infra-Tasks)**, `git stash`, `switch`/`diff`/`reset`/`revert` & Feature-Branch-Workflow. |
+| **Modul 2.3** | [03_mcp-server-localhost-proxy-und-ports.md](./03_mcp-server-localhost-proxy-und-ports.md) | Konsolidierte MCP-Verteilung (`User/mcp.json`, `.vscode/mcp.json`, `.mcp.json` & `.copilot/mcp-config.json` mit **128-Tool-Budget-Filter `"tools": []`**), **Ollama (`:11434`, SimRacer `C:\OllamaModels` vs. Cyborg `.ollama\models`, `keep_alive=-1`)**, `antigravity.serverPort: 0`, StrikerPi Pitwall (`192.168.178.86:8080` `v2.0.0` + `/api/docs/*`), `.copilot`-NTFS-ACLs + **Proxy-Archiv**. |
+| **Modul 2.4** | [04_gemini-oekosystem-ai-studio-und-api-keys.md](./04_gemini-oekosystem-ai-studio-und-api-keys.md) | AI Pro Abo vs. Gemini API, Google AI Studio, `google-genai` (**Interactions & Decisions API**), Vertex AI ADC (`gen-lang-client-0668043276`), StrikerPi LAN-Bridge (`/api/llm/gemini`), **ToS-Audit (26.11.)** & MSI Cyborg 15 Hardware-/GPU-Budget. |
+| **Modul 2.5** | [05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md) | **5-Knoten-Verbund (Stand 02.12.2026)**, aktuelle Port-Matrix (StrikerPi `.86`, Cyborg `.145`, Archibald `.98` `@sarah`, `:8092` Queue/Flush), `git-labor.code-workspace` vs. ausgegliederter AC-Doku-Teilband (`docs/`), **7-Rollen-Registry**, `Agent-Terminals.ps1` (`-ClientMode`) & Test-Suite `T1`–`T7`. |
 
 </details>
 
@@ -72,7 +72,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="../01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -91,7 +91,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../02_VSCode_Env/02_git-github-und-multi-root-workspaces.md">02 • Git, GitHub Workflow &amp; Multi-Root Workspaces</a> <a class="doku-arch-badge" href="../../git-labor.code-workspace">Workspace</a></li>
 <li>├─ <a href="../02_VSCode_Env/03_mcp-server-localhost-proxy-und-ports.md">03 • MCP-Server, Ollama (:11434) &amp; Ports (Archiv: Proxy)</a> <a class="doku-arch-badge" href="../../.vscode/mcp.json">mcp.json</a></li>
 <li>├─ <a href="../02_VSCode_Env/04_gemini-oekosystem-ai-studio-und-api-keys.md">04 • Gemini Ökosystem, Google AI Studio &amp; API-Keys</a></li>
-<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, Parity &amp; Parallel-Limits</a></li>
+<li>└─ <a href="../02_VSCode_Env/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">05 • 5-Knoten-Verbund, 7-Rollen-Registry &amp; Parity</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r3">
@@ -99,7 +99,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <ul class="doku-arch-lines">
 <li>├─ <a href="../03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md">01 • Python Setup: uv, .venv, Pylance &amp; Notebooks</a> <a class="doku-arch-badge" href="../../notebook-agent-environments/agent_demo.ipynb">.ipynb</a></li>
 <li>├─ <a href="../03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md">02 • Google GenAI SDK (google-genai) &amp; Interactions API</a></li>
-<li>└─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>├─ <a href="../03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
+<li>└─ <a href="../03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md">04 • Python-Labor &amp; Skript-Architektur</a> <a class="doku-arch-badge" href="../../labs/03_python/README.md">Lab 03</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r4">
@@ -118,9 +119,9 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">03 • Agenten ausrüsten: Skills &amp; MCP-Tools</a> <a class="doku-arch-badge" href="../../.agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></li>
 <li>├─ <a href="../05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
-<li>├─ <a href="../05_Agents/05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md">06 • Multi-Workspace Netzwerk &amp; 7-Rollen-Verbund</a></li>
-<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-28.md">Stand 28.11. (Labs 06/07, Cleanup &amp; KN5-Fix)</a></li>
-<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-29.md">Letztstand 29.11. (Sandbox step0–3, Doku-API &amp; Terminals)</a></li>
+<li>├─ <a href="../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T7</a></li>
+<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md">Stand 01.12. (VAD, Switch &amp; VR-Audio)</a></li>
+<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12. (90 Hz Fix, Parakeet &amp; Live-Ready)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">
@@ -133,6 +134,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="doku-arch-card-title">🥽 <a href="../07_VR_Engineering/README.md">07_VR_Engineering (90 Hz VR &amp; @rig)</a></div>
 <ul class="doku-arch-lines">
 <li>├─ <a href="../07_VR_Engineering/01_vr-architektur-frametimes-und-diagnose.md">01 • VR-Architektur, Frametimes &amp; Compositor</a> <a class="doku-arch-badge" href="../../labs/07_vr_engineering/analyze_vr_compositor.py">analyze_vr_compositor.py</a></li>
+<li>├─ <a href="../07_VR_Engineering/02_vr-audio-und-sarah-boxenfunk-checkliste.md">02 • VR-Audio &amp; @sarah Boxenfunk (:8092)</a></li>
 <li>└─ <a href="../../labs/07_vr_engineering/README.md">Lab 07 • VR-Invarianten &amp; Read-Only Check</a> <a class="doku-arch-badge" href="../../labs/07_vr_engineering/Check-VrInvariants.ps1">Check-VrInvariants.ps1</a></li>
 </ul>
 </div>
