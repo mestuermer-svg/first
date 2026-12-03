@@ -11,6 +11,7 @@
 **Module in `07_VR_Engineering/`:**
 - [01 • VR-Architektur, 90-Hz-Frametimes, Compositor-Diagnose & Test-Workflow](./01_vr-architektur-frametimes-und-diagnose.md) · `analyze_vr_compositor.py` · `Check-VrInvariants.ps1`
 - [02 • VR-Audio, Mikrofon-Checkliste &amp; `@sarah` Boxenfunk (`:8092`)](./02_vr-audio-und-sarah-boxenfunk-checkliste.md) · `simracer_vr_radio_bridge.py` · `sarah_chat.py` · `sarah_gemini_live.py`
+- [03 • VR-Settings-Kompendium: VIVE, SteamVR, AC, CM &amp; CSP v0.2.11 (`@dark` / `@light`)](./03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md) · `rig-hub.ps1` · `video_vr_90hz_golden.ini`
 
 **Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🧩 02 VS Code & MCP](../02_VSCode_Env/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🏎️ 06 AC KN5 Modding](../06_AC_KN5_Modding/README.md)
 
@@ -28,6 +29,7 @@ Diese Rubrik bündelt Architekturwissen, Telemetrie-Skripte und verbindliche Inv
 | :--- | :--- | :--- |
 | **01** | [`01_vr-architektur-frametimes-und-diagnose.md`](./01_vr-architektur-frametimes-und-diagnose.md) | 90-Hz-Framebudget (`11,11 ms`), SteamVR `vrcompositor` & VIVE Hub `rrServer`, SimRacer-Baselines, [`analyze_vr_compositor.py`](../../labs/07_vr_engineering/analyze_vr_compositor.py), [`Check-VrInvariants.ps1`](../../labs/07_vr_engineering/Check-VrInvariants.ps1) & 6-Stufen-Workflow `@dark -> @rig` |
 | **02** | [`02_vr-audio-und-sarah-boxenfunk-checkliste.md`](./02_vr-audio-und-sarah-boxenfunk-checkliste.md) | 4-Phasen-Prüfliste für den nächsten VR-Testlauf (`:8092` Trockencheck, `VIVE Focus Vision` Audio-Routing, Cockpit-Mikrofon-Pegel &amp; Lenkrad-PTT-Auslegung, offene Aufgaben in [`rig-hub.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/rig-hub.ps1) / [`sarah_chat.py`](../../../assetto-corsa-content/ac-sandbox/shared/telemetry/sarah_chat.py)) |
+| **03** | [`03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md`](./03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md) | Vollständige Settings-Referenz für `@dark` &amp; `@light`: VIVE `RRServer` (`serverSetting.setting`, `QualityPreset.json`), SteamVR (`2.19.6`), AC `video.ini` / `oculus.ini`, CM (`0.8.2895`, `*.cmpreset`), CSP `v0.2.11` &amp; 3-Schicht-Drift-Guard |
 
 </details>
 

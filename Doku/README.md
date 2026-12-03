@@ -332,6 +332,10 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 
   4-Phasen-Prüfliste für den nächsten VR-Testlauf (`:8092` Bridge-Trockencheck, `VIVE Focus Vision` Audio-Routing, Cockpit-Mikrofon &amp; Lenkrad-PTT-Auslegung).
 
+* **[03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md](./07_VR_Engineering/03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md)**
+
+  Vollständige Settings-Referenz für `@dark` &amp; `@light`: VIVE `RRServer`, SteamVR (`2.19.6`), AC `video.ini` / `oculus.ini`, Content Manager (`0.8.2895`), CSP `v0.2.11` (`vr_tweaks`, `graphics_adjustments`, `extra_fx`, `dxgi_tweaks`, `grass_fx`, `smart_mirror`) &amp; 3-Schicht-Drift-Absicherung.
+
 * **Praxis-Lab 07 (`labs/07_vr_engineering/`)**
 
   [`README.md`](../labs/07_vr_engineering/README.md) · [`analyze_vr_compositor.py`](../labs/07_vr_engineering/analyze_vr_compositor.py) · [`Check-VrInvariants.ps1`](../labs/07_vr_engineering/Check-VrInvariants.ps1)
@@ -467,6 +471,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="doku-arch-card-title">🥽 <a href="./07_VR_Engineering/README.md">07_VR_Engineering (90 Hz VR &amp; @rig)</a></div>
 <ul class="doku-arch-lines">
 <li>├─ <a href="./07_VR_Engineering/01_vr-architektur-frametimes-und-diagnose.md">01 • VR-Architektur, Frametimes &amp; Compositor</a> <a class="doku-arch-badge" href="../labs/07_vr_engineering/analyze_vr_compositor.py">analyze_vr_compositor.py</a></li>
+<li>├─ <a href="./07_VR_Engineering/03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md">03 • VR-Settings: VIVE, AC, CM &amp; CSP v0.2.11</a></li>
 <li>└─ <a href="../labs/07_vr_engineering/README.md">Lab 07 • VR-Invarianten &amp; Read-Only Check</a> <a class="doku-arch-badge" href="../labs/07_vr_engineering/Check-VrInvariants.ps1">Check-VrInvariants.ps1</a></li>
 </ul>
 </div>

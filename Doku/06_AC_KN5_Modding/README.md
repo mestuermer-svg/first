@@ -10,6 +10,7 @@
 
 **Module in `06_AC_KN5_Modding/`:**
 - [01 • `.kn5`-Binärformat, Entwicklungsumgebung & non-destruktives Modding](./01_kn5-format-entwicklungsumgebung-und-setup.md) · `inspect_kn5.py` · `ext_config_template.ini`
+- [02 • Track-Mipmapping, VR-Schärfe & Tool-Workflow (`@dark` / `qwen3.5:9b` / `cm_track_architect`)](./02_track-mipmapping-vr-opt-und-tool-workflow.md) · `track_mip_architect.py`
 
 **Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🧩 02 VS Code & MCP](../02_VSCode_Env/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🥽 07 VR Engineering](../07_VR_Engineering/README.md)
 
@@ -26,6 +27,7 @@ Diese Rubrik vermittelt die Grundlagen, die Toolchain und sichere Prüfworkflows
 | Nr. | Modul / Datei | Fokus & Werkzeuge |
 | :--- | :--- | :--- |
 | **01** | [`01_kn5-format-entwicklungsumgebung-und-setup.md`](./01_kn5-format-entwicklungsumgebung-und-setup.md) | `.kn5`-Containeraufbau (`sc6969`, Texturen, Materialien, LODs, `collider.kn5`), Toolchain (**Blender 4.x**, **`ksEditor`**, **CM Custom Showroom**, **VS Code**), non-destruktives `ext_config.ini`, [`inspect_kn5.py`](../../labs/06_ac_kn5_modding/inspect_kn5.py) & Sandbox-Gate |
+| **02** | [`02_track-mipmapping-vr-opt-und-tool-workflow.md`](./02_track-mipmapping-vr-opt-und-tool-workflow.md) | Non-destruktives Track-Mipmapping (`PNG` → POT `DXT1/DXT5` in `extension/vr_mips_*.zip` via `magick.exe`, `cluster-fit`-Guard `>1.5 MP`, nativer `BC7`-Erhalt, `VR_CLIP_PLANES 0.25..5000`), Monza-2023-Referenz, `@dark`/`qwen3.5:9b`-Toolchain (`track_mip_architect.py`), `cm_track_architect`-Rolle & General-Sim-Protokoll |
 
 </details>
 
