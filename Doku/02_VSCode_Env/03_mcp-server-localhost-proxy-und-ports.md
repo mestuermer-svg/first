@@ -1,8 +1,8 @@
 # Modul 2.3: MCP-Server, Ollama (:11434) & Ports (Archiv: Localhost-Proxy)
 
-- **Thema:** Model Context Protocol (MCP) in VS Code & Copilot CLI, 128-Tool-Budget-Throttling (`"tools": []`), Ollama-Routing (`:11434`, SimRacer `C:\OllamaModels` vs. Cyborg `.ollama\models`), dynamischer Antigravity-Port (`serverPort: 0`), StrikerPi/SimRacer-Ports & Proxy-Archiv
+- **Thema:** Model Context Protocol (MCP) in VS Code & Copilot CLI, 128-Tool-Budget-Throttling (`"tools": []`), Pro-GPU Tool-/Kontext-Profile (`RTX 5060` vs. `RTX 5070 Ti`), Ollama-Routing (`:11434`), dynamischer Antigravity-Port (`serverPort: 0`), StrikerPi Pitwall `/api/ps`-Fallback & Proxy-Archiv
 - **Autor:** Michael Stürmer
-- **Datum:** 02.12.2026
+- **Datum:** 04.12.2026
 
 <!-- DOKU-SUBNAV-START -->
 <details open>
@@ -86,7 +86,7 @@ Statt eines zwischengeschalteten Localhost-Proxys sprechen VS Code, Copilot und 
 - In `User\chatLanguageModels.json` ist die Extension `ollama.ollama` (freigeschaltet im Agents Window über `"extensions.supportAgentsWindow": {"ollama.ollama": true}`) mit zwei Knoten registriert:
   1. **Primär (Dual-GPU LAN):** `Ollama (SimRacer RTX 5070 Ti)` auf `http://192.168.178.68:11434` — trägt das Standard-Chat-Modell `ollama-models/Ollama (SimRacer RTX 5070 Ti)/qwen3.5:9b` sowie `qwen2.5-coder:14b` und `gemma4:12b` in **`C:\OllamaModels`** (NVMe-Ablage nach Umzug von `D:\OllamaModels`, `21,943 GB` bei `75,1 MB/s`).
   2. **Lokal/Fallback (`VanstrikeCyborg`):** `Ollama (VanstrikeCyborg RTX 5060)` auf `http://127.0.0.1:11434` (`ollama.endpoint`) bzw. im WLAN auf **`http://192.168.178.145:11434`** (`OLLAMA_HOST=0.0.0.0:11434`, Autostart-/Task-Eintrag `\Ollama-Server-Cyborg`). Auf `VanstrikeCyborg` (Laufwerke `C:\` NVMe + `G:\` Google Drive Desktop) liegen die Modelle im Standardpfad **`C:\Users\strik\.ollama\models`** (`qwen3.5:4b` mit `ollama.thinkingLevels: false` und `gemma4:e4b` als `inlineChat.defaultModel` in [`git-labor.code-workspace`](../../git-labor.code-workspace)).
-- **VRAM-Pinning (`30.11.–02.12.2026`):** Auf SimRacer bleibt `qwen3.5:9b` (`5.622 MiB` VRAM, `num_ctx=16384`) über **`OLLAMA_KEEP_ALIVE="-1"`** im Engineering-/Replay-Betrieb dauerhaft geladen. Selbst unter parallelem **Desktop-4K-Replay (`119,98 FPS`)** verblieben `2.901 MiB` VRAM frei und die parallele Inferenz antwortete in `1,76 s`. Entladen wird der Daemon erst für **SteamVR (`OPENVR`)** oder ein aktives Live-Rennen (ohne Replay) — dann übernimmt seit `02.12.2026` deterministisch **`VanstrikeCyborg` (`192.168.178.145:11434`, `qwen3.5:4b`)**.
+- **VRAM-Pinning &amp; GPU-spezifische Betriebsprofile (`30.11.–04.12.2026`):** Auf SimRacer (`RTX 5070 Ti`, `16 GB`) gelten eigene Settings (`qwen3.5:9b`/`gemma4:12b`/`qwen2.5-coder:14b`, `10–20` Tools, `recommended_num_ctx=65536`, `OLLAMA_KEEP_ALIVE="-1"` außerhalb von VR, `0 %` Last bei aktivem SteamVR/`acs.exe`). Auf `VanstrikeCyborg` (`RTX 5060`, `8151 MiB`) gelten strikte `4B`-Grenzen (`max_tools: 12`, `general.agent.md` auf `10` Tools per Whitelist begrenzt gegen `151.557`-Token-Eskalation &amp; `exit status 1`, Chat `num_ctx <= 32768`, Runtime-Cap `8192`, KV `q8_0`, Flash Attention `true`, `NUM_PARALLEL=1`, `chat.byokUtilityModelDefault: "mainAgent"` ohne mehrdeutige `chat.utilityModel`-Overrides). Im VR-SimRacing weichen Agenten auf die RTX 5060 aus und nehmen dort `@sarah`-Aufträge zu Setup- &amp; Grafikeinstellungen entgegen ([`ollama_gpu_profiles.json`](../../../strikerpi-hub/telemetry-relay/ollama_gpu_profiles.json)). StrikerPi [`telemetry_relay.py`](../../../strikerpi-hub/telemetry-relay/telemetry_relay.py) prüft zudem `/api/ps` auch dann, wenn `/api/tags` unter Last HTTP `500`/Timeout liefert (schützt vor falscher `Leerlauf`-Anzeige).
 
 **Dynamischer Antigravity-Port (`antigravity.serverPort: 0`):**
 - Sowohl [`git-labor.code-workspace`](../../git-labor.code-workspace) als auch `User\settings.json` (`applyToAllProfiles`) setzen `"antigravity.serverPort": 0`. Der Host vergibt damit automatisch einen freien Ephemeral-Port statt mit dem früheren Proxy-Port `8317` zu kollidieren.
@@ -212,7 +212,7 @@ Bis zum **23.11.2026** arbeiteten im Setup zwei lokale Proxy-Komponenten:
 
 ---
 
-> 📝 **Hinweis zur Nutzung:** `Doku-Navigation` und `Kernkonzepte` starten aufgeklappt (`<details open>`); alle Subklappbereiche und die übrigen Abschnitte bleiben standardmäßig eingeklappt und sind um `2` Tabulatorsprünge eingerückt. Aktualisierungsstand: **02.12.2026**.
+> 📝 **Hinweis zur Nutzung:** `Doku-Navigation` und `Kernkonzepte` starten aufgeklappt (`<details open>`); alle Subklappbereiche und die übrigen Abschnitte bleiben standardmäßig eingeklappt und sind um `2` Tabulatorsprünge eingerückt. Aktualisierungsstand: **04.12.2026**.
 
 <!-- DOKU-MINIMAP-START -->
 <style>

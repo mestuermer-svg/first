@@ -1,12 +1,12 @@
 > **Thema:** Übersicht der Fachrubrik `07_VR_Engineering` — VR-Pipeline, Frametime-Diagnose, CSP-Invarianten, VR-Audio-Checkliste &amp; Agenten-Workflow
 > **Autor:** Michael Stürmer
-> **Datum:** 02.12.2026
+> **Datum:** 04.12.2026
 
 <!-- DOKU-SUBNAV-START -->
 <details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (07 VR Engineering)</b></summary>
 
-**Zentrale:** [📚 Doku-Index](../README.md) · **Praxis-Lab:** [🛠️ `labs/07_vr_engineering/`](../../labs/07_vr_engineering/README.md) · **AC-Teilband:** [🏎️ AC-Workspace Docs](../../../assetto-corsa-content/docs/README.md) · **Tagesstand 02.12.:** [📋 Systemänderungen 02.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md) · [📊 Testlauf-Bericht 02.12.](../05_Agents/BERICHT_VR_TESTLAUF_UND_SARAH_OPTIMIERUNG_2026-12-02.md)
+**Zentrale:** [📚 Doku-Index](../README.md) · **Praxis-Lab:** [🛠️ `labs/07_vr_engineering/`](../../labs/07_vr_engineering/README.md) · **AC-Teilband:** [🏎️ AC-Workspace Docs](../../../assetto-corsa-content/docs/README.md) · **Tagesstand 04.12.:** [📋 Systemänderungen 04.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-04.md) · [📋 Stand 02.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md) · [📊 Testlauf-Bericht 02.12.](../05_Agents/BERICHT_VR_TESTLAUF_UND_SARAH_OPTIMIERUNG_2026-12-02.md)
 
 **Module in `07_VR_Engineering/`:**
 - [01 • VR-Architektur, 90-Hz-Frametimes, Compositor-Diagnose & Test-Workflow](./01_vr-architektur-frametimes-und-diagnose.md) · `analyze_vr_compositor.py` · `Check-VrInvariants.ps1`

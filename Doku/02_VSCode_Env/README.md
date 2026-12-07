@@ -1,6 +1,6 @@
 > **Thema:** Rubrik 02 – VS Code Environment (Architektur, Git, MCP-Server, Ollama `:11434` & Gemini Ökosystem)
 > **Autor:** Michael Stürmer
-> **Datum:** 02.12.2026 *(Abgleich auf Live-Stand 02.12.: Agents Window `1.146`, 128-Tool-Budget, StrikerPi `.86`, Cyborg `.145` & ausgegliederter AC-Doku-Teilband)*
+> **Datum:** 04.12.2026 *(Abgleich auf Live-Stand 04.12.: `10`-Tool-Whitelist `general.agent.md`, `RTX 5060`/`5070 Ti` GPU-Profile, Pitwall `/api/ps`-Fallback, `byokUtilityModelDefault`, VR-ACS Sarah-Vorrang &amp; STT/TTS-Rückkanal)*
 
 # 02 – VS Code Environment, Git, MCP & LLM-Infrastruktur
 
@@ -13,9 +13,9 @@ Diese Rubrik bündelt das gesamte Wissen rund um deine **Visual Studio Code Entw
 | :--- | :--- | :--- |
 | **Modul 2.1** | [01_vscode-architektur-lsp-und-remote.md](./01_vscode-architektur-lsp-und-remote.md) | Entstehung (Monaco & Electron), Multi-Prozess-Trennung (Renderer vs. Extension Host), Language Server Protocol (LSP), Dev Containers, **Remote-SSH im Verbund** und **VS Code `1.146` Agents Window (`applyToAllProfiles`)**. |
 | **Modul 2.2** | [02_git-github-und-multi-root-workspaces.md](./02_git-github-und-multi-root-workspaces.md) | Der 4-Stufen-Workflow, `.gitignore` (`100-MB`- & Cache-Schutz), **5-Repo Multi-Root-Workspace (`git-labor.code-workspace` & `10+10` Agenten-/Infra-Tasks)**, `git stash`, `switch`/`diff`/`reset`/`revert` & Feature-Branch-Workflow. |
-| **Modul 2.3** | [03_mcp-server-localhost-proxy-und-ports.md](./03_mcp-server-localhost-proxy-und-ports.md) | Konsolidierte MCP-Verteilung (`User/mcp.json`, `.vscode/mcp.json`, `.mcp.json` & `.copilot/mcp-config.json` mit **128-Tool-Budget-Filter `"tools": []`**), **Ollama (`:11434`, SimRacer `C:\OllamaModels` vs. Cyborg `.ollama\models`, `keep_alive=-1`)**, `antigravity.serverPort: 0`, StrikerPi Pitwall (`192.168.178.86:8080` `v2.0.0` + `/api/docs/*`), `.copilot`-NTFS-ACLs + **Proxy-Archiv**. |
+| **Modul 2.3** | [03_mcp-server-localhost-proxy-und-ports.md](./03_mcp-server-localhost-proxy-und-ports.md) | Konsolidierte MCP-Verteilung (`User/mcp.json`, `.vscode/mcp.json`, `.mcp.json` & `.copilot/mcp-config.json` mit **128-Tool-Budget-Filter `"tools": []`** + `10`-Tool-Whitelist `general.agent.md`), **Pro-GPU Ollama-Profile (`RTX 5060` vs. `RTX 5070 Ti`, `keep_alive=-1`, Pitwall `/api/ps`-Fallback)**, `antigravity.serverPort: 0`, StrikerPi Pitwall (`192.168.178.86:8080`) & **Proxy-Archiv**. |
 | **Modul 2.4** | [04_gemini-oekosystem-ai-studio-und-api-keys.md](./04_gemini-oekosystem-ai-studio-und-api-keys.md) | AI Pro Abo vs. Gemini API, Google AI Studio, `google-genai` (**Interactions & Decisions API**), Vertex AI ADC (`gen-lang-client-0668043276`), StrikerPi LAN-Bridge (`/api/llm/gemini`), **ToS-Audit (26.11.)** & MSI Cyborg 15 Hardware-/GPU-Budget. |
-| **Modul 2.5** | [05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md) | **5-Knoten-Verbund (Stand 02.12.2026)**, aktuelle Port-Matrix (StrikerPi `.86`, Cyborg `.145`, Archibald `.98` `@sarah`, `:8092` Queue/Flush), `git-labor.code-workspace` vs. ausgegliederter AC-Doku-Teilband (`docs/`), **7-Rollen-Registry**, `Agent-Terminals.ps1` (`-ClientMode`) & Test-Suite `T1`–`T7`. |
+| **Modul 2.5** | [05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md](./05_multi-workspace-netzwerk-mcp-und-agenten-verbund.md) | **5-Knoten-Verbund (Stand 04.12.2026)**, aktuelle Port-Matrix (StrikerPi `.86` inkl. `/api/ps`-Fallback, `/api/sarah/cyborg-lease` &amp; `/api/voice/confirm`, Cyborg `.145`, Archibald `.98` `@sarah`, `:8092` Queue/Flush), Pro-GPU-Settings &amp; VR-ACS `@sarah`-Vorrang/TTS-Rückkanal, **7-Rollen-Registry**, `Agent-Terminals.ps1` (`-ClientMode`) &amp; Test-Suite `T1`–`T7`. |
 
 </details>
 
@@ -72,7 +72,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="../README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../../README.md">Repo-README</a> · <a href="../../AGENTS.md">AGENTS.md</a> · <a href="../../notebook-agent-environments/README.md">Notebooks</a> · <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-04.md">Letztstand 04.12.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="../01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -120,8 +120,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="../05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="../05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
 <li>├─ <a href="../05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T7</a></li>
-<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md">Stand 01.12. (VAD, Switch &amp; VR-Audio)</a></li>
-<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12. (90 Hz Fix, Parakeet &amp; Live-Ready)</a></li>
+<li>├─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Stand 02.12. (90 Hz Fix, Parakeet &amp; Live-Ready)</a></li>
+<li>└─ <a href="../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-04.md">Letztstand 04.12. (GPU-Profile, Whitelist, Pitwall &amp; VR-Check)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">

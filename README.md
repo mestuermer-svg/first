@@ -2,11 +2,11 @@
 
 Dieses Repository ist das zentrale **Test-, Lern- und Entwicklungs-Labor** auf dem Hauptarbeitsplatz (`VanstrikeCyborg`). Die Workspace-Datei [`git-labor.code-workspace`](./git-labor.code-workspace) wird in VS Code als **Sim Werkstatt | General Cyborg** angezeigt und bündelt die fünf Arbeits-Repositories der Sim-Werkstatt.
 
-Das Assetto-Corsa-Content-Projekt behält zusätzlich sein eigenes Workspace [`assetto-corsa-content.code-workspace`](../assetto-corsa-content/assetto-corsa-content.code-workspace), angezeigt als **Assetto Corsa Content**. Dieses Projekt-Workspace bleibt separat; die Sim-Werkstatt bindet das Content-Repository weiterhin als einen ihrer fünf Ordner ein. Das `git-labor` enthält **7 strukturierte Fachrubriken** mit vollständiger Wissensdatenbank unter **[`Doku/`](./Doku/README.md)** sowie praktischen Übungsumgebungen unter **`labs/`** und **`notebook-agent-environments/`**.
+Das Assetto-Corsa-Content-Projekt behält zusätzlich sein eigenes Workspace [`assetto-corsa-content.code-workspace`](../assetto-corsa-content/assetto-corsa-content.code-workspace), angezeigt als **Assetto Corsa Content**. Dieses Projekt-Workspace bleibt separat; die Sim-Werkstatt bindet das Content-Repository weiterhin als einen ihrer fünf Ordner ein. Das `git-labor` enthält **8 strukturierte Fachrubriken** mit vollständiger Wissensdatenbank unter **[`Doku/`](./Doku/README.md)** sowie praktischen Übungsumgebungen unter **`labs/`** und **`notebook-agent-environments/`**.
 
 ---
 
-## 1. Die 7 Lern- & Test-Rubriken im Überblick
+## 1. Die 8 Lern- & Test-Rubriken im Überblick
 
 | Rubrik | Dokumentation (`Doku/`) | Praxis- & Testbereich | Themenfokus |
 | :--- | :--- | :--- | :--- |
@@ -15,8 +15,9 @@ Das Assetto-Corsa-Content-Projekt behält zusätzlich sein eigenes Workspace [`a
 | **03 – Python Coding** | [`Doku/03_Python_Coding/`](./Doku/03_Python_Coding/README.md) | [`labs/03_python/`](./labs/03_python/sensor_demo.py) & [`notebook-agent-environments/`](./notebook-agent-environments/README.md) | Moderne Umgebungen mit `uv` & `.venv`, Jupyter Notebooks (Python 3.14), `google-genai` SDK & Interactions API, Pylance Type Hints & `pytest`. |
 | **04 – JS & TS (Web)** | [`Doku/04_JS_TS_Web/`](./Doku/04_JS_TS_Web/README.md) | [`labs/04_js_ts_web/rechner.html`](./labs/04_js_ts_web/rechner.html) | HTML5, CSS3, Browser-DOM, modernes JavaScript (ES6+, `async/await`), statisch typisiertes TypeScript (`tsconfig.json`), Node.js & `@google/genai`. |
 | **05 – Agents** | [`Doku/05_Agents/`](./Doku/05_Agents/README.md) | [`AGENTS.md`](./AGENTS.md), [`.github/instructions/`](./.github/instructions/gemini-api.instructions.md) & [`.agents/skills/`](./.agents/skills/) | Verbindliche Stilfibel & Didaktik-Ruler (`<details>`-Regel), Agenten erstellen (`*.agent.md`, `*.instructions.md`), mit Skills & MCP (`geminiDocs`) ausrüsten, primen/trainieren & orchestrieren. |
-| **06 – AC `.kn5` Modding** | [`Doku/06_AC_KN5_Modding/`](./Doku/06_AC_KN5_Modding/README.md) | [`labs/06_ac_kn5_modding/`](./labs/06_ac_kn5_modding/README.md) | Binäres `.kn5`-Format (`sc6969`, Texturen, Shader, `collider.kn5`), Toolchain (Blender, `ksEditor`, CM Showroom), non-destruktives CSP `ext_config.ini` & `@dark` Sandbox-Gate. |
+| **06 – AC `.kn5` Modding** | [`Doku/06_AC_KN5_Modding/`](./Doku/06_AC_KN5_Modding/README.md) | [`labs/06_ac_kn5_modding/`](./labs/06_ac_kn5_modding/README.md) | Binäres `.kn5`-Format (`sc6969`, Texturen, Shader-Slots, `collider.kn5`), Multi-`.kn5`-Layouts (`models_<layout>.ini`), non-destruktives Track-Mipmapping (`vr_mips_opt.zip`, `ksMultilayer`), CM/CSP-Integration & `@dark` Sandbox-Gate. |
 | **07 – VR Engineering** | [`Doku/07_VR_Engineering/`](./Doku/07_VR_Engineering/README.md) | [`labs/07_vr_engineering/`](./labs/07_vr_engineering/README.md) | VR-Signalweg (`90 Hz` / `11,11 ms`), SteamVR `vrcompositor.txt`-Diagnose (`AcquireSync`), AC/CSP-VR-Invarianten (`Single Pass Stereo`, `pureVR`) & `@dark -> @rig` Testworkflow. |
+| **08 – Heimnetzwerk & VPN** | [`Doku/08_Heimnetzwerk_VPN/`](./Doku/08_Heimnetzwerk_VPN/README.md) | [`01_heimnetzwerk-netbird-vpn-und-remote.md`](./Doku/08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md) | Heimnetz-Topologie (`192.168.178.0/24`), NetBird Cloud & `StrikerPi` Routing-Peer (`100.95.181.226`), Port-Matrix, Firewall/Safety-Härtung & Antigravity Remote Control. |
 
 ---
 
@@ -50,6 +51,7 @@ Das Assetto-Corsa-Content-Projekt behält zusätzlich sein eigenes Workspace [`a
 .doku-arch-card.r5 { border-left-color: #a855f7; }
 .doku-arch-card.r6 { border-left-color: #f97316; }
 .doku-arch-card.r7 { border-left-color: #06b6d4; }
+.doku-arch-card.r8 { border-left-color: #14b8a6; }
 .doku-arch-card-title { font-weight: 700; font-size: 0.95em; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px dashed rgba(148, 163, 184, 0.25); }
 .doku-arch-card-title a { color: #f8fafc !important; text-decoration: none !important; display: block; }
 .doku-arch-card-title a:hover { color: #60a5fa !important; }
@@ -70,8 +72,8 @@ details.doku-minimap .minimap-preview-strip span { background: rgba(30, 41, 59, 
 details.doku-minimap .minimap-body { padding: 8px 12px 4px 12px; }
 </style>
 <details class="doku-minimap">
-<summary><span>🗺️ Doku-Minimap (7 Rubriken &amp; Labs)</span><span title="Klicken zum Vergrößern / Einklappen">⛶</span></summary>
-<div class="minimap-preview-strip"><span>01 Linux</span><span>02 VSCode</span><span>03 Python</span><span>04 JS/TS</span><span>05 Agents</span><span>06 KN5</span><span>07 VR</span></div>
+<summary><span>🗺️ Doku-Minimap (8 Rubriken &amp; Labs)</span><span title="Klicken zum Vergrößern / Einklappen">⛶</span></summary>
+<div class="minimap-preview-strip"><span>01 Linux</span><span>02 VSCode</span><span>03 Python</span><span>04 JS/TS</span><span>05 Agents</span><span>06 KN5</span><span>07 VR</span><span>08 VPN</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
 <div class="doku-arch-root">🏛️ <a href="Doku/README.md">VanstrikeCyborg — git-labor Lern- &amp; Test-Architektur (Doku-Index)</a>  |  <a href="README.md">Repo-README</a>  |  <a href="AGENTS.md">AGENTS.md</a>  |  <a href="notebook-agent-environments/README.md">Notebooks</a></div>
@@ -123,7 +125,9 @@ details.doku-minimap .minimap-body { padding: 8px 12px 4px 12px; }
 <div class="doku-arch-card r6">
 <div class="doku-arch-card-title">🏎️ <a href="Doku/06_AC_KN5_Modding/README.md">06_AC_KN5_Modding (.kn5 &amp; Toolchain)</a></div>
 <ul class="doku-arch-lines">
-<li>└─ <a href="Doku/06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md">01 • `.kn5`-Binärformat, ext_config &amp; Sandbox-Gate</a> <a class="doku-arch-badge" href="labs/06_ac_kn5_modding/inspect_kn5.py">inspect_kn5.py</a></li>
+<li>├─ <a href="Doku/06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md">01 • `.kn5`-Binärformat, ext_config &amp; Sandbox-Gate</a> <a class="doku-arch-badge" href="labs/06_ac_kn5_modding/inspect_kn5.py">inspect_kn5.py</a></li>
+<li>├─ <a href="Doku/06_AC_KN5_Modding/02_track-mipmapping-vr-opt-und-tool-workflow.md">02 • Track-Mipmapping, VR &amp; cm_track_architect</a></li>
+<li>└─ <a href="Doku/06_AC_KN5_Modding/03_kn5-konzept-track-slots-und-cm-integration.md">03 • `.kn5`-Konzept, Multi-Slots &amp; CM-Integration</a> <a class="doku-arch-badge" href="labs/06_ac_kn5_modding/README.md">Lab 06</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r7">
@@ -131,6 +135,12 @@ details.doku-minimap .minimap-body { padding: 8px 12px 4px 12px; }
 <ul class="doku-arch-lines">
 <li>├─ <a href="Doku/07_VR_Engineering/01_vr-architektur-frametimes-und-diagnose.md">01 • VR-Architektur, Frametimes &amp; Compositor-Diagnose</a> <a class="doku-arch-badge" href="labs/07_vr_engineering/analyze_vr_compositor.py">analyze_vr_compositor.py</a></li>
 <li>└─ <a href="labs/07_vr_engineering/README.md">Lab 07 • VR-Invarianten &amp; Read-Only Check</a> <a class="doku-arch-badge" href="labs/07_vr_engineering/Check-VrInvariants.ps1">Check-VrInvariants.ps1</a></li>
+</ul>
+</div>
+<div class="doku-arch-card r8">
+<div class="doku-arch-card-title">🌐 <a href="Doku/08_Heimnetzwerk_VPN/README.md">08_Heimnetzwerk_VPN (NetBird &amp; Remote)</a></div>
+<ul class="doku-arch-lines">
+<li>└─ <a href="Doku/08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md">01 • Heimnetz 192.168.178.0/24, NetBird &amp; Remote</a> <a class="doku-arch-badge" href="Doku/08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md">VPN</a></li>
 </ul>
 </div>
 </div>

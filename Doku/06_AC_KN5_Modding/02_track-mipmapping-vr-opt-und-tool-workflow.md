@@ -6,11 +6,12 @@
 <details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (06 AC KN5 Modding)</b></summary>
 
-**Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 06 KN5](./README.md) · [🛠️ Praxis-Lab 06](../../labs/06_ac_kn5_modding/README.md) · **Vorheriges:** [⬅️ 01 • `.kn5`-Binärformat & Setup](./01_kn5-format-entwicklungsumgebung-und-setup.md)
+**Zentrale:** [📚 Doku-Index](../README.md) · [📂 Rubrik 06 KN5](./README.md) · [🛠️ Praxis-Lab 06](../../labs/06_ac_kn5_modding/README.md) · **Vorheriges:** [⬅️ 01 • `.kn5`-Binärformat & Setup](./01_kn5-format-entwicklungsumgebung-und-setup.md) · **Nächstes:** [03 • `.kn5`-Konzept, Multi-Slots & CM-Integration ➡️](./03_kn5-konzept-track-slots-und-cm-integration.md)
 
 **Verwandte Module:**
 - [01 • `.kn5`-Binärformat, Entwicklungsumgebung & non-destruktives Modding](./01_kn5-format-entwicklungsumgebung-und-setup.md)
 - 👉 **[02 • Track-Mipmapping, VR-Schärfe & Tool-Workflow (`@dark` / `qwen3.5:9b` / `cm_track_architect`)](./02_track-mipmapping-vr-opt-und-tool-workflow.md)** *(aktuell)*
+- [03 • `.kn5`-Konzept, Track-Multi-Slots (`ksMultilayer`) & CM/CSP-Integration](./03_kn5-konzept-track-slots-und-cm-integration.md) · [`ext_config_track_vr_opt_template.ini`](../../labs/06_ac_kn5_modding/templates/ext_config_track_vr_opt_template.ini)
 - [VR 03 • VIVE Focus Vision, AC, CM & CSP v0.2.11 Kompendium](../07_VR_Engineering/03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md)
 - [Agents 07 • Charakterbereiche primen, erstellen & verteilen](../05_Agents/07_charakterbereiche-primen-erstellen-und-verteilen.md)
 
@@ -141,6 +142,7 @@ General Sim protokolliert in `/opt/general-sim/data/leitstand.db` drei verknüpf
 <details>
 <summary><b>Weiterführende Links &amp; Quellen</b></summary>
 
+* **Vertiefung (Multi-Slot `ksMultilayer` & Abu Dhabi Praxis):** [`03_kn5-konzept-track-slots-und-cm-integration.md`](./03_kn5-konzept-track-slots-und-cm-integration.md) · [`ext_config_track_vr_opt_template.ini`](../../labs/06_ac_kn5_modding/templates/ext_config_track_vr_opt_template.ini)
 * **Werkzeug-Skript:** [`track_mip_architect.py`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/track_mip_architect.py) · **KN5-Inspektor:** [`inspect_kn5.py`](../../labs/06_ac_kn5_modding/inspect_kn5.py)
 * **Rolle & Playbook:** [`cm_track_architect.json`](../../../assetto-corsa-content/ac-sandbox/shared/memories/characters/cm_track_architect.json) · [`cm_track_architect.md`](../../../assetto-corsa-content/ac-sandbox/shared/memories/characters/skills/cm_track_architect.md)
 * **VR-Kompendium & Monza-Referenz:** [03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md](../07_VR_Engineering/03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md) · [`vr_vive_ac_cm_csp0211_reference.md`](../../../assetto-corsa-content/ac-sandbox/shared/memories/shared/vr_vive_ac_cm_csp0211_reference.md)

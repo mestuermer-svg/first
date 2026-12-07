@@ -1,6 +1,6 @@
-> **Thema:** Übersicht der Fachrubrik `06_AC_KN5_Modding` — `.kn5`-Binärformat, Entwicklungsumgebung, CSP-Tweaks & Sandbox-Tests
+> **Thema:** Übersicht der Fachrubrik `06_AC_KN5_Modding` — `.kn5`-Binärformat, Multi-Slot-Shader, Entwicklungsumgebung, CSP-Tweaks & Sandbox-Tests
 > **Autor:** Michael Stürmer
-> **Datum:** 28.11.2026
+> **Datum:** 05.12.2026
 
 <!-- DOKU-SUBNAV-START -->
 <details open>
@@ -11,8 +11,10 @@
 **Module in `06_AC_KN5_Modding/`:**
 - [01 • `.kn5`-Binärformat, Entwicklungsumgebung & non-destruktives Modding](./01_kn5-format-entwicklungsumgebung-und-setup.md) · `inspect_kn5.py` · `ext_config_template.ini`
 - [02 • Track-Mipmapping, VR-Schärfe & Tool-Workflow (`@dark` / `qwen3.5:9b` / `cm_track_architect`)](./02_track-mipmapping-vr-opt-und-tool-workflow.md) · `track_mip_architect.py`
+- [03 • `.kn5`-Konzept, Track-Multi-Slots (`ksMultilayer`) & CM/CSP-Integration](./03_kn5-konzept-track-slots-und-cm-integration.md) · `ext_config_track_vr_opt_template.ini`
+- [04 • Vollständige CM- &amp; CSP-Einschulung für `@light` (`cm_csp_operator`)](./04_content-manager-und-csp-vollstaendige-einschulung.md) · `cm_csp_manager.py`
 
-**Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🧩 02 VS Code & MCP](../02_VSCode_Env/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🥽 07 VR Engineering](../07_VR_Engineering/README.md)
+**Weitere Rubriken:** [🐧 01 Linux & Bash](../01_Linux_Bash/README.md) · [🧩 02 VS Code & MCP](../02_VSCode_Env/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🥽 07 VR Engineering](../07_VR_Engineering/README.md) · [🌐 08 Heimnetz & VPN](../08_Heimnetzwerk_VPN/README.md)
 
 </details>
 <!-- DOKU-SUBNAV-END -->
@@ -28,6 +30,8 @@ Diese Rubrik vermittelt die Grundlagen, die Toolchain und sichere Prüfworkflows
 | :--- | :--- | :--- |
 | **01** | [`01_kn5-format-entwicklungsumgebung-und-setup.md`](./01_kn5-format-entwicklungsumgebung-und-setup.md) | `.kn5`-Containeraufbau (`sc6969`, Texturen, Materialien, LODs, `collider.kn5`), Toolchain (**Blender 4.x**, **`ksEditor`**, **CM Custom Showroom**, **VS Code**), non-destruktives `ext_config.ini`, [`inspect_kn5.py`](../../labs/06_ac_kn5_modding/inspect_kn5.py) & Sandbox-Gate |
 | **02** | [`02_track-mipmapping-vr-opt-und-tool-workflow.md`](./02_track-mipmapping-vr-opt-und-tool-workflow.md) | Non-destruktives Track-Mipmapping (`PNG` → POT `DXT1/DXT5` in `extension/vr_mips_*.zip` via `magick.exe`, `cluster-fit`-Guard `>1.5 MP`, nativer `BC7`-Erhalt, `VR_CLIP_PLANES 0.25..5000`), Monza-2023-Referenz, `@dark`/`qwen3.5:9b`-Toolchain (`track_mip_architect.py`), `cm_track_architect`-Rolle & General-Sim-Protokoll |
+| **03** | [`03_kn5-konzept-track-slots-und-cm-integration.md`](./03_kn5-konzept-track-slots-und-cm-integration.md) | `.kn5`-4-Schichten-Konzept (`Header -> Texturen -> Materialien -> Nodes`), Multi-`.kn5`-Layouts via `models_<layout>.ini`, `ksMultilayer`-Sampler-Slots (`txDiffuse`/`txMask`/`txDetailA`), additives CSP (`loaded` + lokale `ext_config.ini`), `ui_track.json` + `.cmpreset` & Praxisfall **Abu Dhabi (`night_acu_yasmarina`)** |
+| **04** | [`04_content-manager-und-csp-vollstaendige-einschulung.md`](./04_content-manager-und-csp-vollstaendige-einschulung.md) | Vollständige Einschulung für `@light` (`cm_csp_operator`) in **Content Manager (`0.8.2895.40668`)** &amp; **CSP (`v0.2.11 b3465`)**: `Values.data`-Regel, Quick-Drive-`.cmpreset`, 5-Schichten-CSP-Kaskade, Modul-Referenz, Pitwall-Freigabe-Matrix &amp; `cm_csp_manager.py` |
 
 </details>
 
@@ -138,7 +142,9 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="doku-arch-card r6">
 <div class="doku-arch-card-title">🏎️ <a href="../06_AC_KN5_Modding/README.md">06_AC_KN5_Modding (.kn5 &amp; Toolchain)</a></div>
 <ul class="doku-arch-lines">
-<li>└─ <a href="../06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md">01 • .kn5-Format, ext_config &amp; Sandbox-Gate</a> <a class="doku-arch-badge" href="../../labs/06_ac_kn5_modding/inspect_kn5.py">inspect_kn5.py</a></li>
+<li>├─ <a href="../06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md">01 • .kn5-Format, ext_config &amp; Sandbox-Gate</a> <a class="doku-arch-badge" href="../../labs/06_ac_kn5_modding/inspect_kn5.py">inspect_kn5.py</a></li>
+<li>├─ <a href="../06_AC_KN5_Modding/02_track-mipmapping-vr-opt-und-tool-workflow.md">02 • Track-Mipmapping, VR &amp; cm_track_architect</a></li>
+<li>└─ <a href="../06_AC_KN5_Modding/03_kn5-konzept-track-slots-und-cm-integration.md">03 • .kn5-Konzept, Multi-Slots &amp; CM-Integration</a> <a class="doku-arch-badge" href="../../labs/06_ac_kn5_modding/README.md">Lab 06</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r7">

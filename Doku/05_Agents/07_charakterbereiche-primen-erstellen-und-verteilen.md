@@ -215,7 +215,7 @@ Sobald ein neuer Charakter, ein neues `skills/*.md` oder eine aktualisierte `pri
    - Ein Charakter tauscht **Rollenfokus, Capabilities und Ebene-2-Skill-Playbooks**, erzeugt auf einem Zielhost aber **keine** nicht existierenden CLI-Werkzeuge. Fehlt einem Agenten ein in `toolbox_tool_ids` genanntes Tool in seiner lokalen `toolbox.json`, ruft er `report_capability_gap` statt eines Schein-Erfolgs auf.
    - Nach jedem Task greift `finally`: der Agent kehrt sofort zu `default_for_agent` zurück und leert temporäre Schlüssel (`wipe_ephemeral_state()`).
 
-### Vollständige Live-Kompatibilitäts-Matrix aller `8` aktuellen Charaktere (Stand `30.11.2026`)
+### Vollständige Live-Kompatibilitäts-Matrix aller `11` aktuellen Charaktere (Stand `06.12.2026`)
 
 | `character_id` | Typ | `default_for_agent` | `allowed_hosts` | Wer darf ihn aktuell laden? |
 | :--- | :--- | :--- | :--- | :--- |
@@ -227,6 +227,9 @@ Sobald ein neuer Charakter, ein neues `skills/*.md` oder eine aktualisierte `pri
 | **`edge_infra_guardian`** | Standard | `rick` | `strikerpi` | **Ausschließlich `@rick` / `@general-sim` auf `strikerpi`** — blockiert auf allen anderen Hosts |
 | **`setup_and_preset_qa`** | **Tauschberuf** | `""` | `sandbox`, `ac-sandbox`, `simracer` | **`@dark`** (`sandbox`) sowie **`@light` / `@rig`** (`simracer`) — blockiert für `@sarah` (`archibald`) und `@rick` (`strikerpi`) |
 | **`telemetry_diagnostics_specialist`** | **Tauschberuf** | `""` | `simracer`, `cyborg` | **`@rig` / `@light`** (`simracer`) sowie **`cyborg`-Fallback** (`4B`) — blockiert für `@dark`, `@sarah`, `@rick` |
+| **`cm_track_architect`** | **Tauschberuf** | `""` | `simracer`, `sandbox`, `ac-sandbox`, `cyborg` | **`@light` / `@rig`** (`simracer`, `cyborg`-Fallback) und `@dark` (`sandbox` — `.kn5`/POT-DDS-Mipmapping mit Standby-Aktivierung) |
+| **`cm_csp_operator`** | **Tauschberuf** | `""` | `simracer`, `sandbox`, `ac-sandbox`, `cyborg` | **`@light` / `@rig`** (`simracer`, `cyborg`) und `@dark` (`sandbox` — Content Manager &amp; CSP v0.2.11 über `manage_cm_csp_config`) |
+| **`vivehub_vr_expert`** | **Tauschberuf** | `""` | `simracer`, `sandbox`, `ac-sandbox`, `cyborg` | **`@rig` / `@light`** (`simracer`, `cyborg`-Failover `4B`) und `@dark` (`sandbox` — VIVE Hub `2.5.6`, `RRServer 2.3.5`, OpenXR &amp; `manage_vivehub_vr`) |
 
 > [!TIP]
 > **Wie man einen universellen Charakter für *alle* Agenten baut — und die `@dark`-Dojo-Ausnahme:**

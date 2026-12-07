@@ -1,8 +1,8 @@
 # Modul 2.5: 5-Knoten-Verbund, 7-Rollen-Registry & Parity
 
-- **Thema:** 5-Knoten-Topologie (`VanstrikeCyborg`, `SimRacer`, `ac-win11-sandbox`, `StrikerPi`, `Archibald`), `git-labor.code-workspace` (5 Repos), ausgegliederter AC-Doku-Teilband (`docs/`), kanonische 7-Rollen-Registry (`FrozenAgentCore`), 50-ms-Handshake, XOR-Mutex & Test-Suite `T1`–`T7`
+- **Thema:** 5-Knoten-Topologie (`VanstrikeCyborg`, `SimRacer`, `ac-win11-sandbox`, `StrikerPi`, `Archibald`), `git-labor.code-workspace` (5 Repos), ausgegliederter AC-Doku-Teilband (`docs/`), kanonische 7-Rollen-Registry (`FrozenAgentCore`), GPU-Betriebsprofile (`RTX 5060` vs. `RTX 5070 Ti`), 50-ms-Handshake, XOR-Mutex & Test-Suite `T1`–`T7`
 - **Autor:** Michael Stürmer
-- **Datum:** 02.12.2026
+- **Datum:** 04.12.2026
 
 <!-- DOKU-SUBNAV-START -->
 <details open>
@@ -214,6 +214,7 @@ Alle sieben End-to-End-Tests **`T1` bis `T7`** (`30.11.`) sowie die VR-/Voice-Ab
 - **27.–28.11.2026:** Strikte Host-/Sandbox-Trennung, `ollama_router.py` Dual-GPU-Plan, Direkt-SSH `:2222`, Ausbau auf `7` Fachrubriken (`06` KN5 & `07` VR), `79` Legacy-Dateien bereinigt.
 - **29.–30.11.2026:** Umzug auf `SimRacer` `C:\OllamaModels` (NVMe), `50-ms`-Atomic-Handshake, WARP + CM/CSP Core (`step0`–`step3`), `T1`–`T7` alles `PASS`, Host-4K-Replay (`119,98 FPS`) + `T2a` VR (`0` Drops), 2-Stufen-Modular-Priming + HMAC-Manifest v2 und `FrozenAgentCore` (`AGENTS.md` §5).
 - **01.–02.12.2026:** VR-Audio-/VAD-Pipeline auf Archibald (`Parakeet-TDT-STT`, `:8092` Queue-Worker + `POST /flush`), `video.ini` `90 Hz`/`VSYNC=0`-Fix, Cyborg `.145` Failover (`0 %` SimRacer-GPU-Last), Opt-in `sarah_gemini_live.py` sowie Abgleich der Master-/Teilband-Doku.
+- **04.12.2026:** `General Cyborg` in `general.agent.md` auf `10` Tools begrenzt, `chat.utilityModel`/`chat.utilitySmallModel`-Konflikt bereinigt (`byokUtilityModelDefault: "mainAgent"`), verbindliche GPU-Profile (`RTX 5060` vs. `RTX 5070 Ti`) inkl. VR-Ausweichplan (`@sarah`-Setup-/Grafikaufträge auf `5060`) in `ollama_gpu_profiles.json` + allen `13` `.agent.md`-Dateien ausgerollt, Pitwall `/api/ps`-Fallback + `POST /api/sarah/cyborg-lease` + `POST /api/voice/confirm` in [`telemetry_relay.py`](../../../strikerpi-hub/telemetry-relay/telemetry_relay.py) (`6/6` StrikerPi-Tests) deployed, VR-ACS Sarah-Vorrang (`ollama_router.py`, `sarah_worker.py`, `sarah_chat.py`) sowie erweiterter STT-Settings-Dispatch + UDP `:9996`/TTS-Rückkanal (`start_light_terminal.ps1` -> `sarah_telemetry_listener.py` -> `sarah_chat.py`, `7/7` `test_sarah_gates.py`, `15/15` Scripts, `14/14` Core) live ausgerollt ([Changelog 04.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-04.md)).
 
 </details>
 
@@ -256,13 +257,13 @@ Alle sieben End-to-End-Tests **`T1` bis `T7`** (`30.11.`) sowie die VR-/Voice-Ab
 - `Workspaces & Doku`: `git-labor.code-workspace` (`5` reale Repos, Master-Doku `Doku/`) und `assetto-corsa-content.code-workspace` (`2` Repos, ausgegliederter Teilband `docs/`) über `/api/docs/*` verbunden.
 - `7-Rollen-Registry`: Live auf StrikerPi (`agent_registry.json`) mit verbindlichem `FrozenAgentCore` (`@light`-QA + `leitstand_confirmed=1` -> `VerifiedSuccess`).
 - `50-ms-Handshake & XOR-Mutex`: Sichere File-IPC (`DECSTBM`), `execution_mutex.lock`, `P1` Dedup (`489 -> 230`), `telemetry_relay v2.0.0` (`52` Routen) & `leitstand.db` (`SCHEMA_VERSION=2`).
-- `Stand 02.12.`: `T1`–`T7` **`PASS`**, `@light` 4K-Replay `119,98 FPS`, VR `90 Hz`/`VSYNC=0`, `:8092` Queue/Flush, `Parakeet-TDT` (`1,013 s`) & Cyborg `.145` Failover.
+- `Stand 04.12.`: `T1`–`T7` **`PASS`**, `10`-Tool-Whitelist `qwen3.5:4b`, Pitwall `/api/ps`-Fallback (`6/6`), `@sarah` RTX-5060-Vorrang/Lease (`/api/sarah/cyborg-lease`) &amp; STT &rarr; `@light`/`@rig` &rarr; `/api/voice/confirm` &rarr; TTS (`7/7` Gates).
 
 </details>
 
 ---
 
-> 📝 **Hinweis zur Nutzung:** `Doku-Navigation` und `Kernkonzepte` starten aufgeklappt (`<details open>`); alle Subklappbereiche und die übrigen Abschnitte bleiben standardmäßig eingeklappt und sind um `2` Tabulatorsprünge eingerückt. Aktualisierungsstand: **02.12.2026**.
+> 📝 **Hinweis zur Nutzung:** `Doku-Navigation` und `Kernkonzepte` starten aufgeklappt (`<details open>`); alle Subklappbereiche und die übrigen Abschnitte bleiben standardmäßig eingeklappt und sind um `2` Tabulatorsprünge eingerückt. Aktualisierungsstand: **04.12.2026**.
 
 <!-- DOKU-MINIMAP-START -->
 <style>

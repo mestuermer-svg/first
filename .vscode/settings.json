@@ -1,6 +1,10 @@
 {
     "antigravity.autoOpenFiles": true,
     "antigravity.autoRecover": true,
+    "chat.agentFilesLocations": {
+        ".github/agents": false,
+        "~/.copilot/agents": true
+    },
     "chat.agent.sandbox.enabled": "off",
     "task.allowAutomaticTasks": "off",
     "python-envs.pythonProjects": [

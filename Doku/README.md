@@ -1,13 +1,13 @@
 > **Thema:** Zentrales Handbuch & Inhaltsverzeichnis der Wissensdatenbank (`Doku/`) im Test- und Lern-Workspace `git-labor`
 > **Autor:** Michael Stürmer
-> **Datum:** 02.12.2026
+> **Datum:** 06.12.2026
 
 # Wissensdatenbank & Lern-Handbuch (`git-labor/Doku`)
 
-Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- und Lern-Workspaces**. Sie dient als allumfassende Hauptdokumentation über **7 klar getrennte Fachrubriken** inklusive praxisnaher Modding- & VR-Labore und integriert bereichsspezifisch ausgegliederte Workspace-Dokumentationen (wie das SimRacing- & Sandbox-Teilband in [`assetto-corsa-content/docs/`](../../assetto-corsa-content/docs/README.md)) als nahtlos verknüpfte Teilbände. Alle Module folgen den Vorgaben aus `agent_ruler.md` und `Agent-guidline.md` (beim Öffnen mit ausgeklappter **Doku-Navigation** und **Kernkonzepten**, eingeklappten und um **2 Tabulatorsprünge** eingerückten Subklappbereichen sowie zentraler farbiger Gestaltung über [`.vscode/doku-minimap.css`](../.vscode/doku-minimap.css)).
+Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- und Lern-Workspaces**. Sie dient als allumfassende Hauptdokumentation über **8 klar getrennte Fachrubriken** inklusive praxisnaher Modding-, VR- &amp; Heimnetz-/VPN-Dokumentation und integriert bereichsspezifisch ausgegliederte Workspace-Dokumentationen (wie das SimRacing- & Sandbox-Teilband in [`assetto-corsa-content/docs/`](../../assetto-corsa-content/docs/README.md)) als nahtlos verknüpfte Teilbände. Alle Module folgen den Vorgaben aus `agent_ruler.md` und `Agent-guidline.md` (beim Öffnen mit ausgeklappter **Doku-Navigation** und **Kernkonzepten**, eingeklappten und um **2 Tabulatorsprünge** eingerückten Subklappbereichen sowie zentraler farbiger Gestaltung über [`.vscode/doku-minimap.css`](../.vscode/doku-minimap.css)).
 
 <details>
-<summary><b>Architektur der 7 Lern- &amp; Test-Rubriken</b></summary>
+<summary><b>Architektur der 8 Lern- &amp; Test-Rubriken</b></summary>
 
 <div class="doku-arch-flow">
 <div class="doku-arch-root-wrap">
@@ -71,19 +71,28 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 <div class="doku-arch-row"><a href="./05_Agents/02_agenten-erstellen-instructions-rules-und-prompts.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/02_agenten-erstellen-instructions-rules-und-prompts.md">• Erstellen: Instructions & *.agent.md</a><a class="doku-arch-badge" href="../AGENTS.md" title="Direktlink: AGENTS.md">AGENTS.md</a></div>
 <div class="doku-arch-row"><a href="./05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">• Ausrüsten: Skills, geminiDocs MCP, llms.txt</a><a class="doku-arch-badge" href="../.agents/skills/live-transfer-status-monitor/SKILL.md" title="Direktlink: .agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></div>
 <div class="doku-arch-row"><a href="./05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">• Trainieren: Priming, Memory & General Agent</a><a class="doku-arch-badge" href="./05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md" title="Direktlink: 05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">Orchestrator</a></div>
-<div class="doku-arch-row"><a href="./05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">• Verbund-Kommunikation &amp; Test-Suite T1–T7</a><a class="doku-arch-badge" href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md" title="Letztstand 02.12.2026">02.12.</a></div>
+<div class="doku-arch-row"><a href="./05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">• Verbund-Kommunikation &amp; Test-Suite T1–T7</a><a class="doku-arch-badge" href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md" title="Letztstand 06.12.2026">06.12.</a></div>
 </div>
 </div>
 <div class="doku-arch-card r6">
 <a class="doku-arch-card-head" href="./06_AC_KN5_Modding/README.md" title="Rubrik 06_AC_KN5_Modding öffnen"><span>06_AC_KN5_Modding</span><span class="doku-arch-badge">KN5, Blender & ksEditor</span></a>
 <div class="doku-arch-rows">
-<div class="doku-arch-row"><a href="./06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md" style="color:inherit;text-decoration:none;flex:1;" title="06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md">• KN5-Format, ext_config &amp; Toolchain</a><a class="doku-arch-badge" href="../labs/06_ac_kn5_modding/inspect_kn5.py" title="Direktlink: labs/06_ac_kn5_modding/inspect_kn5.py">inspect_kn5.py</a></div>
+<div class="doku-arch-row"><a href="./06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md" style="color:inherit;text-decoration:none;flex:1;" title="06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md">• 01 • KN5-Format, ext_config &amp; Toolchain</a><a class="doku-arch-badge" href="../labs/06_ac_kn5_modding/inspect_kn5.py" title="Direktlink: labs/06_ac_kn5_modding/inspect_kn5.py">inspect_kn5.py</a></div>
+<div class="doku-arch-row"><a href="./06_AC_KN5_Modding/02_track-mipmapping-vr-opt-und-tool-workflow.md" style="color:inherit;text-decoration:none;flex:1;" title="06_AC_KN5_Modding/02_track-mipmapping-vr-opt-und-tool-workflow.md">• 02 • Track-Mipmapping &amp; cm_track_architect</a><a class="doku-arch-badge" href="../../assetto-corsa-content/ac-sandbox/shared/scripts/track_mip_architect.py" title="track_mip_architect.py">Mips</a></div>
+<div class="doku-arch-row"><a href="./06_AC_KN5_Modding/03_kn5-konzept-track-slots-und-cm-integration.md" style="color:inherit;text-decoration:none;flex:1;" title="06_AC_KN5_Modding/03_kn5-konzept-track-slots-und-cm-integration.md">• 03 • KN5-Konzept, Multi-Slots &amp; CM-Integration</a><a class="doku-arch-badge" href="../labs/06_ac_kn5_modding/README.md" title="Direktlink: labs/06_ac_kn5_modding/README.md">Lab 06</a></div>
+<div class="doku-arch-row"><a href="./06_AC_KN5_Modding/04_content-manager-und-csp-vollstaendige-einschulung.md" style="color:inherit;text-decoration:none;flex:1;" title="06_AC_KN5_Modding/04_content-manager-und-csp-vollstaendige-einschulung.md">• 04 • CM &amp; CSP Einschulung (@light Operator)</a><a class="doku-arch-badge" href="../../assetto-corsa-content/ac-sandbox/shared/scripts/cm_csp_manager.py" title="cm_csp_manager.py">CM/CSP</a></div>
 </div>
 </div>
 <div class="doku-arch-card r7">
 <a class="doku-arch-card-head" href="./07_VR_Engineering/README.md" title="Rubrik 07_VR_Engineering öffnen"><span>07_VR_Engineering</span><span class="doku-arch-badge">90 Hz VR, SteamVR &amp; @rig</span></a>
 <div class="doku-arch-rows">
 <div class="doku-arch-row"><a href="./07_VR_Engineering/01_vr-architektur-frametimes-und-diagnose.md" style="color:inherit;text-decoration:none;flex:1;" title="07_VR_Engineering/01_vr-architektur-frametimes-und-diagnose.md">• VR-Architektur, Frametimes &amp; Invarianten</a><a class="doku-arch-badge" href="../labs/07_vr_engineering/analyze_vr_compositor.py" title="Direktlink: labs/07_vr_engineering/analyze_vr_compositor.py">analyze_vr_compositor.py</a></div>
+</div>
+</div>
+<div class="doku-arch-card r8">
+<a class="doku-arch-card-head" href="./08_Heimnetzwerk_VPN/README.md" title="Rubrik 08_Heimnetzwerk_VPN öffnen"><span>08_Heimnetzwerk_VPN</span><span class="doku-arch-badge">NetBird, StrikerPi &amp; Remote</span></a>
+<div class="doku-arch-rows">
+<div class="doku-arch-row"><a href="./08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md" style="color:inherit;text-decoration:none;flex:1;" title="08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md">• Heimnetz 192.168.178.0/24, NetBird &amp; Remote</a><a class="doku-arch-badge" href="./08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md" title="Direktlink: 08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md">VPN</a></div>
 </div>
 </div>
 </div>
@@ -166,6 +175,10 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 
   Vollständige Code-Analyse aller Skripte in [`labs/03_python/`](../labs/03_python/README.md): `sensor_demo.py`, `sim_agent_bridge.py`, `hybrid_llm_router.py`, `agent_priming_forge.py` & `monitor_testdrive_cyborg.py`.
 
+* **[05_sandbox-rollen-freeze-und-sqlite-versionierung.md](./03_Python_Coding/05_sandbox-rollen-freeze-und-sqlite-versionierung.md)** · [`sandbox_roles_freeze_db_lab.py`](../labs/03_python/sandbox_roles_freeze_db_lab.py)
+
+  **Lernmodul Python Lab + Agenten:** `@dark` Sandbox Start-Examples (`9` Rollen), Freezed-Area-Interlocks (`FrozenAgentCore` / §4 / `{{TOKEN}}`), LIFO-Magazin-Swaps (`finally`) &amp; SQLite Schema **v5** (`character_versions` + `role_work_journal_fts` mit `difflib` &amp; `hmac`), inkl. direktem [Lab-Lernskript](../labs/03_python/LERNSKRIPT_SANDBOX_ROLLEN_FREEZE_UND_SQLITE_VERSIONIERUNG.md).
+
 * **[NOTEBOOKLM_VIDEO_BERICHT_PYTHON_LABOR_2026-11-30.md](./03_Python_Coding/NOTEBOOKLM_VIDEO_BERICHT_PYTHON_LABOR_2026-11-30.md)**
 
   Flacher Gemini-NotebookLM-Bericht mit Szenen, Ablaufgrafiken und Original-Code-Karten für die Videoübersicht des Python-Labors.
@@ -227,6 +240,22 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 * **[07_charakterbereiche-primen-erstellen-und-verteilen.md](./05_Agents/07_charakterbereiche-primen-erstellen-und-verteilen.md)**
 
   **Charakter-Praxishandbuch:** Charakterbereiche (`4B`/`9B`/Cloud) primen, neue `AgentCharacter`-JSONs &amp; Skill-Playbooks erstellen, per HMAC-Manifest v2 signieren/ausrollen und `allowed_hosts`-Kompatibilitätsmatrix nutzen.
+
+* **[08_dark-sandbox-werkstatt-freeze-und-db-versionierung.md](./05_Agents/08_dark-sandbox-werkstatt-freeze-und-db-versionierung.md)**
+
+  **`@dark` Sandbox-Werkstatt, Freezed-Area &amp; Schema v5 (`05.12.2026`):** Alle `9` Charakterrollen als Start-Examples in `ac-win11-sandbox` (`start_examples/`), `8` Freezed-Area-Schnittstellen (§4 / `In Bearbeitung` Lock), Software-/Tool-/LLM-Entwicklung, Swap-Tests mit `@general-sim` &amp; gemeinsame Versionierung/Arbeitsjournal (`character_versions` + `role_work_journal_fts`).
+
+* **[BERICHT_SARAH_SW_HANDOFF_UND_LIVE_FIXES_2026-12-06.md](./05_Agents/BERICHT_SARAH_SW_HANDOFF_UND_LIVE_FIXES_2026-12-06.md)**
+
+  **Fachbericht 06.12.2026** (`@sarah` Live-Fixes `:8092`-Single-Instance-Mutex &amp; `max_rpm` Offset `412`, Sprachmodul `+5%`/`auto`, `@light`-SW-Handoff `manage_sw_tasks` &rarr; `last_light_confirmations.json`, § 4-Rollout inkl. **HMAC v2** &amp; `@dark` `qwen3.5:9b`-Log-Forensik).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md)**
+
+  **Letztstand 06.12.2026** (VS Code `1.149.0` Agent-Fenster `Sessions`, **`6` globale Verbund-Agenten in `~/.copilot/agents/`**, `@rig` `vivehub_vr_expert` &amp; Nachtrag `@sarah`/`@light`-SW-Handoff + Live-Abnahme).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-04.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-04.md)**
+
+  **Stand 04.12.2026** (`10`-Tool-Whitelist `general.agent.md`, Bereinigung `chat.utilityModel`, verbindliche GPU-Profile `RTX 5060` vs. `RTX 5070 Ti`, Pitwall `/api/ps`-Fallback (`6/6` Tests), **VR-ACS Sarah-Vorrang/Lease `/api/sarah/cyborg-lease`** sowie **STT &rarr; `@light`/`@rig` &rarr; `/api/voice/confirm` &rarr; TTS (`7/7` Gates)**).
 
 * **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md)**
 
@@ -293,7 +322,7 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
   Änderungsprotokoll (MQTT, Gatekeeper, Relay-Logik, Caddy `:80` + `gitlabor-api.service` `:8085` + TS-Labs & Pitwall-Display) mit verifiziertem Ist-Stand.
 
 * **Direktlinks (Agent-Dateien, Skills & Regeln):**
-  * **Custom Agents:** [`General Cyborg` (Global)](../../.copilot/agents/general.agent.md) · [`General Sim` (AC-Legacy)](../../assetto-corsa-content/.github/agents/general.agent.md) · [`general_sim_terminal.py` (Pi `LIVE`)](../../strikerpi-hub/general-sim/general_sim_terminal.py) · [`rig.agent.md`](../.github/agents/rig.agent.md) · [`light.agent.md`](../.github/agents/light.agent.md) · [`dark.agent.md`](../.github/agents/dark.agent.md) · [`sarah.agent.md`](../.github/agents/sarah.agent.md) · [`rick.agent.md`](../.github/agents/rick.agent.md)
+  * **Custom Agents:** [`General Cyborg` (Global)](../../.copilot/agents/general.agent.md) · Globale Agent-Fenster-Dispatcher ([`general-sim`](../../.copilot/agents/general-sim.agent.md), [`light`](../../.copilot/agents/light.agent.md), [`rig`](../../.copilot/agents/rig.agent.md), [`dark`](../../.copilot/agents/dark.agent.md), [`sarah`](../../.copilot/agents/sarah.agent.md), [`rick`](../../.copilot/agents/rick.agent.md)) · [`General Sim` (AC-Legacy)](../../assetto-corsa-content/.github/agents/general.agent.md) · [`general_sim_terminal.py` (Pi `LIVE`)](../../strikerpi-hub/general-sim/general_sim_terminal.py) · [`rig.agent.md`](../.github/agents/rig.agent.md) · [`light.agent.md`](../.github/agents/light.agent.md) · [`dark.agent.md`](../.github/agents/dark.agent.md) · [`sarah.agent.md`](../.github/agents/sarah.agent.md) · [`rick.agent.md`](../.github/agents/rick.agent.md)
   * **Launcher & StrikerPi:** [`Agent-Terminals.ps1`](../labs/Agent-Terminals.ps1) · [`agent_registry.json`](../../strikerpi-hub/telemetry-relay/agent_registry.json) · [`strikerpi-hub/README.md`](../../strikerpi-hub/README.md)
   * **Regeln & Instructions:** [`AGENTS.md`](../AGENTS.md) · [`gemini-api.instructions.md`](../.github/instructions/gemini-api.instructions.md) · [`vscode-experte.instructions.md`](../../.copilot/instructions/vscode-experte.instructions.md)
   * **Skills (`SKILL.md`):** [`live-transfer-status-monitor` (Workspace)](../.agents/skills/live-transfer-status-monitor/SKILL.md) · [`live-transfer-status-monitor` (Gemini)](../.gemini/skills/live-transfer-status-monitor/SKILL.md) · [`managing-python-dependencies`](../../.copilot/skills/managing-python-dependencies/SKILL.md)
@@ -311,9 +340,21 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 
   `.kn5`-Containeraufbau, Blender/`ksEditor`/CM Showroom, non-destruktives `ext_config.ini` &amp; `@dark` Sandbox-Test.
 
+* **[02_track-mipmapping-vr-opt-und-tool-workflow.md](./06_AC_KN5_Modding/02_track-mipmapping-vr-opt-und-tool-workflow.md)**
+
+  Non-destruktives Track-Mipmapping (`PNG` &rarr; POT `DXT1`/`DXT5` in `extension/vr_mips_*.zip` via `magick.exe`), Monza-2023-Referenz, `@dark`/`qwen3.5:9b`-Toolchain (`track_mip_architect.py`) &amp; Rolle `cm_track_architect`.
+
+* **[03_kn5-konzept-track-slots-und-cm-integration.md](./06_AC_KN5_Modding/03_kn5-konzept-track-slots-und-cm-integration.md)**
+
+  Vertiefung am Praxisfall **Abu Dhabi (`night_acu_yasmarina`)**: `4`-Schichten-`.kn5`-Konzept, Multi-`.kn5`-Layouts über `models_<layout>.ini`, `ksMultilayer`-Sampler-Slots (`txDiffuse`/`txMask`/`txDetailA`), additives CSP (`loaded` + lokale `ext_config.ini`), `ui_track.json` &amp; CM-Quick-Drive-`.cmpreset`.
+
+* **[04_content-manager-und-csp-vollstaendige-einschulung.md](./06_AC_KN5_Modding/04_content-manager-und-csp-vollstaendige-einschulung.md)**
+
+  Vollständige Einschulung für `@light` (`cm_csp_operator`) in **Content Manager (`0.8.2895.40668`)** &amp; **CSP (`v0.2.11 b3465`)**: `Values.data`-Regel, Preset-Schemata, 5-Schichten-CSP-Kaskade, Modul-Referenz, Pitwall-Freigabe-Matrix (`DELEGATED` / `LIGHT_AUTO` vs. `@rig` Wheel-Safety) &amp; `cm_csp_manager.py`.
+
 * **Praxis-Lab 06 (`labs/06_ac_kn5_modding/`)**
 
-  [`README.md`](../labs/06_ac_kn5_modding/README.md) · [`inspect_kn5.py`](../labs/06_ac_kn5_modding/inspect_kn5.py) · [`ext_config_template.ini`](../labs/06_ac_kn5_modding/templates/ext_config_template.ini)
+  [`README.md`](../labs/06_ac_kn5_modding/README.md) · [`inspect_kn5.py`](../labs/06_ac_kn5_modding/inspect_kn5.py) · [`test_inspect_kn5.py`](../labs/06_ac_kn5_modding/test_inspect_kn5.py) · [`ext_config_template.ini`](../labs/06_ac_kn5_modding/templates/ext_config_template.ini) · [`ext_config_track_vr_opt_template.ini`](../labs/06_ac_kn5_modding/templates/ext_config_track_vr_opt_template.ini)
 
 </details>
 
@@ -343,9 +384,22 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 </details>
 
 <details>
-<summary><b>8. Ausgegliederte Workspace-Fachdokumentationen (Integrierte Teilbände)</b></summary>
+<summary><b>8. Rubrik <code>08_Heimnetzwerk_VPN/</code> (Heimnetz <code>192.168.178.0/24</code>, NetBird VPN &amp; Remote-Zugriff)</b></summary>
 
-Während `git-labor/Doku/` alle `7` Fachrubriken übergreifend bündelt, führen fokussierte Teil-Workspaces eigene schlanke `docs/`- bzw. `README`-Bäume ausschließlich für ihre Domäne — bleiben aber hier zentral verankert und über den gemeinsamen KI-Wissensindex ([`build_docs_knowledge_index.py`](../../assetto-corsa-content/ac-sandbox/shared/scripts/build_docs_knowledge_index.py) $\rightarrow$ `http://192.168.178.86:8080/api/docs/index`) abrufbar:
+* **[Übersicht der Rubrik 08 (`08_Heimnetzwerk_VPN/README.md`)](./08_Heimnetzwerk_VPN/README.md)**
+
+  Rubrik-Übersicht für Heimnetzwerk-Topologie, NetBird Mesh-VPN und sichere Fernwartung.
+
+* **[01_heimnetzwerk-netbird-vpn-und-remote.md](./08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md)**
+
+  Heimnetz-IP-Plan (`192.168.178.0/24`), NetBird Cloud (`api.netbird.io:443`) &amp; `StrikerPi` Routing-Peer (`100.95.181.226`, `ip_forward=1`, `MASQUERADE`), Client-Profile (`default` vs. `Nord5`), `NETBIRD-RT-FWD-IN` ACLs, interne Port-Matrix (`Caddy`, `SSH`, `TightVNC`, `RDP`, `Ollama`, `Pitwall`), Security-/Safety-Härtung &amp; **Antigravity Remote Control** (`antigravity.google.com`).
+
+</details>
+
+<details>
+<summary><b>9. Ausgegliederte Workspace-Fachdokumentationen (Integrierte Teilbände)</b></summary>
+
+Während `git-labor/Doku/` alle `8` Fachrubriken übergreifend bündelt, führen fokussierte Teil-Workspaces eigene schlanke `docs/`- bzw. `README`-Bäume ausschließlich für ihre Domäne — bleiben aber hier zentral verankert und über den gemeinsamen KI-Wissensindex ([`build_docs_knowledge_index.py`](../../assetto-corsa-content/ac-sandbox/shared/scripts/build_docs_knowledge_index.py) $\rightarrow$ `http://192.168.178.86:8080/api/docs/index`) abrufbar:
 
 | Workspace-Ordner (`git-labor.code-workspace`) | Ausgegliederter Doku-Teilband | Enthaltene Fachbereiche (ohne fachfremden Ballast) |
 | :--- | :--- | :--- |
@@ -375,6 +429,7 @@ Während `git-labor/Doku/` alle `7` Fachrubriken übergreifend bündelt, führen
 .doku-arch-card.r5 { border-left-color: #a855f7; border-top-color: #a855f7; }
 .doku-arch-card.r6 { border-left-color: #f97316; border-top-color: #f97316; }
 .doku-arch-card.r7 { border-left-color: #06b6d4; border-top-color: #06b6d4; }
+.doku-arch-card.r8 { border-left-color: #14b8a6; border-top-color: #14b8a6; }
 .doku-arch-card-title { font-weight: 700; font-size: 0.93em; margin-bottom: 7px; padding-bottom: 5px; border-bottom: 1px dashed rgba(148, 163, 184, 0.26); }
 .doku-arch-card-title a { color: #f8fafc !important; text-decoration: none !important; display: block; }
 .doku-arch-card-title a:hover { color: #93c5fd !important; }
@@ -402,14 +457,15 @@ details.doku-minimap .dot.r4 { background: #ec4899; }
 details.doku-minimap .dot.r5 { background: #a855f7; }
 details.doku-minimap .dot.r6 { background: #f97316; }
 details.doku-minimap .dot.r7 { background: #06b6d4; }
+details.doku-minimap .dot.r8 { background: #14b8a6; }
 details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 </style>
 <details class="doku-minimap">
-<summary><span>🗺️ Doku-Minimap (7 Rubriken &amp; Labs)</span><span class="minimap-toggle" title="Klicken zum Vergrößern / Einklappen"></span></summary>
-<div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
+<summary><span>🗺️ Doku-Minimap (8 Rubriken &amp; Labs)</span><span class="minimap-toggle" title="Klicken zum Vergrößern / Einklappen"></span></summary>
+<div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span><span><i class="dot r8"></i>VPN</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="./README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../README.md">Repo-README</a> · <a href="../AGENTS.md">AGENTS.md</a> · <a href="../notebook-agent-environments/README.md">Notebooks</a> · <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="./README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../README.md">Repo-README</a> · <a href="../AGENTS.md">AGENTS.md</a> · <a href="../notebook-agent-environments/README.md">Notebooks</a> · <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md">Letztstand 06.12.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="./01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -437,7 +493,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="./03_Python_Coding/01_python-setup-uv-venv-und-notebooks.md">01 • Python Setup: uv, .venv, Pylance &amp; Notebooks</a> <a class="doku-arch-badge" href="../notebook-agent-environments/agent_demo.ipynb">.ipynb</a></li>
 <li>├─ <a href="./03_Python_Coding/02_gemini-api-python-sdk-und-interactions.md">02 • Google GenAI SDK (google-genai) &amp; Interactions API</a></li>
 <li>├─ <a href="./03_Python_Coding/03_python-automatisierung-datenanalyse-und-tests.md">03 • Automatisierung, Datenanalyse &amp; pytest</a> <a class="doku-arch-badge" href="../labs/03_python/sensor_demo.py">sensor_demo.py</a></li>
-<li>└─ <a href="./03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md">04 • Python-Labor &amp; Skript-Architektur</a> <a class="doku-arch-badge" href="../labs/03_python/README.md">Lab 03</a></li>
+<li>├─ <a href="./03_Python_Coding/04_python-labor-skripte-architektur-und-datenfluss.md">04 • Python-Labor &amp; Skript-Architektur</a> <a class="doku-arch-badge" href="../labs/03_python/README.md">Lab 03</a></li>
+<li>└─ <a href="./03_Python_Coding/05_sandbox-rollen-freeze-und-sqlite-versionierung.md">05 • Sandbox-Rollen, §4-Freeze &amp; SQLite v5</a> <a class="doku-arch-badge" href="../labs/03_python/sandbox_roles_freeze_db_lab.py">Lab .py</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r4">
@@ -457,14 +514,17 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="./05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">04 • Priming, Memory &amp; Multi-Agent-Orchestrierung</a> <a class="doku-arch-badge" href="../.github/agents/light.agent.md">@light</a></li>
 <li>├─ <a href="./05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
 <li>├─ <a href="./05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T7</a></li>
-<li>├─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-01.md">Stand 01.12. (VAD, Switch &amp; VR-Audio)</a></li>
-<li>└─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md">Letztstand 02.12. (90 Hz Fix, Parakeet &amp; Live-Ready)</a></li>
+<li>├─ <a href="./05_Agents/08_dark-sandbox-werkstatt-freeze-und-db-versionierung.md">08 • @dark Sandbox-Examples, §4 &amp; DB v5</a></li>
+<li>├─ <a href="./05_Agents/BERICHT_SARAH_SW_HANDOFF_UND_LIVE_FIXES_2026-12-06.md">Bericht 06.12. (Sarah Fixes, SW-Handoff &amp; Qwen-9B)</a></li>
+<li>└─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md">Letztstand 06.12. (Agent-Fenster, SW-Handoff &amp; Dispatcher)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">
 <div class="doku-arch-card-title">🏎️ <a href="./06_AC_KN5_Modding/README.md">06_AC_KN5_Modding (.kn5 &amp; Toolchain)</a></div>
 <ul class="doku-arch-lines">
-<li>└─ <a href="./06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md">01 • .kn5-Format, ext_config &amp; Sandbox-Gate</a> <a class="doku-arch-badge" href="../labs/06_ac_kn5_modding/inspect_kn5.py">inspect_kn5.py</a></li>
+<li>├─ <a href="./06_AC_KN5_Modding/01_kn5-format-entwicklungsumgebung-und-setup.md">01 • .kn5-Format, ext_config &amp; Sandbox-Gate</a> <a class="doku-arch-badge" href="../labs/06_ac_kn5_modding/inspect_kn5.py">inspect_kn5.py</a></li>
+<li>├─ <a href="./06_AC_KN5_Modding/02_track-mipmapping-vr-opt-und-tool-workflow.md">02 • Track-Mipmapping, VR &amp; cm_track_architect</a></li>
+<li>└─ <a href="./06_AC_KN5_Modding/03_kn5-konzept-track-slots-und-cm-integration.md">03 • .kn5-Konzept, Multi-Slots &amp; CM-Integration</a> <a class="doku-arch-badge" href="../labs/06_ac_kn5_modding/README.md">Lab 06</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r7">
@@ -473,6 +533,12 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="./07_VR_Engineering/01_vr-architektur-frametimes-und-diagnose.md">01 • VR-Architektur, Frametimes &amp; Compositor</a> <a class="doku-arch-badge" href="../labs/07_vr_engineering/analyze_vr_compositor.py">analyze_vr_compositor.py</a></li>
 <li>├─ <a href="./07_VR_Engineering/03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md">03 • VR-Settings: VIVE, AC, CM &amp; CSP v0.2.11</a></li>
 <li>└─ <a href="../labs/07_vr_engineering/README.md">Lab 07 • VR-Invarianten &amp; Read-Only Check</a> <a class="doku-arch-badge" href="../labs/07_vr_engineering/Check-VrInvariants.ps1">Check-VrInvariants.ps1</a></li>
+</ul>
+</div>
+<div class="doku-arch-card r8">
+<div class="doku-arch-card-title">🌐 <a href="./08_Heimnetzwerk_VPN/README.md">08_Heimnetzwerk_VPN (NetBird &amp; Remote)</a></div>
+<ul class="doku-arch-lines">
+<li>└─ <a href="./08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md">01 • Heimnetz 192.168.178.0/24, NetBird &amp; Remote</a> <a class="doku-arch-badge" href="./08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md">VPN</a></li>
 </ul>
 </div>
 </div>

@@ -14,18 +14,28 @@ import configparser
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, Any, List, Optional
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 AC_SANDBOX_REPO = WORKSPACE_ROOT.parent / "ac-cm-csp-sandbox"
+DEFAULT_STRIKERPI_API_URL = os.environ.get("STRIKERPI_API_URL", "http://192.168.178.86:8080").rstrip("/")
+
 
 class SimAgentBridge:
-    def __init__(self, repo_path: Optional[Path] = None, agents_base_path: Optional[Path] = None):
+    def __init__(
+        self,
+        repo_path: Optional[Path] = None,
+        agents_base_path: Optional[Path] = None,
+        strikerpi_api_url: Optional[str] = None,
+    ):
         self.repo_path = repo_path or AC_SANDBOX_REPO
         self.simracer_ip = "192.168.178.68"
         self.strikerpi_host = "strikerpi"
-        # Standard: Shared SMB-Pfad zum SimRacer
+        self.strikerpi_api_url = (strikerpi_api_url or DEFAULT_STRIKERPI_API_URL).rstrip("/")
+        # Fallback-Pfad bei explizitem DirectLegacy-Transport (Standard: HTTP via General Sim)
         self.agents_base_path = agents_base_path or Path(rf"\\{self.simracer_ip}\ac-sandbox\shared\agents")
-        self.known_agents = ["general", "light", "rig", "dark", "sarah", "rick"]
+        self.known_agents = ["general", "general-sim", "light", "rig", "dark", "sarah", "rick"]
         self.policy_file = self.agents_base_path / "general-SIM" / "pitwall_control_policy.json"
         self.frozen_policy_file = self.agents_base_path / "general-SIM" / "approval_policy.json"
         self.mutex_lock_file = self.agents_base_path / "general-SIM" / "execution_mutex.lock"
@@ -117,8 +127,42 @@ class SimAgentBridge:
     # Approval Policy & MQTT Gate
     # =========================================================================
 
+    def _http_request_json(
+        self,
+        path: str,
+        payload: Optional[Dict[str, Any]] = None,
+        timeout: float = 12.0,
+    ) -> Any:
+        """Fuehrt einen reinen HTTP/JSON-Aufruf gegen das StrikerPi-Gateway aus (kein SSH)."""
+        url = f"{self.strikerpi_api_url}{path}"
+        headers = {"Accept": "application/json"}
+        data: Optional[bytes] = None
+        method = "GET"
+        if payload is not None:
+            data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            headers["Content-Type"] = "application/json; charset=utf-8"
+            method = "POST"
+        req = Request(url, data=data, headers=headers, method=method)
+        try:
+            with urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8", errors="replace")
+            return json.loads(raw) if raw.strip() else {}
+        except HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            if exc.code == 423:
+                raise PermissionError(f"[PITWALL-GATE BLOCK] {err_body}") from exc
+            raise RuntimeError(f"HTTP {exc.code} von {url}: {err_body}") from exc
+        except URLError as exc:
+            raise ConnectionError(f"StrikerPi Gateway {url} nicht erreichbar: {exc.reason}") from exc
+
     def get_approval_policy(self) -> Dict[str, Any]:
-        """Liest die aktuelle Freigabepolicy (AUTO vs. MANUAL) von General Sim."""
+        """Liest die aktuelle Freigabepolicy primaer per HTTP vom StrikerPi, Fallback SMB."""
+        try:
+            st = self._http_request_json("/api/status", timeout=5.0)
+            if isinstance(st, dict) and isinstance(st.get("policy"), dict):
+                return st["policy"]
+        except Exception:
+            pass
         if self.policy_file.exists():
             try:
                 return json.loads(self.policy_file.read_text(encoding="utf-8"))
@@ -127,10 +171,16 @@ class SimAgentBridge:
         return {"mode": "MANUAL", "description": "Standard Fallback"}
 
     def set_approval_policy(self, mode: str) -> bool:
-        """Setzt die operative Freigabepolicy in pitwall_control_policy.json (approval_policy.json bleibt per Change-Freeze gesperrt)."""
+        """Setzt die operative Freigabepolicy primaer via HTTP-API, Fallback SMB."""
         m = mode.upper().strip()
         if m not in ["AUTO", "DELEGATED", "MANUAL"]:
             m = "MANUAL"
+        try:
+            resp = self._http_request_json("/api/approvals/policy", payload={"mode": m, "updated_by": "SimAgentBridge"}, timeout=6.0)
+            if isinstance(resp, dict) and resp.get("ok"):
+                return True
+        except Exception:
+            pass
         try:
             existing: Dict[str, Any] = {}
             if self.policy_file.exists():
@@ -317,20 +367,25 @@ class SimAgentBridge:
             subsets = defaults.get(target_agent, ["Workspace_Orchestration"])
         return list(dict.fromkeys(subsets))
 
-    def publish_mqtt_task(self, target_agent: str, payload: Dict[str, Any]) -> bool:
-        """Publiziert eine Aufgabe als MQTT-Event direkt an den Broker auf StrikerPi."""
+    def publish_mqtt_task(self, target_agent: str, payload: Dict[str, Any], use_ssh: bool = False) -> bool:
+        """Weckt den Ziel-Worker per HTTP /api/agents/ensure (Standard) oder optional explizit via SSH mosquitto_pub."""
         target = target_agent.lower().lstrip("@")
-        topic = f"agents/{target}/inbox"
-        msg = json.dumps(payload, ensure_ascii=False)
-        # Via SSH-Aufruf auf StrikerPi mosquitto_pub fuer maximale Zuverlaessigkeit ohne externe Python-Deps
+        if use_ssh:
+            topic = f"agents/{target}/inbox"
+            msg = json.dumps(payload, ensure_ascii=False)
+            try:
+                cmd = [
+                    "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=3",
+                    self.strikerpi_host,
+                    f"mosquitto_pub -h 127.0.0.1 -p 1883 -t '{topic}' -m '{msg}'",
+                ]
+                res = subprocess.run(cmd, capture_output=True, timeout=5)
+                return res.returncode == 0
+            except Exception:
+                return False
         try:
-            cmd = [
-                "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=3",
-                self.strikerpi_host,
-                f"mosquitto_pub -h 127.0.0.1 -p 1883 -t '{topic}' -m '{msg}'"
-            ]
-            res = subprocess.run(cmd, capture_output=True, timeout=5)
-            return res.returncode == 0
+            resp = self._http_request_json("/api/agents/ensure", payload={"target": target, "reason": "bridge_wakeup"}, timeout=5.0)
+            return bool(isinstance(resp, dict) and resp.get("ok", True))
         except Exception:
             return False
 
@@ -358,25 +413,56 @@ class SimAgentBridge:
             "logs": agent_dir / "logs",
         }
 
-    def get_agent_status(self, agent_name: str) -> Dict[str, Any]:
-        """Gibt den aktuellen Queue-Status und die Verfügbarkeit eines Agenten zurück."""
-        if agent_name.lower().lstrip("@") == "rick":
+    def get_agent_status(self, agent_name: str, use_ssh: bool = False) -> Dict[str, Any]:
+        """Gibt den aktuellen Status eines Agenten per StrikerPi HTTP-API (Standard) oder optional per SSH zurueck."""
+        ag = agent_name.lower().lstrip("@")
+        norm_ag = "general-sim" if ag == "general" else ag
+        if not use_ssh:
+            try:
+                hl = self._http_request_json(f"/api/leitstand/health?agent={norm_ag}", timeout=6.0)
+                rows = hl.get("agents") if isinstance(hl, dict) else []
+                match = None
+                for r in rows or []:
+                    rid = str(r.get("agent_id") or "").lower()
+                    if rid in {norm_ag, ag}:
+                        match = r
+                        break
+                if match is not None:
+                    st_val = str(match.get("status") or "unknown").lower()
+                    return {
+                        "agent": ag,
+                        "connected": st_val in {"ok", "idle", "active", "ready"},
+                        "status": match.get("status"),
+                        "runtime_core": match.get("runtime_core"),
+                        "active_character_id": match.get("active_character_id"),
+                        "updated_at": match.get("updated_at"),
+                        "queue_count": 0,
+                        "busy": False,
+                        "latest_results": [],
+                        "transport": "http",
+                    }
+            except Exception:
+                pass
+
+        if ag == "rick" and use_ssh:
             try:
                 res = subprocess.run(
                     ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=2", self.strikerpi_host, "cat /opt/rick-agent/status.json"],
-                    capture_output=True, text=True, timeout=4
+                    capture_output=True, text=True, timeout=4,
                 )
-                connected = res.returncode == 0
                 return {
                     "agent": "rick",
-                    "connected": connected,
+                    "connected": res.returncode == 0,
                     "queue_count": 0,
                     "busy": False,
                     "latest_results": [],
-                    "inbox_path": f"{self.strikerpi_host}:/opt/rick-agent/inbox"
+                    "inbox_path": f"{self.strikerpi_host}:/opt/rick-agent/inbox",
+                    "transport": "ssh",
                 }
             except Exception:
-                return {"agent": "rick", "connected": False, "queue_count": 0, "busy": False, "latest_results": [], "inbox_path": f"{self.strikerpi_host}:/opt/rick-agent/inbox"}
+                return {"agent": "rick", "connected": False, "queue_count": 0, "busy": False, "latest_results": [], "transport": "ssh"}
+        if ag == "rick":
+            return {"agent": "rick", "connected": False, "queue_count": 0, "busy": False, "latest_results": [], "transport": "http"}
 
         paths = self.get_agent_paths(agent_name)
         inbox_exists = paths["inbox"].exists()
@@ -394,11 +480,18 @@ class SimAgentBridge:
             "queue_count": queue_count,
             "busy": queue_count > 0,
             "latest_results": latest_results,
-            "inbox_path": str(paths["inbox"])
+            "inbox_path": str(paths["inbox"]),
+            "transport": "smb_fallback",
         }
 
     def get_leitstand_protocol(self, limit: int = 30) -> List[Dict[str, Any]]:
-        """Liest die jüngsten Einträge des General-SIM Leitstand-Protokolls."""
+        """Liest die juengsten Eintraege des General-SIM Leitstand-Protokolls per HTTP (Fallback SMB)."""
+        try:
+            data = self._http_request_json(f"/api/leitstand/protocol?limit={max(1, limit)}&refresh=1", timeout=10.0)
+            if isinstance(data, dict) and isinstance(data.get("entries"), list):
+                return list(data["entries"])[: max(1, limit)]
+        except Exception:
+            pass
         proto_path = self.agents_base_path / "general-SIM" / "logs" / "leitstand_protocol.jsonl"
         if not proto_path.exists():
             return []
@@ -417,7 +510,13 @@ class SimAgentBridge:
         return entries[: max(1, limit)]
 
     def get_missing_tools_report(self) -> Dict[str, Any]:
-        """Liest den aggregierten Missing-Tools- und Kompetenz-Digest aus General SIM."""
+        """Liest den aggregierten Missing-Tools- und Kompetenz-Digest per HTTP (Fallback SMB)."""
+        try:
+            data = self._http_request_json("/api/leitstand/missing-tools", timeout=8.0)
+            if isinstance(data, dict) and "total_gap_events" in data:
+                return data
+        except Exception:
+            pass
         summary_path = self.agents_base_path / "general-SIM" / "logs" / "capability_gaps_summary.json"
         if not summary_path.exists():
             return {"total_gap_events": 0, "unique_missing_tools": 0, "missing_tools": [], "missing_competencies": []}
@@ -427,7 +526,13 @@ class SimAgentBridge:
             return {"total_gap_events": 0, "unique_missing_tools": 0, "missing_tools": [], "missing_competencies": []}
 
     def get_agent_toolboxes(self) -> Dict[str, Any]:
-        """Liest die Werkzeugkoffer (toolbox.json) aller Agenten aus shared/memories/."""
+        """Liest die Werkzeugkoffer (toolbox.json) aller Agenten per HTTP (Fallback SMB)."""
+        try:
+            data = self._http_request_json("/api/leitstand/toolboxes", timeout=8.0)
+            if isinstance(data, dict) and data.get("agents"):
+                return dict(data["agents"])
+        except Exception:
+            pass
         mem_root = self.agents_base_path.parent / "memories"
         rel_map = {
             "general": mem_root / "host" / "general" / "toolbox.json",
@@ -448,11 +553,11 @@ class SimAgentBridge:
 
     def send_agent_task(
         self,
-        target_agent: str,
+        target_agent: str = "general",
         action: str = "ProcessPrompt",
         params: Optional[Dict[str, Any]] = None,
         prompt: str = "",
-        source: str = "git-labor-python",
+        source: str = "General_Cyborg",
         wait_for_result: bool = False,
         timeout_seconds: int = 60,
         cleanup_result: bool = False,
@@ -460,19 +565,156 @@ class SimAgentBridge:
         issued_by: str = "General_Cyborg",
         lock_wait_seconds: int = 30,
         lock_ttl_seconds: int = 120,
+        transport: str = "http_leitstand",
     ) -> Dict[str, Any]:
         """
-        Sendet einen Task als JSON in die Inbox des Zielagenten (mit Hierarchie-, Pitwall-Gate- & XOR-Mutex-Schutz).
-        Prompts werden als reine Textdaten im Feld 'prompt' übertragen (keine Shell-Code-Ausführung).
-        Falls wait_for_result=True, blockiert die Methode und wartet auf result_<taskId>.json in outbox/.
+        Sendet einen Task SSH-frei ueber General Sim (http_leitstand) mit Hierarchie-, Change-Freeze- & Pitwall-Gate-Schutz.
+        Im Default-Transport 'http_leitstand' laufen alle Auftraege (auch ohne @target) zentral ueber StrikerPi /api/general-sim/dispatch -> General Sim.
         """
         target = target_agent.lower().lstrip("@")
+        if target == "cyborg":
+            raise PermissionError("[DISPATCH-BLOCK] @cyborg ist die lokale Leitstelle und kein Remote-Worker.")
         self.validate_no_cross_agent_tampering(action=action, prompt=prompt, params=params)
         self.enforce_hierarchy(issued_by=issued_by, target_agent=target)
         self.enforce_pitwall_gate(target_agent=target, issued_by=issued_by)
+
+        effective_action = "ProcessPrompt" if (prompt and action == "ProcessPrompt") else action
+        effective_prompt = prompt.strip() if prompt.strip() else (
+            f"Aktion {effective_action}: {json.dumps(params, ensure_ascii=False)}" if params else effective_action
+        )
+
+        if transport == "http_leitstand":
+            target_worker = "" if target in {"general", "general-sim"} else target
+            wait_sec = min(12.0, max(1.0, float(timeout_seconds))) if wait_for_result else 2.0
+            payload = {
+                "prompt": effective_prompt,
+                "target_worker": target_worker,
+                "action": effective_action,
+                "parameters": params or {},
+                "sender": source,
+                "issued_by": issued_by,
+                "execution_context": execution_context,
+                "wait_seconds": wait_sec,
+                "timeout_seconds": timeout_seconds,
+            }
+            resp = self._http_request_json("/api/general-sim/dispatch", payload=payload, timeout=max(20.0, wait_sec + 12.0))
+            if isinstance(resp, dict):
+                resp.setdefault("transport", "http_leitstand")
+            if (not wait_for_result) or (isinstance(resp, dict) and resp.get("completed")):
+                return resp
+
+            tid = str((resp or {}).get("task_id") or "").strip()
+            if not tid:
+                return resp
+            deadline = time.monotonic() + max(1, int(timeout_seconds))
+            last_poll = resp
+            while time.monotonic() < deadline:
+                time.sleep(0.75)
+                try:
+                    polled = self._http_request_json(f"/api/general-sim/dispatch/{tid}", timeout=10.0)
+                    if isinstance(polled, dict):
+                        last_poll = polled
+                        last_poll.setdefault("transport", "http_leitstand")
+                        if polled.get("completed"):
+                            return last_poll
+                except Exception:
+                    pass
+            return {
+                "ok": False,
+                "completed": False,
+                "status": "Timeout",
+                "task_id": tid,
+                "target": (last_poll or {}).get("target", "general-sim"),
+                "target_worker": target_worker,
+                "transport": "http_leitstand",
+                "error": f"Keine Rueckmeldung nach {timeout_seconds}s von General Sim fuer {tid}",
+            }
+
+        if transport not in {"http_leitstand", "ssh_direct", "direct_legacy"}:
+            raise ValueError(f"Unbekannter Transport: {transport}")
+
+        # Optionaler direkter SSH-/SMB-Pfad (nur explizit angefordert via transport='ssh_direct' oder 'direct_legacy')
+        if target == "rick":
+            import tempfile
+            now = datetime.now(timezone.utc)
+            task_id = f"task_{now.strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
+            rick_payload = {
+                "task_id": task_id,
+                "target": "rick",
+                "target_agent": "rick",
+                "sender": source,
+                "source": source,
+                "issued_by": issued_by,
+                "approved_by": issued_by,
+                "execution_context": execution_context,
+                "priority": 2,
+                "origin": "ssh_cyborg",
+                "action": "note" if prompt else effective_action,
+                "prompt": prompt,
+                "parameters": params or {},
+                "created_at": now.isoformat(),
+            }
+            lock_id = self.acquire_execution_mutex(
+                execution_context=execution_context,
+                issued_by=issued_by,
+                target_agent=target,
+                wait_seconds=lock_wait_seconds,
+                ttl_seconds=lock_ttl_seconds,
+            )
+            try:
+                self.publish_mqtt_task(target, {"task_id": task_id, "target": "rick", "action": rick_payload["action"]}, use_ssh=True)
+                with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
+                    tf.write(json.dumps(rick_payload, indent=2, ensure_ascii=False))
+                    tmp_path = Path(tf.name)
+                try:
+                    scp_res = subprocess.run(
+                        ["scp", "-q", str(tmp_path), f"{self.strikerpi_host}:/opt/rick-agent/inbox/{task_id}.json"],
+                        capture_output=True, text=True, timeout=10,
+                    )
+                finally:
+                    tmp_path.unlink(missing_ok=True)
+                if scp_res.returncode != 0:
+                    return {
+                        "task_id": task_id,
+                        "target_agent": "rick",
+                        "action": rick_payload["action"],
+                        "status": "Failed",
+                        "transport": transport,
+                        "error": scp_res.stderr.strip() or f"SCP exit {scp_res.returncode}",
+                    }
+                response = {
+                    "task_id": task_id,
+                    "target_agent": "rick",
+                    "action": rick_payload["action"],
+                    "status": "Submitted",
+                    "transport": transport,
+                    "task_file": f"{self.strikerpi_host}:/opt/rick-agent/inbox/{task_id}.json",
+                }
+                if not wait_for_result:
+                    return response
+                start_time = time.time()
+                while time.time() - start_time < timeout_seconds:
+                    chk = subprocess.run(
+                        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=3", self.strikerpi_host, f"cat /opt/rick-agent/outbox/result_{task_id}.json 2>/dev/null"],
+                        capture_output=True, text=True, timeout=6,
+                    )
+                    if chk.returncode == 0 and chk.stdout.strip():
+                        try:
+                            parsed = json.loads(chk.stdout)
+                            if isinstance(parsed, dict):
+                                parsed.setdefault("transport", transport)
+                            return parsed
+                        except json.JSONDecodeError:
+                            pass
+                    time.sleep(1.0)
+                response["status"] = "Timeout"
+                response["error"] = f"Keine Rueckmeldung nach {timeout_seconds}s auf {self.strikerpi_host}"
+                return response
+            finally:
+                self.release_execution_mutex(lock_id)
+
         now = datetime.now(timezone.utc)
         task_id = f"task_{now.strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
-        effective_action = ("note" if target == "rick" else "ProcessPrompt") if prompt else action
         ctx_subset = self.infer_context_subset(target, effective_action, prompt)
         mem_scope = "memories/sandbox" if target == "dark" else f"memories/host/{target}"
         task_payload = {
@@ -485,14 +727,14 @@ class SimAgentBridge:
             "approved_by": issued_by,
             "execution_context": execution_context,
             "priority": 2,
-            "origin": "ssh_cyborg",
+            "origin": "direct_legacy",
             "hop_count": 0,
             "action": effective_action,
             "prompt": prompt,
             "context_subset": ctx_subset,
             "memory_scope": mem_scope,
             "parameters": params or {},
-            "created_at": now.isoformat()
+            "created_at": now.isoformat(),
         }
 
         lock_id = self.acquire_execution_mutex(
@@ -503,62 +745,6 @@ class SimAgentBridge:
             ttl_seconds=lock_ttl_seconds,
         )
         try:
-            # Parallel als Echtzeit-Wakeup an Mosquitto MQTT (:1883) publizieren
-            self.publish_mqtt_task(target, {
-                "task_id": task_id,
-                "target": target,
-                "action": effective_action,
-                "execution_context": execution_context,
-                "context_subset": ctx_subset,
-                "timestamp": now.isoformat(),
-            })
-
-            if target == "rick":
-                import tempfile
-                payload_str = json.dumps(task_payload, indent=2, ensure_ascii=False)
-                with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
-                    tf.write(payload_str)
-                    tmp_path = Path(tf.name)
-                try:
-                    scp_res = subprocess.run(
-                        ["scp", "-q", str(tmp_path), f"{self.strikerpi_host}:/opt/rick-agent/inbox/{task_id}.json"],
-                        capture_output=True, text=True, timeout=10
-                    )
-                finally:
-                    tmp_path.unlink(missing_ok=True)
-                if scp_res.returncode != 0:
-                    return {
-                        "task_id": task_id,
-                        "target_agent": "rick",
-                        "action": effective_action,
-                        "status": "Failed",
-                        "error": scp_res.stderr.strip() or f"SCP exit {scp_res.returncode}",
-                    }
-                response = {
-                    "task_id": task_id,
-                    "target_agent": "rick",
-                    "action": effective_action,
-                    "status": "Submitted",
-                    "task_file": f"{self.strikerpi_host}:/opt/rick-agent/inbox/{task_id}.json",
-                }
-                if not wait_for_result:
-                    return response
-                start_time = time.time()
-                while time.time() - start_time < timeout_seconds:
-                    chk = subprocess.run(
-                        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=3", self.strikerpi_host, f"cat /opt/rick-agent/outbox/result_{task_id}.json 2>/dev/null"],
-                        capture_output=True, text=True, timeout=6
-                    )
-                    if chk.returncode == 0 and chk.stdout.strip():
-                        try:
-                            return json.loads(chk.stdout)
-                        except json.JSONDecodeError:
-                            pass
-                    time.sleep(1.0)
-                response["status"] = "Timeout"
-                response["error"] = f"Keine Rückmeldung nach {timeout_seconds}s auf {self.strikerpi_host}"
-                return response
-
             paths = self.get_agent_paths(target)
             paths["inbox"].mkdir(parents=True, exist_ok=True)
             paths["outbox"].mkdir(parents=True, exist_ok=True)
@@ -566,39 +752,34 @@ class SimAgentBridge:
             task_file = paths["inbox"] / f"{task_id}.json"
             task_file.write_text(json.dumps(task_payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
-            response = {
+            response: Dict[str, Any] = {
                 "task_id": task_id,
                 "target_agent": target,
                 "action": effective_action,
                 "status": "Submitted",
-                "task_file": str(task_file)
+                "task_file": str(task_file),
+                "transport": "direct_legacy",
             }
-
             if not wait_for_result:
                 return response
 
-            # Warten auf Rückmeldung in outbox
             result_file = paths["outbox"] / f"result_{task_id}.json"
             log_file = paths["logs"] / f"task_{task_id}.log"
             start_time = time.time()
-
             while time.time() - start_time < timeout_seconds:
                 if result_file.exists():
                     try:
                         content = json.loads(result_file.read_text(encoding="utf-8", errors="ignore"))
                         content["log_file"] = str(log_file) if log_file.exists() else None
                         if cleanup_result:
-                            try:
-                                result_file.unlink()
-                            except Exception:
-                                pass
+                            result_file.unlink(missing_ok=True)
                         return content
                     except json.JSONDecodeError:
-                        pass  # Datei evtl. noch im Schreibvorgang
+                        pass
                 time.sleep(1.0)
 
             response["status"] = "Timeout"
-            response["error"] = f"Keine Rückmeldung nach {timeout_seconds}s in {result_file}"
+            response["error"] = f"Keine Rueckmeldung nach {timeout_seconds}s in {result_file}"
             return response
         finally:
             self.release_execution_mutex(lock_id)

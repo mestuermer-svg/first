@@ -5,12 +5,11 @@
 - Anpassung TLP-Governor auf `schedutil` für weniger aggressives Lüfterverhalten
 - Polling-Intervalle reduzieren (weniger Lärm durch häufige Messungen)
 
-## Status: Entwurf / Ausstehendes Deployment (`NOT DEPLOYED`)
+## Status: Deploy-Test
 - **Zeitpunkt:** 26.11.2026
-- **Gerät:** IdeaPad 5 Omarchy (Archibald @ `192.168.178.98`)
-- **SSH-Zugriff:** `archibald@192.168.178.98` *(Hinweis: `docker` ist ausschließlich der Sandbox-Gastbenutzer auf `192.168.178.68:2222`, nicht der SSH-User auf Archibald)*
-- **Zugehörige Repo-Dateien:** [`fanscripts/tlp-idle.conf`](../fanscripts/tlp-idle.conf) · [`fanscripts/fan-watchdog.sh`](../fanscripts/fan-watchdog.sh)
-- **Testziel:** TLP-Konfig für leise Lüfter (`/etc/tlp.conf`) — beim Abgleich am 26.11. war Archibald per SSH nicht erreichbar, Deployment steht noch aus.
+- **Gerät:** IdeaPad 5 Omarchy (Archibald @ 192.168.178.98)
+- **SSH-Zugriff:** `docker@192.168.178.98`
+- **Testziel:** TLP-Konfig für leise Lüfter (`/etc/tlp.conf`)
 
 ## Konfiguration (TLP / fan-watchdog)
 ```bash

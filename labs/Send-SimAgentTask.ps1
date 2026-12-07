@@ -1,25 +1,25 @@
 ﻿<#
 .SYNOPSIS
-    Send-SimAgentTask.ps1 - Sendet Aufgaben aus Git-Labor an die SimRacer-Agenten-Terminals.
+    Send-SimAgentTask.ps1 - Sendet Aufgaben von General Cyborg ueber General Sim (HTTP Leitstand) an den Agenten-Verbund.
 .DESCRIPTION
-    Schreibt strukturierte Task-JSONs in die Inbox des Ziel-Agenten auf dem SimRacer (192.168.178.68).
-    Unterstützt synchrones Warten auf die Rückmeldung (outbox/result_<id>.json) sowie Statusabfragen.
+    Routet Auftraege standardmaessig SSH-frei per HTTP-REST (StrikerPi Gateway -> General Sim -> @light/@rig/@dark/@sarah/@rick),
+    sodass jede Delegation und 2-Stufen-QA sauber in leitstand_protocol.jsonl & leitstand.db protokolliert wird.
 .EXAMPLE
     .\Send-SimAgentTask.ps1 -QueryStatus
 .EXAMPLE
-    .\Send-SimAgentTask.ps1 -TargetAgent dark -Action ValidateSetups -Wait
+    .\Send-SimAgentTask.ps1 -TargetAgent light -Prompt "status" -Wait
 .EXAMPLE
-    .\Send-SimAgentTask.ps1 -TargetAgent light -Action ApplyPreset -Params @{ preset = "vr_focusvision" } -Wait
+    .\Send-SimAgentTask.ps1 -Prompt "Pruefe VR Frametime auf dem Rig" -Wait
 #>
 
 [CmdletBinding()]
 param(
     [Parameter(Position = 0)]
-    [ValidateSet("general", "light", "rig", "dark", "sarah", "rick")]
-    [string]$TargetAgent = "dark",
+    [ValidateSet("general", "general-sim", "light", "rig", "dark", "sarah", "rick")]
+    [string]$TargetAgent = "general",
 
     [Parameter(Position = 1)]
-    [string]$Action = "ValidateSetups",
+    [string]$Action = "ProcessPrompt",
 
     [Parameter()]
     [string]$Prompt = "",
@@ -43,7 +43,14 @@ param(
     [string]$ArchibaldHost = "archibald",
 
     [Parameter()]
-    [ValidateSet("AUTO", "MANUAL", "")]
+    [ValidateSet("HttpLeitstand", "SshDirect", "DirectLegacy")]
+    [string]$Transport = "HttpLeitstand",
+
+    [Parameter()]
+    [string]$StrikerPiApiUrl = "http://192.168.178.86:8080",
+
+    [Parameter()]
+    [ValidateSet("AUTO", "DELEGATED", "MANUAL", "")]
     [string]$SetApprovalMode = "",
 
     [Parameter()]
@@ -67,12 +74,33 @@ param(
     [switch]$QueryLeitstand
 )
 
+$StrikerPiApiUrl = $StrikerPiApiUrl.TrimEnd('/')
 $AgentsRoot = "\\$SimRacerHost\ac-sandbox\shared\agents"
 $PolicyFile = Join-Path $AgentsRoot "general-SIM\pitwall_control_policy.json"
 $MutexLockFile = Join-Path $AgentsRoot "general-SIM\execution_mutex.lock"
 $MutexMetaFile = Join-Path $AgentsRoot "general-SIM\execution_mutex.json"
 
+function Invoke-StrikerPiGet {
+    param([string]$Path, [int]$TimeoutSec = 8)
+    $uri = "$StrikerPiApiUrl$Path"
+    return (Invoke-RestMethod -Uri $uri -Method Get -TimeoutSec $TimeoutSec -ErrorAction Stop)
+}
+
+function Invoke-StrikerPiPost {
+    param([string]$Path, $Payload, [int]$TimeoutSec = 20)
+    $uri = "$StrikerPiApiUrl$Path"
+    $jsonBody = if ($Payload -is [string]) { $Payload } else { ($Payload | ConvertTo-Json -Depth 8 -Compress) }
+    $bytes = [System.Text.Encoding]::UTF8.GetBytes($jsonBody)
+    return (Invoke-RestMethod -Uri $uri -Method Post -ContentType "application/json; charset=utf-8" -Body $bytes -TimeoutSec $TimeoutSec -ErrorAction Stop)
+}
+
 function Get-PitwallPolicyState {
+    if ($Transport -eq "HttpLeitstand") {
+        try {
+            $st = Invoke-StrikerPiGet -Path "/api/status" -TimeoutSec 5
+            if ($st -and $st.policy) { return $st.policy }
+        } catch {}
+    }
     if (-not (Test-Path $PolicyFile)) {
         return $null
     }
@@ -222,6 +250,15 @@ if ($combinedPayloadCheck -match $ChangeFreezeRegex) {
 
 if ($SetApprovalMode -ne "") {
     $mode = $SetApprovalMode.ToUpper()
+    if ($Transport -eq "HttpLeitstand") {
+        try {
+            $resp = Invoke-StrikerPiPost -Path "/api/approvals/policy" -Payload @{ mode = $mode; updated_by = "Send-SimAgentTask" } -TimeoutSec 6
+            Write-Host "`n[+] Freigabemodus via Pitwall HTTP auf '$mode' gesetzt! ($StrikerPiApiUrl)`n" -ForegroundColor Green
+            return
+        } catch {
+            Write-Warning "HTTP Policy-Update fehlgeschlagen ($StrikerPiApiUrl): $($_.Exception.Message)"
+        }
+    }
     if (Test-Path $PolicyFile) {
         try {
             $pol = Get-Content -Path $PolicyFile -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -239,14 +276,47 @@ if ($SetApprovalMode -ne "") {
     return
 }
 
-# Status-Abfrage aller Agenten
+# Status-Abfrage aller Agenten (SSH-frei via StrikerPi HTTP API)
 if ($QueryStatus) {
+    if ($Transport -eq "HttpLeitstand") {
+        try {
+            $statusResp = Invoke-StrikerPiGet -Path "/api/status" -TimeoutSec 8
+            $healthResp = Invoke-StrikerPiGet -Path "/api/leitstand/health" -TimeoutSec 8
+            $dbStats = $null
+            try { $dbStats = Invoke-StrikerPiGet -Path "/api/leitstand/db/stats" -TimeoutSec 5 } catch {}
+
+            $polObj = $statusResp.policy
+            $curPolicy = if ($polObj -and $polObj.mode) { "$($polObj.mode)".ToUpper() } else { "MANUAL" }
+            $globalPaused = ($polObj -and $polObj.agents_paused -eq $true)
+            $llmMode = if ($polObj -and $polObj.llm_backend) { "$($polObj.llm_backend)" } elseif ($healthResp -and $healthResp.llm_backend) { "$($healthResp.llm_backend)" } else { "ollama" }
+            Write-Host "`n=== Verbund-Status via Pitwall HTTP Gateway ($StrikerPiApiUrl) ===" -ForegroundColor Cyan
+            Write-Host "  General Sim Freigabe-Gate: [$curPolicy]" -ForegroundColor $(if ($curPolicy -in @("AUTO", "DELEGATED")) { "Green" } else { "Yellow" })
+            Write-Host "  Pitwall Global-Gate:       [$(if ($globalPaused) { 'PAUSIERT' } else { 'FREIGEGEBEN' })]" -ForegroundColor $(if ($globalPaused) { "Red" } else { "Green" })
+            Write-Host "  LLM Backend / Routing:     $llmMode | MQTT=$(if ($statusResp.mqtt_connected) { 'online' } else { 'offline' })" -ForegroundColor Gray
+            if ($dbStats -and $dbStats.counts) {
+                Write-Host "  Leitstand-DB:              log_entries=$($dbStats.counts.log_entries) | open_gaps=$($dbStats.counts.capability_gaps) | schema_v=$($dbStats.schema_version)" -ForegroundColor Gray
+            }
+            Write-Host ""
+            foreach ($agRow in @($healthResp.agents)) {
+                $aid = "$($agRow.agent_id)".ToUpper()
+                $st = "$($agRow.status)"
+                $upd = if ($agRow.last_seen_utc) { [string]$agRow.last_seen_utc } else { [string]$agRow.updated_at }
+                $col = if ($st -eq "ok") { "Green" } elseif ($st -eq "idle") { "Cyan" } else { "Yellow" }
+                Write-Host ("  {0,-12} -> status={1,-7} | runtime={2,-18} | char={3,-24} | updated={4}" -f $aid, $st, $agRow.runtime_core, $agRow.active_character_id, $upd) -ForegroundColor $col
+            }
+            Write-Host ""
+            return
+        } catch {
+            Write-Error "[HTTP-STATUS FEHLER] StrikerPi API ($StrikerPiApiUrl) nicht erreichbar (kein SSH-Fallback im HttpLeitstand-Modus): $($_.Exception.Message)"
+            return
+        }
+    }
     $polObj = Get-PitwallPolicyState
     $curPolicy = if ($polObj -and $polObj.mode) { $polObj.mode.ToUpper() } else { "MANUAL (Standard)" }
     $globalPaused = ($polObj -and $polObj.agents_paused -eq $true)
     $mutexState = Get-ExecutionMutexStatus
 
-    Write-Host "`n=== SimRacer & Verbund Agenten-Terminals Status ===" -ForegroundColor Cyan
+    Write-Host "`n=== SimRacer & Verbund Agenten-Terminals Status (DirectLegacy) ===" -ForegroundColor Cyan
     $pColor = if ($curPolicy -eq "AUTO" -or $curPolicy -eq "DELEGATED") { "Green" } else { "Yellow" }
     Write-Host "  General Sim Freigabe-Gate: [$curPolicy] (Umschalten mit -SetApprovalMode AUTO/MANUAL)" -ForegroundColor $pColor
     $gateText = if ($globalPaused) { "PAUSIERT (Alle Ausfuehrungen ueber Pitwall gesperrt)" } else { "FREIGEGEBEN (Queues arbeiten FIFO)" }
@@ -271,21 +341,38 @@ if ($QueryStatus) {
         $color = if (-not $connected) { "DarkGray" } elseif ($pitState -ne "active") { "Red" } elseif ($queueCount -gt 0) { "Yellow" } else { "Green" }
         Write-Host ("  {0,-9} -> {1,-22} (Inbox: {2})" -f $ag.ToUpper(), $statusStr, $inbox) -ForegroundColor $color
     }
-    $rickState = if ($polObj -and $polObj.agent_states -and $polObj.agent_states.rick) { $polObj.agent_states.rick } else { "active" }
-    $rickCheck = ssh -o BatchMode=yes -o ConnectTimeout=3 $StrikerPiHost "systemctl is-active rick-agent.service 2>/dev/null; ls -1 /opt/rick-agent/inbox/*.json 2>/dev/null | wc -l" 2>$null
-    if ($rickCheck) {
-        $rLines = @($rickCheck -split "`r?`n")
-        $rState = if ($rLines[0] -eq "active") { "ONLINE" } else { $rLines[0] }
-        $rQueue = if ($rLines.Count -gt 1) { [int]$rLines[1] } else { 0 }
-        Write-Host ("  {0,-9} -> [{1}: Q={2} | {3}]  (SSH: {4}:/opt/rick-agent/inbox)" -f "RICK", $rState, $rQueue, $rickState, $StrikerPiHost) -ForegroundColor $(if ($rickState -ne "active") { "Red" } else { "Green" })
-    } else {
-        Write-Host ("  {0,-9} -> [OFFLINE | {1}]      (SSH: {2}:/opt/rick-agent/inbox)" -f "RICK", $rickState, $StrikerPiHost) -ForegroundColor DarkGray
-    }
     Write-Host ""
     return
 }
 
 if ($QueryLeitstand) {
+    if ($Transport -eq "HttpLeitstand") {
+        try {
+            $proto = Invoke-StrikerPiGet -Path "/api/leitstand/protocol?limit=15&refresh=1" -TimeoutSec 12
+            $gaps = $null
+            try { $gaps = Invoke-StrikerPiGet -Path "/api/leitstand/missing-tools" -TimeoutSec 8 } catch {}
+            Write-Host "`n=== General SIM Leitstand-Protokoll via HTTP ($StrikerPiApiUrl) ===" -ForegroundColor Cyan
+            foreach ($obj in @($proto.entries | Select-Object -First 15)) {
+                $col = switch ($obj.final_status) {
+                    "VerifiedSuccess"    { "Green" }
+                    "Executed"           { "Cyan" }
+                    "MissingCapability"  { "Yellow" }
+                    "Unsupported"        { "Yellow" }
+                    default              { "Red" }
+                }
+                $tsShort = if ($obj.timestamp) { ([string]$obj.timestamp).Substring(0, [Math]::Min(19, ([string]$obj.timestamp).Length)) } else { "-" }
+                $chainStr = if ($obj.chain) { ($obj.chain -join "->") } else { "$($obj.agent)" }
+                Write-Host ("  [{0}] {1,-26} | {2,-26} | {3,-16} | {4}" -f $tsShort, $obj.task_id, $chainStr, $obj.final_status, $obj.summary) -ForegroundColor $col
+            }
+            if ($gaps) {
+                Write-Host "`n  Fehlende Werkzeuge: $($gaps.unique_missing_tools) | Fehlende Kompetenzen: $($gaps.unique_missing_competencies) | Gap-Events: $($gaps.total_gap_events)" -ForegroundColor Yellow
+            }
+            Write-Host ""
+            return
+        } catch {
+            Write-Warning "HTTP Leitstand-Abfrage fehlgeschlagen, versuche lokalen Fallback: $($_.Exception.Message)"
+        }
+    }
     $protoFile = Join-Path $AgentsRoot "general-SIM\logs\leitstand_protocol.jsonl"
     $gapsFile = Join-Path $AgentsRoot "general-SIM\logs\capability_gaps_summary.json"
     Write-Host "`n=== General SIM Leitstand-Protokoll & Missing-Tools-Digest ===" -ForegroundColor Cyan
@@ -324,7 +411,7 @@ if ($QueryLeitstand) {
 $TargetAgent = $TargetAgent.ToLower()
 
 # --- 1. HIERARCHIE-GATE ---
-if ($IssuedBy -eq "Light" -and $TargetAgent -in @("general", "light")) {
+if ($IssuedBy -eq "Light" -and $TargetAgent -in @("general", "general-sim", "light")) {
     Write-Host "`n[HIERARCHIE-BLOCK] '$IssuedBy' darf nur untergeordnete Worker (dark, rig, sarah, rick) ansteuern, nicht '@$TargetAgent'.`n" -ForegroundColor Red
     exit 3
 }
@@ -336,8 +423,9 @@ if ($policy) {
         Write-Host "`n[PITWALL-GATE BLOCK] Globale Pitwall-Freigabe ist PAUSIERT (agents_paused=true). Task abgelehnt.`n" -ForegroundColor Red
         exit 3
     }
-    if ($policy.agent_states -and $policy.agent_states.$TargetAgent) {
-        $agPolicyState = "$($policy.agent_states.$TargetAgent)".ToLower()
+    $chkAg = if ($TargetAgent -eq "general-sim") { "general" } else { $TargetAgent }
+    if ($policy.agent_states -and $policy.agent_states.$chkAg) {
+        $agPolicyState = "$($policy.agent_states.$chkAg)".ToLower()
         if ($agPolicyState -in @("paused", "disabled")) {
             Write-Host "`n[PITWALL-GATE BLOCK] Agent '@$TargetAgent' ist auf der Pitwall auf '$agPolicyState' gesetzt.`n" -ForegroundColor Red
             exit 3
@@ -349,7 +437,100 @@ if ($policy) {
     }
 }
 
-# --- 3. STRIKTE XOR-MUTEX-VERRIEGELUNG ---
+# --- 2b. STANDARD-TRANSPORT: SSH-FREI UEBER GENERAL SIM HTTP GATEWAY ---
+if ($Transport -eq "HttpLeitstand") {
+    $targetWorker = if ($TargetAgent -in @("general", "general-sim")) { "" } else { $TargetAgent }
+    $effectiveAction = if ($Prompt -ne "" -and (-not $PSBoundParameters.ContainsKey("Action") -or $Action -eq "ProcessPrompt")) { "ProcessPrompt" } else { $Action }
+    $effectivePrompt = if ($Prompt -ne "") {
+        $Prompt
+    } elseif ($Params -and $Params.Count -gt 0) {
+        "Aktion ${effectiveAction}: $($Params | ConvertTo-Json -Depth 4 -Compress)"
+    } else {
+        $effectiveAction
+    }
+    $waitWindowSec = if ($Wait) { [Math]::Min(12.0, [Math]::Max(1.0, [double]$TimeoutSeconds)) } else { 2.0 }
+    $dispatchBody = [ordered]@{
+        prompt            = $effectivePrompt
+        target_worker     = $targetWorker
+        action            = $effectiveAction
+        parameters        = $Params
+        sender            = "General_Cyborg"
+        issued_by         = $IssuedBy
+        execution_context = $WorkspaceContext
+        wait_seconds      = $waitWindowSec
+        timeout_seconds   = $TimeoutSeconds
+    }
+    try {
+        $resp = Invoke-StrikerPiPost -Path "/api/general-sim/dispatch" -Payload $dispatchBody -TimeoutSec ([Math]::Max(20, [int]$waitWindowSec + 12))
+    } catch {
+        $statusCode = 0
+        try { $statusCode = [int]$_.Exception.Response.StatusCode } catch {}
+        if ($statusCode -eq 423) {
+            Write-Host "`n[PITWALL-GATE BLOCK] $($_.Exception.Message)`n" -ForegroundColor Red
+            exit 3
+        }
+        Write-Error "[HTTP-DISPATCH FEHLER] Konnte General Sim Gateway ($StrikerPiApiUrl/api/general-sim/dispatch) nicht ansprechen: $($_.Exception.Message)"
+        return
+    }
+    $tid = [string]$resp.task_id
+    $routeLabel = if ($targetWorker) { "General_SIM -> @$targetWorker" } else { "General_SIM (Auto-Routing)" }
+    Write-Host "`n[+] Task via HTTP an General Sim uebermittelt: $tid ($routeLabel) [Kontext: $WorkspaceContext | Issuer: $IssuedBy]" -ForegroundColor Green
+
+    if (-not $Wait) {
+        if ($resp.completed) {
+            Write-Host "    Status: $($resp.status) | Ausgabe:`n$($resp.output)" -ForegroundColor Cyan
+        } else {
+            Write-Host "[i] Asynchron eingereiht (GET $StrikerPiApiUrl/api/general-sim/dispatch/$tid).`n" -ForegroundColor DarkCyan
+        }
+        return
+    }
+
+    $finalResp = $resp
+    if (-not $finalResp.completed -and $tid) {
+        Write-Host "[*] Warte via HTTP Polling auf Rueckmeldung von General Sim (Timeout: ${TimeoutSeconds}s)..." -ForegroundColor Yellow
+        $sw = [System.Diagnostics.Stopwatch]::StartNew()
+        while ($sw.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
+            Start-Sleep -Milliseconds 750
+            try {
+                $poll = Invoke-StrikerPiGet -Path "/api/general-sim/dispatch/$tid" -TimeoutSec 10
+                if ($poll -and $poll.completed) {
+                    $finalResp = $poll
+                    break
+                }
+            } catch {}
+        }
+    }
+
+    if (-not $finalResp.completed) {
+        Write-Warning "[-] Timeout nach ${TimeoutSeconds}s fuer Task $tid (State: $($finalResp.state))."
+        return
+    }
+
+    $resStatus = if ($finalResp.status) { [string]$finalResp.status } else { "Success" }
+    $stColor = switch -Regex ($resStatus) {
+        "(?i)^(VerifiedSuccess|Success|Ok)$" { "Green" }
+        "(?i)Executed" { "Cyan" }
+        "(?i)MissingCapability|Unsupported|Ignored|Pending" { "Yellow" }
+        default { "Red" }
+    }
+    Write-Host "`n========================= RUECKMELDUNG ERHALTEN =========================" -ForegroundColor Cyan
+    Write-Host "Task-ID:      $($finalResp.task_id)" -ForegroundColor White
+    if ($finalResp.sub_task_id) { Write-Host "Sub-Task-ID:  $($finalResp.sub_task_id)" -ForegroundColor Gray }
+    if ($finalResp.chain) { Write-Host "Kette:        $($finalResp.chain -join ' -> ')" -ForegroundColor Gray }
+    if ($finalResp.delegated_to) { Write-Host "Delegiert an: @$($finalResp.delegated_to)" -ForegroundColor White }
+    Write-Host "Status:       $resStatus" -ForegroundColor $stColor
+    Write-Host "Leitstand:    leitstand_confirmed=$($finalResp.leitstand_confirmed)" -ForegroundColor $(if ($finalResp.leitstand_confirmed) { "Green" } else { "Yellow" })
+    if ($finalResp.error_code -and $finalResp.error_code -ne "NONE") { Write-Host "Fehlercode:   $($finalResp.error_code)" -ForegroundColor Yellow }
+    if ($finalResp.tool_used) { Write-Host "Werkzeug:     $($finalResp.tool_used)" -ForegroundColor Gray }
+    if ($finalResp.executed_handler) { Write-Host "Handler:      $($finalResp.executed_handler)" -ForegroundColor Gray }
+    Write-Host "Hardware:     $($finalResp.hardware_node)" -ForegroundColor DarkGray
+    Write-Host "------------------------------------------------------------------------" -ForegroundColor DarkGray
+    Write-Host "Ausgabe:`n$($finalResp.output)" -ForegroundColor White
+    Write-Host "========================================================================`n" -ForegroundColor Cyan
+    return
+}
+
+# --- 3. DIRECTLEGACY: STRIKTE XOR-MUTEX-VERRIEGELUNG ---
 $activeLockId = Enter-ExecutionMutex -Context $WorkspaceContext -Issuer $IssuedBy -Target $TargetAgent -WaitSec $LockWaitSeconds -TtlSec $LockTtlSeconds
 try {
 

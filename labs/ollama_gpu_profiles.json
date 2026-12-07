@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-26T01:42:00+01:00",
+  "updated_at": "2026-12-04T13:00:00+01:00",
   "nodes": {
     "simracer": {
       "label": "SimRacer RTX 5070 Ti (16 GB)",
@@ -21,6 +21,9 @@
           "measured_nvidia_vram_mib": 10806,
           "gpu_pct": 100.0,
           "supports_tools": true,
+          "max_tools": 20,
+          "thinking": null,
+          "priming_tier": "medium_9b",
           "role": "Primär-Agent (@light/@rig/@dark) & VS Code General"
         },
         "gemma4:12b": {
@@ -53,20 +56,28 @@
       "vram_total_mib": 8151,
       "urls": ["http://192.168.178.172:11434", "http://192.168.178.145:11434"],
       "local_url": "http://127.0.0.1:11434",
-      "default_num_ctx": 32768,
+      "default_num_ctx": 65536,
       "keep_alive": "10m",
+      "max_tools": 12,
+      "recommended_tool_budget": "8-12",
+      "runtime_num_ctx_cap": 65536,
+      "vscode_max_prompt_tokens": 65536,
+      "priming_tier": "compact_4b",
       "model_priority": ["qwen3.5:4b", "gemma4:e4b"],
       "models": {
         "qwen3.5:4b": {
-          "recommended_num_ctx": 32768,
+          "recommended_num_ctx": 65536,
           "native_max_ctx": 262144,
           "allowed_ctx_options": [4096, 8192, 16384, 32768, 65536],
-          "measured_size_gb": 3.47,
-          "measured_vram_gb": 3.47,
-          "measured_nvidia_vram_mib": 4775,
+          "measured_size_gb": 4.5,
+          "measured_vram_gb": 4.5,
+          "measured_nvidia_vram_mib": 5479,
           "gpu_pct": 100.0,
           "supports_tools": true,
-          "role": "Primärer 5070-Ti-Fallback für Agenten (64K bei 5479 MiB möglich)"
+          "max_tools": 12,
+          "thinking": false,
+          "priming_tier": "compact_4b",
+          "role": "Primärer 5070-Ti-Fallback & VS Code 4B (64K 100% GPU, 0 VS-Code-Warnung)"
         },
         "gemma4:e4b": {
           "recommended_num_ctx": 32768,
