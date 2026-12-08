@@ -1,13 +1,13 @@
 > **Thema:** Zentrales Handbuch & Inhaltsverzeichnis der Wissensdatenbank (`Doku/`) im Test- und Lern-Workspace `git-labor`
 > **Autor:** Michael Stürmer
-> **Datum:** 06.12.2026
+> **Datum:** 08.12.2026
 
 # Wissensdatenbank & Lern-Handbuch (`git-labor/Doku`)
 
-Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- und Lern-Workspaces**. Sie dient als allumfassende Hauptdokumentation über **8 klar getrennte Fachrubriken** inklusive praxisnaher Modding-, VR- &amp; Heimnetz-/VPN-Dokumentation und integriert bereichsspezifisch ausgegliederte Workspace-Dokumentationen (wie das SimRacing- & Sandbox-Teilband in [`assetto-corsa-content/docs/`](../../assetto-corsa-content/docs/README.md)) als nahtlos verknüpfte Teilbände. Alle Module folgen den Vorgaben aus `agent_ruler.md` und `Agent-guidline.md` (beim Öffnen mit ausgeklappter **Doku-Navigation** und **Kernkonzepten**, eingeklappten und um **2 Tabulatorsprünge** eingerückten Subklappbereichen sowie zentraler farbiger Gestaltung über [`.vscode/doku-minimap.css`](../.vscode/doku-minimap.css)).
+Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- und Lern-Workspaces**. Sie dient als allumfassende Hauptdokumentation über **9 klar getrennte Fachrubriken** inklusive praxisnaher Modding-, VR-, Heimnetz-/VPN- &amp; Troubleshooting-Dokumentation und integriert bereichsspezifisch ausgegliederte Workspace-Dokumentationen (wie das SimRacing- & Sandbox-Teilband in [`assetto-corsa-content/docs/`](../../assetto-corsa-content/docs/README.md)) als nahtlos verknüpfte Teilbände. Alle Module folgen den Vorgaben aus `agent_ruler.md` und `Agent-guidline.md` (beim Öffnen mit ausgeklappter **Doku-Navigation** und **Kernkonzepten**, eingeklappten und um **2 Tabulatorsprünge** eingerückten Subklappbereichen sowie zentraler farbiger Gestaltung über [`.vscode/doku-minimap.css`](../.vscode/doku-minimap.css)).
 
 <details>
-<summary><b>Architektur der 8 Lern- &amp; Test-Rubriken</b></summary>
+<summary><b>Architektur der 9 Lern- &amp; Test-Rubriken</b></summary>
 
 <div class="doku-arch-flow">
 <div class="doku-arch-root-wrap">
@@ -15,6 +15,9 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 <div class="doku-arch-root-title">git-labor Wissensdatenbank (Doku/) &amp; Praxis-Übungslabor (labs/)</div>
 <div class="doku-arch-root-links">
 <a href="./README.md" title="Zentrales Handbuch (Doku/README.md)">📚 Doku-Zentrale</a>
+<a href="./pitwall-logs/index.html" title="Live-Schnittstelle zu Pitwall Agenten-Logs & Auswertungen">📜 Pitwall-Logs UI</a>
+<a href="http://192.168.178.86/docs/" title="Live via StrikerPi Caddy :80/docs/">🌐 /docs/ Live</a>
+<a href="./05_Agents/09_pitwall-agenten-logs-und-auswertungen.md" title="Synchronisierte Pitwall-Logs & Auswertungen (max. 30/Agent)">📊 Log-Auswertungen</a>
 <a href="../README.md" title="Haupt-README des Repositories">🏠 Workspace-Root</a>
 <a href="../../assetto-corsa-content/docs/README.md" title="Ausgegliederter SimRacing-Teilband (assetto-corsa-content/docs)">🏎️ Teilband AC-Workspace (docs/)</a>
 <a href="../labs/01_linux_bash/check-env.sh" title="Bash Lab: check-env.sh">🐧 Lab 01 (.sh)</a>
@@ -71,7 +74,7 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 <div class="doku-arch-row"><a href="./05_Agents/02_agenten-erstellen-instructions-rules-und-prompts.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/02_agenten-erstellen-instructions-rules-und-prompts.md">• Erstellen: Instructions & *.agent.md</a><a class="doku-arch-badge" href="../AGENTS.md" title="Direktlink: AGENTS.md">AGENTS.md</a></div>
 <div class="doku-arch-row"><a href="./05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/03_agenten-ausruesten-skills-und-mcp-tools.md">• Ausrüsten: Skills, geminiDocs MCP, llms.txt</a><a class="doku-arch-badge" href="../.agents/skills/live-transfer-status-monitor/SKILL.md" title="Direktlink: .agents/skills/live-transfer-status-monitor/SKILL.md">SKILL.md</a></div>
 <div class="doku-arch-row"><a href="./05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">• Trainieren: Priming, Memory & General Agent</a><a class="doku-arch-badge" href="./05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md" title="Direktlink: 05_Agents/04_agenten-trainieren-primen-und-orchestrieren.md">Orchestrator</a></div>
-<div class="doku-arch-row"><a href="./05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">• Verbund-Kommunikation &amp; Test-Suite T1–T7</a><a class="doku-arch-badge" href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md" title="Letztstand 06.12.2026">06.12.</a></div>
+<div class="doku-arch-row"><a href="./05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md" style="color:inherit;text-decoration:none;flex:1;" title="05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">• Verbund-Kommunikation &amp; Test-Suite T1–T7</a><a class="doku-arch-badge" href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-08.md" title="Letztstand 08.12.2026">08.12.</a></div>
 </div>
 </div>
 <div class="doku-arch-card r6">
@@ -93,6 +96,13 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 <a class="doku-arch-card-head" href="./08_Heimnetzwerk_VPN/README.md" title="Rubrik 08_Heimnetzwerk_VPN öffnen"><span>08_Heimnetzwerk_VPN</span><span class="doku-arch-badge">NetBird, StrikerPi &amp; Remote</span></a>
 <div class="doku-arch-rows">
 <div class="doku-arch-row"><a href="./08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md" style="color:inherit;text-decoration:none;flex:1;" title="08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md">• Heimnetz 192.168.178.0/24, NetBird &amp; Remote</a><a class="doku-arch-badge" href="./08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md" title="Direktlink: 08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md">VPN</a></div>
+</div>
+</div>
+<div class="doku-arch-card r9">
+<a class="doku-arch-card-head" href="./09_Troubleshootings_und_Fixes/README.md" title="Rubrik 09_Troubleshootings_und_Fixes öffnen"><span>09_Troubleshootings_und_Fixes</span><span class="doku-arch-badge">Incidents &amp; Runbooks</span></a>
+<div class="doku-arch-rows">
+<div class="doku-arch-row"><a href="./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md" style="color:inherit;text-decoration:none;flex:1;" title="09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">• SimRacer BSOD 0x7E (FrameViewKM_x64.sys &amp; 10s-Loop)</a><a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md" title="Direktlink: 09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">Fix</a></div>
+<div class="doku-arch-row"><a href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md" style="color:inherit;text-decoration:none;flex:1;" title="09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">• VR-Glitzern, Clipping &amp; @light Sandbox-Routing</a><a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md" title="Direktlink: 09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">Fix 08.12.</a></div>
 </div>
 </div>
 </div>
@@ -245,13 +255,25 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 
   **`@dark` Sandbox-Werkstatt, Freezed-Area &amp; Schema v5 (`05.12.2026`):** Alle `9` Charakterrollen als Start-Examples in `ac-win11-sandbox` (`start_examples/`), `8` Freezed-Area-Schnittstellen (§4 / `In Bearbeitung` Lock), Software-/Tool-/LLM-Entwicklung, Swap-Tests mit `@general-sim` &amp; gemeinsame Versionierung/Arbeitsjournal (`character_versions` + `role_work_journal_fts`).
 
+* **[09_pitwall-agenten-logs-und-auswertungen.md](./05_Agents/09_pitwall-agenten-logs-und-auswertungen.md)** · [`pitwall-logs/index.html`](./pitwall-logs/index.html) · [`http://192.168.178.86/docs/`](http://192.168.178.86/docs/)
+
+  **Pitwall-Logs &amp; Auswertungs-Schnittstelle direkt in der Doku (`08.12.2026`):** Live-UI, Markdown-Sync ([`sync_doku_pitwall_logs.py`](../labs/03_python/sync_doku_pitwall_logs.py)) &amp; CLI (`doc_knowledge_interface.py --action pitwall-logs|pitwall-eval`) — **neueste Logs immer oben, max. `30` aktive Einträge je Agent**.
+
 * **[BERICHT_SARAH_SW_HANDOFF_UND_LIVE_FIXES_2026-12-06.md](./05_Agents/BERICHT_SARAH_SW_HANDOFF_UND_LIVE_FIXES_2026-12-06.md)**
 
   **Fachbericht 06.12.2026** (`@sarah` Live-Fixes `:8092`-Single-Instance-Mutex &amp; `max_rpm` Offset `412`, Sprachmodul `+5%`/`auto`, `@light`-SW-Handoff `manage_sw_tasks` &rarr; `last_light_confirmations.json`, § 4-Rollout inkl. **HMAC v2** &amp; `@dark` `qwen3.5:9b`-Log-Forensik).
 
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-08.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-08.md)**
+
+  **Letztstand 08.12.2026** (Globale `SimRacer`-Host-Default-Regel für `@light`+`@rig` &amp; `@dark`-Sandbox-Ausnahme, `@rick` ausgenommen, `start_light_terminal.ps1`-Routing-Fix für negierte Sandbox-Hinweise, `AI test setup` VR-Optik-/Clipping-Fix `NEAR_PLANE=0.06` / `MIP_LOD_BIAS=0` / `CMAA` / `FSR` &amp; verbindliche **Erste Anlaufstelle Doku + Wissensdatenbank `docs_knowledge`**).
+
+* **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-07.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-07.md)**
+
+  **Stand 07.12.2026** (VS-Code-Chat-Forensik `SimRacer Light` / `qwen3.5:9b`, `"ollama.thinkingLevels": {"qwen3.5:9b": false}` gegen Stream-Drop in `ollama.ollama-0.0.14`, Härtung von `~/.copilot/agents/light.agent.md` auf `2` Terminal-Tools + Sofort-Dispatch via `Send-SimAgentTask.ps1` &amp; Konfigurationsprüfung).
+
 * **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md)**
 
-  **Letztstand 06.12.2026** (VS Code `1.149.0` Agent-Fenster `Sessions`, **`6` globale Verbund-Agenten in `~/.copilot/agents/`**, `@rig` `vivehub_vr_expert` &amp; Nachtrag `@sarah`/`@light`-SW-Handoff + Live-Abnahme).
+  **Stand 06.12.2026** (VS Code `1.149.0` Agent-Fenster `Sessions`, **`6` globale Verbund-Agenten in `~/.copilot/agents/`**, `@rig` `vivehub_vr_expert` &amp; Nachtrag `@sarah`/`@light`-SW-Handoff + Live-Abnahme).
 
 * **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-04.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-04.md)**
 
@@ -397,7 +419,24 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 </details>
 
 <details>
-<summary><b>9. Ausgegliederte Workspace-Fachdokumentationen (Integrierte Teilbände)</b></summary>
+<summary><b>9. Rubrik <code>09_Troubleshootings_und_Fixes/</code> (System-Incidents, Forensik &amp; Runbooks)</b></summary>
+
+* **[Übersicht der Rubrik 09 (`09_Troubleshootings_und_Fixes/README.md`)](./09_Troubleshootings_und_Fixes/README.md)**
+
+  Rubrik-Übersicht für dokumentierte Systemstörungen, Minidump-/Log-Forensik und reproduzierbare Fix-Runbooks.
+
+* **[01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md](./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md)**
+
+  `SIMRACER` BSOD `0x0000007E` (`nt!_purecall` in `FrameViewKM_x64.sys`), Rekonstruktion der `25934×`-`SCM ID 7045`-Schleife (`FvKMDSvc`, `21438` `MessageBus`-Dateien), `LastAliveStamp`-Abgleich (`21:39:50` vs. `22:01:59.567`), NVI2-Bereinigung, `NVIDIA App 11.0.9.585` / `FrameView SDK 1.9.12728.38614306`, In-Place-Refresh `621.47 WHQL` &amp; Verifikation.
+
+* **[02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md](./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md)**
+
+  `@light` `LIVE_RACE_LOCK`-Fehlrouting (`voice_20261208_013012` / `013114`, negiertes *„nicht in der Sandbox“*), `start_light_terminal.ps1`-Fix, `AI test setup` + Live-VR-Fix (`NEAR_PLANE=0.06`, `MIP_LOD_BIAS=0`, `CMAA`/`FSR`, `[VideoGuard]`) &amp; Wissensdatenbank First-Stop (`08.12.2026`).
+
+</details>
+
+<details>
+<summary><b>10. Ausgegliederte Workspace-Fachdokumentationen (Integrierte Teilbände)</b></summary>
 
 Während `git-labor/Doku/` alle `8` Fachrubriken übergreifend bündelt, führen fokussierte Teil-Workspaces eigene schlanke `docs/`- bzw. `README`-Bäume ausschließlich für ihre Domäne — bleiben aber hier zentral verankert und über den gemeinsamen KI-Wissensindex ([`build_docs_knowledge_index.py`](../../assetto-corsa-content/ac-sandbox/shared/scripts/build_docs_knowledge_index.py) $\rightarrow$ `http://192.168.178.86:8080/api/docs/index`) abrufbar:
 
@@ -430,6 +469,7 @@ Während `git-labor/Doku/` alle `8` Fachrubriken übergreifend bündelt, führen
 .doku-arch-card.r6 { border-left-color: #f97316; border-top-color: #f97316; }
 .doku-arch-card.r7 { border-left-color: #06b6d4; border-top-color: #06b6d4; }
 .doku-arch-card.r8 { border-left-color: #14b8a6; border-top-color: #14b8a6; }
+.doku-arch-card.r9 { border-left-color: #ef4444; border-top-color: #ef4444; }
 .doku-arch-card-title { font-weight: 700; font-size: 0.93em; margin-bottom: 7px; padding-bottom: 5px; border-bottom: 1px dashed rgba(148, 163, 184, 0.26); }
 .doku-arch-card-title a { color: #f8fafc !important; text-decoration: none !important; display: block; }
 .doku-arch-card-title a:hover { color: #93c5fd !important; }
@@ -458,14 +498,15 @@ details.doku-minimap .dot.r5 { background: #a855f7; }
 details.doku-minimap .dot.r6 { background: #f97316; }
 details.doku-minimap .dot.r7 { background: #06b6d4; }
 details.doku-minimap .dot.r8 { background: #14b8a6; }
+details.doku-minimap .dot.r9 { background: #ef4444; }
 details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 </style>
 <details class="doku-minimap">
-<summary><span>🗺️ Doku-Minimap (8 Rubriken &amp; Labs)</span><span class="minimap-toggle" title="Klicken zum Vergrößern / Einklappen"></span></summary>
-<div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span><span><i class="dot r8"></i>VPN</span></div>
+<summary><span>🗺️ Doku-Minimap (9 Rubriken &amp; Labs)</span><span class="minimap-toggle" title="Klicken zum Vergrößern / Einklappen"></span></summary>
+<div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span><span><i class="dot r8"></i>VPN</span><span><i class="dot r9"></i>Fix</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="./README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../README.md">Repo-README</a> · <a href="../AGENTS.md">AGENTS.md</a> · <a href="../notebook-agent-environments/README.md">Notebooks</a> · <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md">Letztstand 06.12.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="./README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="../README.md">Repo-README</a> · <a href="../AGENTS.md">AGENTS.md</a> · <a href="../notebook-agent-environments/README.md">Notebooks</a> · <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-08.md">Letztstand 08.12.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="./01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -515,8 +556,11 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="./05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="../labs/03_python/sim_agent_bridge.py">Bridge</a></li>
 <li>├─ <a href="./05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T7</a></li>
 <li>├─ <a href="./05_Agents/08_dark-sandbox-werkstatt-freeze-und-db-versionierung.md">08 • @dark Sandbox-Examples, §4 &amp; DB v5</a></li>
+<li>├─ <a href="./05_Agents/09_pitwall-agenten-logs-und-auswertungen.md">09 • Pitwall-Logs &amp; Auswertungen (max. 30/Agent)</a> <a class="doku-arch-badge" href="./pitwall-logs/index.html">Live UI</a></li>
 <li>├─ <a href="./05_Agents/BERICHT_SARAH_SW_HANDOFF_UND_LIVE_FIXES_2026-12-06.md">Bericht 06.12. (Sarah Fixes, SW-Handoff &amp; Qwen-9B)</a></li>
-<li>└─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md">Letztstand 06.12. (Agent-Fenster, SW-Handoff &amp; Dispatcher)</a></li>
+<li>├─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-06.md">Stand 06.12. (Agent-Fenster, SW-Handoff &amp; Dispatcher)</a></li>
+<li>├─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-07.md">Stand 07.12. (9B Thinking-Fix &amp; @light Dispatch)</a></li>
+<li>└─ <a href="./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-08.md">Letztstand 08.12. (Host-Default, VR &amp; KB-Pfad)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">
@@ -539,6 +583,13 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="doku-arch-card-title">🌐 <a href="./08_Heimnetzwerk_VPN/README.md">08_Heimnetzwerk_VPN (NetBird &amp; Remote)</a></div>
 <ul class="doku-arch-lines">
 <li>└─ <a href="./08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md">01 • Heimnetz 192.168.178.0/24, NetBird &amp; Remote</a> <a class="doku-arch-badge" href="./08_Heimnetzwerk_VPN/01_heimnetzwerk-netbird-vpn-und-remote.md">VPN</a></li>
+</ul>
+</div>
+<div class="doku-arch-card r9">
+<div class="doku-arch-card-title">🩹 <a href="./09_Troubleshootings_und_Fixes/README.md">09_Troubleshootings_und_Fixes (Incidents &amp; Runbooks)</a></div>
+<ul class="doku-arch-lines">
+<li>├─ <a href="./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">01 • SimRacer BSOD 0x7E (FrameViewKM_x64.sys &amp; 10s-Loop)</a> <a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">Fix</a></li>
+<li>└─ <a href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">02 • VR-Glitzern, Clipping &amp; @light Sandbox-Routing</a> <a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">Fix 08.12.</a></li>
 </ul>
 </div>
 </div>

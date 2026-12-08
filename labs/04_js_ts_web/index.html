@@ -7,86 +7,175 @@
   <style>
     :root {
       color-scheme: dark;
+      --btn-min: 40px;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
+    @media (pointer: coarse) {
+      :root {
+        --btn-min: 46px;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html,
     body {
       margin: 0;
+      padding: 0;
+      inline-size: 100%;
+      block-size: 100dvh;
+      overflow: hidden;
       background: #0b1120;
       color: #e2e8f0;
-      padding: 2rem 1.25rem;
     }
     .wrap {
-      max-width: 980px;
+      max-inline-size: 1080px;
+      block-size: 100dvh;
       margin: 0 auto;
+      padding: 0.9rem 1.1rem;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 0.85rem;
+      overflow: hidden;
     }
     header {
       background: linear-gradient(135deg, #1e293b, #0f172a);
       border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
+      border-radius: 12px;
+      padding: 0.9rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 0.65rem;
     }
     h1 {
-      margin: 0 0 0.4rem 0;
+      margin: 0 0 0.25rem 0;
       color: #38bdf8;
-      font-size: 1.55rem;
+      font-size: clamp(1.1rem, 1rem + 0.5vw, 1.45rem);
     }
     p.sub {
       margin: 0;
       color: #94a3b8;
+      font-size: 0.86rem;
+    }
+    main {
+      min-block-size: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .grid {
+      flex: 1;
+      min-block-size: 0;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1rem;
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 0.85rem;
+      overflow: hidden;
     }
     .card {
       background: #111827;
       border: 1px solid #1f2937;
       border-radius: 12px;
-      padding: 1.25rem;
+      padding: 1rem 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.5rem;
+      min-block-size: 0;
+      overflow: hidden;
+    }
+    .card[hidden] {
+      display: none !important;
     }
     .card h2 {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: #f8fafc;
     }
     .card p {
       margin: 0;
       color: #94a3b8;
-      font-size: 0.92rem;
-      line-height: 1.45;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      line-clamp: 4;
+      overflow: hidden;
     }
     .tag {
       display: inline-block;
-      width: fit-content;
-      font-size: 0.75rem;
-      padding: 0.15rem 0.55rem;
+      inline-size: fit-content;
+      font-size: 0.72rem;
+      padding: 0.14rem 0.52rem;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.15);
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
-    a.btn {
-      margin-top: auto;
-      display: inline-block;
+    a.btn,
+    button.pager-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: var(--btn-min);
       text-decoration: none;
       background: #2563eb;
       color: #fff;
+      font: inherit;
       font-weight: 600;
-      padding: 0.55rem 0.9rem;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 8px;
-      text-align: center;
+      border: 1px solid #60a5fa;
+      cursor: pointer;
     }
-    a.btn:hover {
+    a.btn {
+      margin-top: auto;
+    }
+    button.pager-btn.secondary {
+      background: #1e293b;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    a.btn:hover,
+    button.pager-btn:hover:not(:disabled) {
       background: #1d4ed8;
+    }
+    button.pager-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 2px;
+    }
+    .pager-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 0.45rem 0.85rem;
+    }
+    .pager-info {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .pager-btns {
+      display: inline-flex;
+      gap: 0.5rem;
     }
     code {
       background: #0f172a;
-      padding: 0.1rem 0.35rem;
+      padding: 0.08rem 0.32rem;
       border-radius: 4px;
       color: #bae6fd;
     }
@@ -95,39 +184,105 @@
 <body>
   <div class="wrap">
     <header>
-      <h1>StrikerPi — Git-Labor Caddy Web &amp; Linux-Dienst-Labor</h1>
-      <p class="sub">Gehostet von <strong>Caddy v2</strong> auf <code>192.168.178.86:80</code> · Verwaltet von <strong>@rick</strong> · Webroot: <code>/srv/git-labor/web</code></p>
+      <div>
+        <h1>StrikerPi — Git-Labor Caddy Web &amp; Linux-Dienst-Labor</h1>
+        <p class="sub">Gehostet von <strong>Caddy v2</strong> auf <code>192.168.178.86:80</code> · Verwaltet von <strong>@rick</strong> · Seitenweise Anzeige (kein Scrollen)</p>
+      </div>
     </header>
 
-    <div class="grid">
-      <div class="card">
-        <span class="tag">TypeScript + Caddy Reverse Proxy</span>
-        <h2>Linux-Dienste &amp; TypeScript Live-Lab</h2>
-        <p>Echtzeit-Dashboard in TypeScript (<code>src/main.ts → dist/main.js</code>): Systemd-Status, offene Ports (<code>ss</code>), <code>journalctl</code>-Logs, Caddy-Access-Log und Reverse-Proxy-Echo-Test ueber <code>/api/linux/*</code>.</p>
-        <a class="btn" href="/labs/04_js_ts_web/ts-linux-lab/">TS-Linux-Lab oeffnen</a>
-      </div>
+    <main>
+      <div class="grid" id="hubCardsGrid">
+        <article class="card">
+          <span class="tag">Doku + Pitwall-Logs (:80/docs/)</span>
+          <h2>Doku // Agenten-Logs &amp; Auswertungen</h2>
+          <p>Direkte Doku-Schnittstelle zu den Pitwall Agenten-Logs, Leitstand-Auswertungen (max. 30 aktiv/Agent, neueste oben), SQLite FTS5 und <code>docs_knowledge</code>.</p>
+          <a class="btn" href="/docs/">Docs &amp; Logs oeffnen</a>
+        </article>
 
-      <div class="card">
-        <span class="tag">HTML5 + CSS3 + Vanilla JS</span>
-        <h2>Git-Labor Zahlenrechner (Modul 4.1)</h2>
-        <p>Klassische DOM-Uebung aus <code>labs/04_js_ts_web/rechner.html</code> – statisch ueber Caddys <code>file_server</code> ausgeliefert.</p>
-        <a class="btn" href="/labs/04_js_ts_web/rechner.html">Rechner oeffnen</a>
-      </div>
+        <article class="card">
+          <span class="tag">Caddy :80/pitwall/ &amp; :8080 Reverse Proxy</span>
+          <h2>StrikerPi Pitwall Hub</h2>
+          <p>Getrenntes Pitwall-Frontend unter Caddy (<code>/srv/pitwall/web</code>) mit Reverse Proxy auf FastAPI/Uvicorn (<code>127.0.0.1:8081</code>) – erreichbar unter <code>/pitwall/</code> und <code>:8080/</code>.</p>
+          <a class="btn" href="/pitwall/">Pitwall Hub oeffnen</a>
+        </article>
 
-      <div class="card">
-        <span class="tag">Linux Reverse Proxy API (:8085)</span>
-        <h2>Live-API Endpunkte (JSON)</h2>
-        <p>Direkte REST-Endpunkte des Systemd-Dienstes <code>gitlabor-api.service</code> hinter Caddy: <code>/api/linux/status</code>, <code>/api/linux/ports</code>, <code>/api/linux/logs</code>.</p>
-        <a class="btn" href="/api/linux/status">/api/linux/status ansehen</a>
-      </div>
+        <article class="card">
+          <span class="tag">TypeScript + Caddy Reverse Proxy</span>
+          <h2>Linux-Dienste &amp; TypeScript Live-Lab</h2>
+          <p>Echtzeit-Dashboard in TypeScript (<code>src/main.ts → dist/main.js</code>): Systemd-Status, offene Ports (<code>ss</code>), <code>journalctl</code>-Logs, Caddy-Access-Log und Reverse-Proxy-Echo-Test ueber <code>/api/linux/*</code>.</p>
+          <a class="btn" href="/labs/04_js_ts_web/ts-linux-lab/">TS-Linux-Lab oeffnen</a>
+        </article>
 
-      <div class="card">
-        <span class="tag">SimRacing Hub (:8080)</span>
-        <h2>StrikerPi Pitwall Hub</h2>
-        <p>Bestehender Python/FastAPI Telemetrie- &amp; Sandbox-Hub auf Port 8080 (laeuft unabhaengig von Caddy).</p>
-        <a class="btn" href="http://192.168.178.86:8080/">Pitwall Hub (:8080)</a>
+        <article class="card">
+          <span class="tag">HTML5 + CSS3 + Vanilla JS</span>
+          <h2>Git-Labor Zahlenrechner (Modul 4.1)</h2>
+          <p>Klassische DOM-Uebung aus <code>labs/04_js_ts_web/rechner.html</code> – statisch ueber Caddys <code>file_server</code> ausgeliefert.</p>
+          <a class="btn" href="/labs/04_js_ts_web/rechner.html">Rechner oeffnen</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">Linux Reverse Proxy API (:8085)</span>
+          <h2>Live-API Endpunkte (JSON)</h2>
+          <p>Direkte REST-Endpunkte des Systemd-Dienstes <code>gitlabor-api.service</code> hinter Caddy: <code>/api/linux/status</code>, <code>/api/linux/ports</code>, <code>/api/linux/logs</code>.</p>
+          <a class="btn" href="/api/linux/status">/api/linux/status ansehen</a>
+        </article>
       </div>
-    </div>
+    </main>
+
+    <nav class="pager-bar" aria-label="Seitennavigation Hub-Kacheln">
+      <span class="pager-info" id="hubPagerInfo">Seite 1 / 1</span>
+      <div class="pager-btns">
+        <button type="button" class="pager-btn secondary" id="btnHubPrev">◀ Vorherige Seite</button>
+        <button type="button" class="pager-btn" id="btnHubNext">Nächste Seite ▶</button>
+      </div>
+    </nav>
   </div>
+
+  <script type="module">
+    const grid = document.getElementById('hubCardsGrid');
+    const cards = [...grid.querySelectorAll('.card')];
+    const infoEl = document.getElementById('hubPagerInfo');
+    const btnPrev = document.getElementById('btnHubPrev');
+    const btnNext = document.getElementById('btnHubNext');
+    let curPage = 0;
+
+    function computePageSize() {
+      const w = grid.clientWidth || 900;
+      const h = grid.clientHeight || 420;
+      const cols = Math.max(1, Math.floor((w + 14) / (270 + 14)));
+      const rows = Math.max(1, Math.floor((h + 14) / (205 + 14)));
+      return Math.max(1, cols * rows);
+    }
+
+    function render() {
+      const pageSize = computePageSize();
+      const totalPages = Math.max(1, Math.ceil(cards.length / pageSize));
+      curPage = Math.max(0, Math.min(totalPages - 1, curPage));
+      const start = curPage * pageSize;
+      const end = Math.min(cards.length, start + pageSize);
+
+      for (let i = 0; i < cards.length; i += 1) {
+        cards[i].hidden = !(i >= start && i < end);
+      }
+
+      infoEl.textContent = `Seite ${curPage + 1} / ${totalPages} · Kacheln ${start + 1}–${end} von ${cards.length}`;
+      btnPrev.disabled = curPage <= 0;
+      btnNext.disabled = curPage >= totalPages - 1;
+    }
+
+    btnPrev.addEventListener('click', () => {
+      curPage -= 1;
+      render();
+    });
+    btnNext.addEventListener('click', () => {
+      curPage += 1;
+      render();
+    });
+
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => window.requestAnimationFrame(render)).observe(grid);
+    }
+    render();
+  </script>
 </body>
 </html>

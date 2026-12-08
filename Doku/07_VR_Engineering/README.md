@@ -1,12 +1,12 @@
 > **Thema:** Übersicht der Fachrubrik `07_VR_Engineering` — VR-Pipeline, Frametime-Diagnose, CSP-Invarianten, VR-Audio-Checkliste &amp; Agenten-Workflow
 > **Autor:** Michael Stürmer
-> **Datum:** 04.12.2026
+> **Datum:** 08.12.2026
 
 <!-- DOKU-SUBNAV-START -->
 <details open>
 <summary><b>🧭 Rubrik-Navigation &amp; Modul-Übersicht (07 VR Engineering)</b></summary>
 
-**Zentrale:** [📚 Doku-Index](../README.md) · **Praxis-Lab:** [🛠️ `labs/07_vr_engineering/`](../../labs/07_vr_engineering/README.md) · **AC-Teilband:** [🏎️ AC-Workspace Docs](../../../assetto-corsa-content/docs/README.md) · **Tagesstand 04.12.:** [📋 Systemänderungen 04.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-04.md) · [📋 Stand 02.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md) · [📊 Testlauf-Bericht 02.12.](../05_Agents/BERICHT_VR_TESTLAUF_UND_SARAH_OPTIMIERUNG_2026-12-02.md)
+**Zentrale:** [📚 Doku-Index](../README.md) · **Praxis-Lab:** [🛠️ `labs/07_vr_engineering/`](../../labs/07_vr_engineering/README.md) · **AC-Teilband:** [🏎️ AC-Workspace Docs](../../../assetto-corsa-content/docs/README.md) · **Aktuell `08.12.`:** [📋 Systemänderungen 08.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-08.md) · [🩹 Incident 02 (`AI test setup`)](../09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md) · **Vorstände:** [📋 Stand 04.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-04.md) · [📋 Stand 02.12.](../05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-02.md)
 
 **Module in `07_VR_Engineering/`:**
 - [01 • VR-Architektur, 90-Hz-Frametimes, Compositor-Diagnose & Test-Workflow](./01_vr-architektur-frametimes-und-diagnose.md) · `analyze_vr_compositor.py` · `Check-VrInvariants.ps1`
@@ -29,7 +29,7 @@ Diese Rubrik bündelt Architekturwissen, Telemetrie-Skripte und verbindliche Inv
 | :--- | :--- | :--- |
 | **01** | [`01_vr-architektur-frametimes-und-diagnose.md`](./01_vr-architektur-frametimes-und-diagnose.md) | 90-Hz-Framebudget (`11,11 ms`), SteamVR `vrcompositor` & VIVE Hub `rrServer`, SimRacer-Baselines, [`analyze_vr_compositor.py`](../../labs/07_vr_engineering/analyze_vr_compositor.py), [`Check-VrInvariants.ps1`](../../labs/07_vr_engineering/Check-VrInvariants.ps1) & 6-Stufen-Workflow `@dark -> @rig` |
 | **02** | [`02_vr-audio-und-sarah-boxenfunk-checkliste.md`](./02_vr-audio-und-sarah-boxenfunk-checkliste.md) | 4-Phasen-Prüfliste für den nächsten VR-Testlauf (`:8092` Trockencheck, `VIVE Focus Vision` Audio-Routing, Cockpit-Mikrofon-Pegel &amp; Lenkrad-PTT-Auslegung, offene Aufgaben in [`rig-hub.ps1`](../../../assetto-corsa-content/ac-sandbox/shared/scripts/rig-hub.ps1) / [`sarah_chat.py`](../../../assetto-corsa-content/ac-sandbox/shared/telemetry/sarah_chat.py)) |
-| **03** | [`03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md`](./03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md) | Vollständige Settings-Referenz für `@dark` &amp; `@light`: VIVE `RRServer` (`serverSetting.setting`, `QualityPreset.json`), SteamVR (`2.19.6`), AC `video.ini` / `oculus.ini`, CM (`0.8.2895`, `*.cmpreset`), CSP `v0.2.11` &amp; 3-Schicht-Drift-Guard |
+| **03** | [`03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md`](./03_vr-settings-vive-ac-cm-und-csp-0211-kompendium.md) | Vollständige Settings-Referenz für `@dark` &amp; `@light`: VIVE `RRServer` (`serverSetting.setting`, `QualityPreset.json`), SteamVR (`2.19.6`), AC `video.ini` / `oculus.ini`, CM (`0.8.2895`, `*.cmpreset`), CSP `v0.2.11`, 3-Schicht-Drift-Guard &amp; **Nachtrag `08.12.` (`AI test setup` `NEAR_PLANE=0.06`, `MIP_LOD_BIAS=0`, `CMAA`/`FSR`)** |
 
 </details>
 

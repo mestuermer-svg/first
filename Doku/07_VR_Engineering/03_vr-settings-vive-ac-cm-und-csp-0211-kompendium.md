@@ -1,6 +1,6 @@
 > **Thema:** Kompendium für `@dark` &amp; `@light` — Vollständige VR-Settings-Referenz für HTC VIVE Focus Vision (`RRServer`), SteamVR (`2.19.6`), Assetto Corsa (`video.ini`), Content Manager (`0.8.2895`) &amp; Custom Shaders Patch (`v0.2.11`) inkl. Drift-Absicherung
 > **Autor:** Michael Stürmer
-> **Datum:** 03.12.2026 *(ergänzt nach Log-/Minidump-Forensik &amp; `AI test setup`)*
+> **Datum:** 08.12.2026 *(ergänzt nach Log-/Minidump-Forensik &amp; `AI test setup` VR-Optik-/Clipping-Fix)*
 
 <!-- DOKU-SUBNAV-START -->
 <details open>
@@ -208,6 +208,17 @@ Die Forensik des `11:46–11:58`-Monza-2023-Stints (`pid 44308`) zeigte drei Hau
    - Alle `19` neuen `Bridge*_2023.png` in `billboards2023.kn5` lagen ungemippt als PNG (`mips=1`) vor, und `Fencemarkers*` (`2304×1024`) waren in v1 auf `2048×1024` herunterskaliert. `vr_mips_2023.zip` v2 (`86` Lanczos-POT-DDS mit vollen Mipmaps) hebt `Fencemarkers*` auf `4096×1024` und versorgt alle Brücken, `PitNames*`, `GroundT*`, `Podium*` und `RolexClock*` verlustfrei mit Mip-Ketten (`21` native `Section2023.*` `DX10/BC7 mips=12` unverändert belassen).
    - Gleichzeitig überlagern `Bridge01..06` ihre `BillboardBackground`-Träger mit `15 cm` (`Bridge08c/d` vs. `monza.kn5/bridge_base002` sogar `0.7–4.8 mm` an Kanten, `15–21 cm` Frontfläche). Bei `VR_CLIP_PLANES NEAR_PLANE=0.05 / FAR_PLANE=15000` (`300.000:1`) beträgt die Z-Auflösung bei `400–500 m` ~`19 cm` → starkes Distanz-Z-Fighting. **`NEAR_PLANE=0.25 / FAR_PLANE=5000`** verbessert die Tiefenauflösung um Faktor ~`15×` auf ~`1.2–1.5 cm` ohne Cockpit-Clipping.
    - Da sämtliche Optimierungen über `extension\ext_config-vr-opt.ini` + `vr_mips_2023.zip` im Originalordner `monza\monza_f1_2023\extension\` greifen, bleiben alle `.kn5`-Dateien unverändert und im Content Manager muss **keine** separate Strecke installiert/ausgewählt werden.
+
+### Nachtrag 2026-12-08 (`AI test setup`: 15-cm-Früh-Clipping, `dx11.ini` `MIP_LOD_BIAS=0` &amp; `CMAA`/`FSR`)
+
+Nach Prüfung der CM-Presets (`Video Settings\AI test setup.cmpreset` &amp; `Custom Shaders Patch Presets\AI test setup.ini`) sowie der nativen Live-Configs auf `SimRacer` (`192.168.178.68`) wurden zwei Verifikationskorrekturen durchgeführt (Backups `*.bak_20261208_vrfix2`):
+
+1. **15-cm-Früh-Clipping nahe der VR-Brille (`NEAR_PLANE`):** In `graphics_adjustments.ini` und `AI test setup.ini` lag `[GRAPHICS_ADJUSTMENTS:VR_CLIP_PLANES] NEAR_PLANE=0.22` (`22 cm`), wodurch das eigene Fahrzeug vor Erreichen der Brillenposition beschnitten wurde. Herabsetzen auf **`NEAR_PLANE=0.06`** (`FAR_PLANE=4500`) beseitigt das Früh-Clipping im Cockpitbereich.
+2. **VR-Glitzern &amp; Überschärfung (`dx11.ini` + `graphics_adjustments.ini` + `video.ini`):**
+   * `dx11.ini`: `MIP_LOD_BIAS: -1.0 -> 0`, `SKYBOX_REFLECTION_GAIN: 1.15 -> 1.0`.
+   * `graphics_adjustments.ini` / `AI test setup.ini`: `ANTIALIASING MODE: YEBIS -> CMAA`, `CMAA_EXTRA_SHARP: 1 -> 0`, `FFXCAS_PASS: 1 -> 0`, `FSR OLD_IMPLEMENTATION=1 / QUALITY=0.883 / SHARPEN=0.15`, `TILT_MIP_BIAS=-0.75`.
+   * `video.ini` / `AI test setup.cmpreset`: `AASAMPLES: 2 -> 4`, `GLARE: 3 -> 2`, `DOF=0`, `FULLSCREEN=0`, `VSYNC=0`, `TRIPLE_BUFFER/ENABLED=0` (konvergiert mit `Invoke-VrVideoIniGuard`, `rig_20261208.log` ohne Drift nach Anwendung).
+3. **Unverändert &amp; Abgrenzung (`vr_tweaks.ini` vs. Tracker-Rig):** `VR_HUD/BASE_OFFSET=-200, 0, 0` (Preset-Standard) und `USE_VRS=0` blieben erhalten (`SINGLE_PASS_STEREO_REAL` bleibt aus/`0`). Das physische Mixed-Reality-/Passthrough-Alignment zwischen VIVE-Tracker und 3D-Fahrzeugmodell liegt außerhalb der CM-Presets (u. a. in `src/vr_rig.lua`). Siehe auch [Incident 02 (`08.12.2026`)](../09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md).
 
 <!-- DOKU-MINIMAP-START -->
 <style>

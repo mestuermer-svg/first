@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doku // Pitwall Agenten-Logs &amp; Log-Auswertungen</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="paged-mode">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-title">📚 Doku // Pitwall Logs &amp; Auswertungen</div>
+      <div class="brand-sub">Direktschnittstelle StrikerPi Pitwall · <strong>Neueste oben · Max. 30 aktiv / Agent</strong></div>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" id="btnTogglePagedMode" class="btn secondary" aria-pressed="true" title="Zwischen seitenbasierter Ansicht ohne Scrollen und klassischer Scroll-Ansicht wechseln">📄 Seiten-Modus: AN</button>
+      <button type="button" id="btnToggleSourceCfg" class="btn secondary" aria-expanded="false" aria-controls="sourceConfigWrap">🔌 Quelle</button>
+      <span id="sourceConfigWrap" class="source-cfg" hidden>
+        <input id="pitwallBaseInput" type="url" value="" placeholder="Auto (Same-Origin / 192.168.178.86)" aria-label="Pitwall Basis-URL" />
+        <button type="button" id="btnApplyBase" class="btn secondary">Übernehmen</button>
+      </span>
+      <button type="button" id="btnRefreshAll" class="btn primary">↻ Aktualisieren</button>
+      <label class="toggle-inline" for="chkAutoRefresh">
+        <input type="checkbox" id="chkAutoRefresh" checked />
+        <span>Auto (15s)</span>
+      </label>
+      <a class="btn secondary" href="/pitwall/" id="linkPitwallUi">🏁 Pitwall UI</a>
+      <a class="btn secondary" href="/" id="linkWebHub">🏠 Hub</a>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="Bereiche der Doku-Logs-Schnittstelle">
+    <div class="status-pills">
+      <span class="pill" id="connPill" role="status">Verbinde...</span>
+      <span class="pill" id="rulePill">Max. 30/Agent · Neueste oben</span>
+      <span class="pill" id="dbStatsPill">DB: lade…</span>
+      <span class="pill" id="coordPill">Host-Sync: …</span>
+    </div>
+    <div class="tab-bar" role="tablist" aria-label="Ansichten">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="tabBtnEval" data-panel="panelEval">📊 Log-Auswertungen</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tabBtnLogs" data-panel="panelLogs">📜 Agenten-Logs</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tabBtnDocs" data-panel="panelDocs">📚 Doku-KB</button>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+    <!-- BEREICH 1: LOG-AUSWERTUNGEN -->
+    <section id="panelEval" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnEval" tabindex="0">
+      <div class="eval-top-bar">
+        <div class="kpi-grid" id="kpiGrid">
+          <article class="kpi-card info">
+            <span class="kpi-lbl">Protokoll-Aufträge</span>
+            <strong class="kpi-val" id="kpiTotal">-</strong>
+            <small class="kpi-sub" id="kpiWindowSub">Leitstand-Protokoll</small>
+          </article>
+          <article class="kpi-card ok">
+            <span class="kpi-lbl">VerifiedSuccess</span>
+            <strong class="kpi-val" id="kpiOk">-</strong>
+            <small class="kpi-sub">2-Stufen-QA bestanden</small>
+          </article>
+          <article class="kpi-card warn">
+            <span class="kpi-lbl">Tool-/Kompetenzlücken</span>
+            <strong class="kpi-val" id="kpiGaps">-</strong>
+            <small class="kpi-sub" id="kpiArchGaps">Offen / Archiviert</small>
+          </article>
+          <article class="kpi-card err">
+            <span class="kpi-lbl">Fehler / Blöcke</span>
+            <strong class="kpi-val" id="kpiErr">-</strong>
+            <small class="kpi-sub">Failed / Blocked / Rejected</small>
+          </article>
+        </div>
+
+        <div class="subview-switch" role="group" aria-label="Auswertungs-Unterseite">
+          <button type="button" id="btnEvalSubSummary" class="btn primary" aria-pressed="true">📊 1. Agenten-Übersicht</button>
+          <button type="button" id="btnEvalSubProto" class="btn secondary" aria-pressed="false">📋 2. Leitstand-Protokoll</button>
+        </div>
+      </div>
+
+      <section class="panel panel-fill" id="evalSummaryPanel">
+        <div class="panel-head">
+          <h1 id="agentEvalTableCaption">Agenten-Auswertung (max. 30 aktiv / Agent · neueste Aktivität oben)</h1>
+          <span class="hint">Zeilenklick öffnet Agenten-Logs</span>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="agentEvalTableCaption" class="table-wrapper panel-body" id="evalTableWrap">
+          <table class="eval-table">
+            <thead>
+              <tr>
+                <th scope="col">Agent</th>
+                <th scope="col">Aktiv</th>
+                <th scope="col">Tasks / Logs</th>
+                <th scope="col">Erfolg</th>
+                <th scope="col">Fehler</th>
+                <th scope="col">Gaps</th>
+                <th scope="col">Quote</th>
+                <th scope="col">Aktive Rolle</th>
+                <th scope="col">Letzte Aktivität</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="agentEvalBody">
+              <tr><td colspan="10" class="muted">Lade Auswertungen aus der Pitwall…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="pager-bar" id="evalAgentPagerBar" aria-label="Seitennavigation Agenten-Auswertung"></nav>
+      </section>
+
+      <section class="panel panel-fill" id="evalProtoPanel" hidden>
+        <div class="panel-head">
+          <h2>Neueste Leitstand-Protokoll-Auswertungen (@light &rarr; General SIM · max. 30/Agent)</h2>
+          <span class="pill" id="protoEvalCountPill">0 Einträge</span>
+        </div>
+        <div id="protoEvalList" class="card-list panel-body">
+          <div class="muted">Lade Protokoll-Auswertungen…</div>
+        </div>
+        <nav class="pager-bar" id="evalProtoPagerBar" aria-label="Seitennavigation Leitstand-Protokoll"></nav>
+      </section>
+    </section>
+
+    <!-- BEREICH 2: AGENTEN-LOGS EXPLORER -->
+    <section id="panelLogs" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnLogs" hidden>
+      <section class="panel panel-compact">
+        <div class="search-stack">
+          <search>
+            <form id="logsFilterForm" class="filter-bar">
+              <label class="filter-field">
+                <span>Agent</span>
+                <select id="logAgentFilter" name="agent">
+                  <option value="all">Alle Agenten</option>
+                  <option value="general-sim">@general-sim</option>
+                  <option value="general">@general (Legacy)</option>
+                  <option value="light">@light (SimRacer)</option>
+                  <option value="rig">@rig (SimRacer)</option>
+                  <option value="dark">@dark (Sandbox)</option>
+                  <option value="sarah">@sarah (Archibald)</option>
+                  <option value="rick">@rick (StrikerPi)</option>
+                  <option value="cyborg">@cyborg (Cyborg)</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Typ</span>
+                <select id="logKindFilter" name="kind">
+                  <option value="all">Alle Typen</option>
+                  <option value="task">Tasks &amp; Prompts</option>
+                  <option value="logfile">Tages-Logs</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Status</span>
+                <select id="logStatusFilter" name="status">
+                  <option value="all">Alle</option>
+                  <option value="success">Erfolg</option>
+                  <option value="error">Fehler/Block</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Max/Agent</span>
+                <input id="perAgentLimitInput" name="per_agent_limit" type="number" min="1" max="30" value="30" />
+              </label>
+              <label class="filter-field grow">
+                <span>Filter</span>
+                <input id="logSearchInput" name="q" type="search" placeholder="Task-ID, Prompt, Ausgabe…" />
+              </label>
+              <button type="submit" class="btn primary">🔍 Filtern</button>
+            </form>
+          </search>
+
+          <search>
+            <form id="ftsSearchForm" class="filter-bar">
+              <label class="filter-field grow">
+                <span>SQLite FTS5 (<code>leitstand.db</code>)</span>
+                <input id="ftsQueryInput" type="search" placeholder="FTS5-Volltextsuche (z. B. NEAR_PLANE, carbon, VR)…" />
+              </label>
+              <button type="submit" class="btn secondary">🗄️ FTS5 suchen</button>
+              <span class="pill push-end" id="logsCountPill">0 Einträge</span>
+            </form>
+          </search>
+        </div>
+      </section>
+
+      <div class="logs-split">
+        <section class="panel panel-fill logs-list-panel">
+          <div class="panel-head">
+            <h2>Aktive Agenten-Logs (Neueste oben)</h2>
+            <span class="hint" id="logsSourceHint">/api/logs/history</span>
+          </div>
+          <div id="logsListBox" class="logs-list panel-body">
+            <div class="muted">Lade Logs…</div>
+          </div>
+          <nav class="pager-bar" id="logsPagerBar" aria-label="Seitennavigation Agenten-Logs"></nav>
+        </section>
+
+        <section class="panel panel-fill logs-detail-panel">
+          <div class="panel-head">
+            <h2>Log- &amp; Task-Detailansicht</h2>
+            <div class="subview-switch" role="group" aria-label="Detail-Bereich">
+              <button type="button" class="btn primary" id="btnLogTabMeta" aria-pressed="true">ℹ️ Info &amp; Prompt</button>
+              <button type="button" class="btn secondary" id="btnLogTabOutput" aria-pressed="false">📤 Ergebnis</button>
+              <button type="button" class="btn secondary" id="btnLogTabTaskLog" aria-pressed="false">📄 Task-Log</button>
+              <button type="button" id="btnOpenProtoDrill" class="btn secondary" hidden>📋 QA-Drilldown</button>
+            </div>
+          </div>
+          <div id="logsDetailBox" class="logs-detail panel-body">
+            <div class="muted">Links einen Log-Eintrag wählen.</div>
+          </div>
+          <nav class="pager-bar" id="logDetailPagerBar" aria-label="Seitennavigation Detailtext"></nav>
+        </section>
+      </div>
+    </section>
+
+    <!-- BEREICH 3: DOKU-BERICHTE & WISSENSDATENBANK -->
+    <section id="panelDocs" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnDocs" hidden>
+      <section class="panel panel-compact">
+        <search>
+          <form id="docsSearchForm" class="filter-bar">
+            <label class="filter-field grow">
+              <span>Doku &amp; Berichte durchsuchen (<code>/api/docs/search</code>)</span>
+              <input id="docsQueryInput" type="search" value="BERICHT_VERBUNDTEST ANALYSE_LOGFILES pitwall-agenten-logs" placeholder="Thema, Modul, Incident…" />
+            </label>
+            <label class="filter-field">
+              <span>Kategorie</span>
+              <select id="docsCategorySelect">
+                <option value="all">Alle Kategorien</option>
+                <option value="doku">git-labor/Doku</option>
+                <option value="sim_docs">assetto-corsa-content/docs</option>
+                <option value="memories">Memories &amp; Runbooks</option>
+              </select>
+            </label>
+            <button type="submit" class="btn primary">📚 Doku suchen</button>
+            <span class="pill push-end" id="docsResultCountPill">0 Treffer</span>
+          </form>
+        </search>
+      </section>
+
+      <div class="logs-split">
+        <section class="panel panel-fill logs-list-panel">
+          <div class="panel-head">
+            <h2>Relevante Doku-Module</h2>
+          </div>
+          <div id="docsResultsBox" class="logs-list panel-body">
+            <div class="muted">Lade Doku-Treffer…</div>
+          </div>
+          <nav class="pager-bar" id="docsHitsPagerBar" aria-label="Seitennavigation Doku-Treffer"></nav>
+        </section>
+
+        <section class="panel panel-fill logs-detail-panel">
+          <div class="panel-head">
+            <h2 id="docsReaderTitle">Doku-Abschnitt</h2>
+            <span class="pill" id="docsReaderMeta">-</span>
+          </div>
+          <div class="section-nav-bar" id="docsSectionNavBar">
+            <button type="button" class="btn secondary" id="btnDocPrevSec">◀ Abschnitt</button>
+            <select id="docsSectionSelect" aria-label="Doku-Abschnitt auswählen"></select>
+            <button type="button" class="btn secondary" id="btnDocNextSec">Abschnitt ▶</button>
+          </div>
+          <div id="docsReaderBox" class="logs-detail panel-body">
+            <div class="muted">Wähle links einen Abschnitt aus <code>docs_knowledge</code>.</div>
+          </div>
+          <nav class="pager-bar" id="docsTextPagerBar" aria-label="Seitennavigation Doku-Text"></nav>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="protoDetailDialog" class="detail-dialog" closedby="any" aria-labelledby="protoDialogTitle">
+    <div class="dialog-head">
+      <h2 id="protoDialogTitle">Leitstand-Auftragsdiagnose</h2>
+      <div class="subview-switch" role="group" aria-label="Diagnose-Ansicht">
+        <button type="button" class="btn primary" id="btnDlgViewInfo" aria-pressed="true">ℹ️ Diagnose</button>
+        <button type="button" class="btn secondary" id="btnDlgViewSummary" aria-pressed="false">📋 Prompt &amp; Summary</button>
+        <button type="button" class="btn secondary" id="btnDlgViewRaw" aria-pressed="false">📄 Roh-Log</button>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn secondary">✕ Schließen</button>
+      </form>
+    </div>
+    <div id="protoDialogBody" class="dialog-body"></div>
+    <nav class="pager-bar" id="protoDialogPagerBar" aria-label="Seitennavigation Diagnose-Text"></nav>
+  </dialog>
+</body>
+</html>
