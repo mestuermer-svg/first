@@ -102,13 +102,14 @@ Am **`04.12.2026`** vom **`StrikerPi`** aus gegen `VanstrikeCyborg` (LAN &amp; N
 
 | Host | Ziel-Adresse | Port &amp; Protokoll | Dienst / Weiterleitung | Status (`04.12.2026`) &amp; Hinweis |
 | :--- | :--- | :--- | :--- | :--- |
-| **`StrikerPi`** | `100.95.181.226` / `.86` | `80` (TCP) | **Caddy Reverse Proxy** | Leitet `/api/linux/*` → `127.0.0.1:8085` und `/mqtt*` → `127.0.0.1:9001` weiter |
-| **`StrikerPi`** | `100.95.181.226` / `.86` | `8080` (TCP) | `telemetry_relay.py` (Pitwall) | **OPEN** (`/health` = `healthy`, erlaubt `100.64.0.0/10`) |
+| **`StrikerPi`** | `100.95.181.226` / `.86` | `80` (TCP) | **Caddy Reverse Proxy** | Bedient `/pitwall/` (`/srv/pitwall/web`), `/docs/`, `/`, proxyt `/api/*`, `/ws/*`, `/health` &rarr; `127.0.0.1:8081`, `/api/linux/*` &rarr; `:8085`, `/mqtt*` &rarr; `:9001` *(Update 08.12.2026)* |
+| **`StrikerPi`** | `100.95.181.226` / `.86` | `8080` (TCP) | **Caddy Pitwall Frontend** (`-> 127.0.0.1:8081`) | **OPEN** (`/health` = `healthy`, erlaubt `100.64.0.0/10`; Uvicorn intern `127.0.0.1:8081`) |
 | **`StrikerPi`** | `100.95.181.226` / `.86` | `22`, `1883`, `9001` (TCP) | OpenSSH &amp; Mosquitto MQTT/WS | **OPEN** (`ssh strikerpi-ext` von unterwegs) |
 | **`VanstrikeCyborg`** | `192.168.178.145` &amp; `100.95.101.63` | `22` (TCP) | OpenSSH Server (`sshd`) | **OPEN** (für SSH &amp; SSH-Portforwarding) |
 | **`VanstrikeCyborg`** | `192.168.178.145` &amp; `100.95.101.63` | `5900` (TCP) | TightVNC Server (`tvnserver`) | **OPEN** (Desktop-Fernsteuerung über VPN) |
 | **`VanstrikeCyborg`** | `192.168.178.145` &amp; `100.95.101.63` | `11434` (TCP) | Ollama Server | **OPEN** (`OLLAMA_HOST=0.0.0.0:11434`) |
 | **`SimRacer`** | `192.168.178.68` | `22`, `3389`, `11434` (TCP) | OpenSSH, Windows RDP &amp; Ollama | **OPEN** (Ping vom Pi `1,17 ms`, via Route `.0/24` erreichbar) |
+| **`SimRacer` (AC Server Option)** | `192.168.178.68` | `9600` (UDP/TCP), `8081` (TCP) | `acServer.exe` / CM / AssettoServer | **Frei** (`08.12.`); ideal für 2-PC-LAN-Rennen + optional NetBird-Peer oder FRITZ!Box-Forwarding |
 | **`SimRacer` Sandbox** | `192.168.178.68` | `8006` (TCP) | QEMU Web-VNC (`ac-win11-sandbox`) | `CLOSED/FILTERED` solange die Docker-Sandbox gestoppt ist |
 
 **Windows-Besonderheiten auf `VanstrikeCyborg`:**

@@ -101,8 +101,9 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 <div class="doku-arch-card r9">
 <a class="doku-arch-card-head" href="./09_Troubleshootings_und_Fixes/README.md" title="Rubrik 09_Troubleshootings_und_Fixes öffnen"><span>09_Troubleshootings_und_Fixes</span><span class="doku-arch-badge">Incidents &amp; Runbooks</span></a>
 <div class="doku-arch-rows">
-<div class="doku-arch-row"><a href="./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md" style="color:inherit;text-decoration:none;flex:1;" title="09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">• SimRacer BSOD 0x7E (FrameViewKM_x64.sys &amp; 10s-Loop)</a><a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md" title="Direktlink: 09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">Fix</a></div>
-<div class="doku-arch-row"><a href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md" style="color:inherit;text-decoration:none;flex:1;" title="09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">• VR-Glitzern, Clipping &amp; @light Sandbox-Routing</a><a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md" title="Direktlink: 09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">Fix 08.12.</a></div>
+<div class="doku-arch-row"><a href="./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md" style="color:inherit;text-decoration:none;flex:1;" title="09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">• 01 • SimRacer BSOD 0x7E (FrameViewKM_x64.sys &amp; 10s-Loop)</a><a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md" title="Direktlink: 09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">Fix</a></div>
+<div class="doku-arch-row"><a href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md" style="color:inherit;text-decoration:none;flex:1;" title="09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">• 02 • VR-Glitzern, Clipping &amp; @light Sandbox-Routing</a><a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md" title="Direktlink: 09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">Fix 08.12.</a></div>
+<div class="doku-arch-row"><a href="./09_Troubleshootings_und_Fixes/03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md" style="color:inherit;text-decoration:none;flex:1;" title="09_Troubleshootings_und_Fixes/03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md">• 03 • @sarah Stille (Argon 404) &amp; Flash/Carbon Switch</a><a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md" title="Direktlink: 09_Troubleshootings_und_Fixes/03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md">Fix 08.12.</a></div>
 </div>
 </div>
 </div>
@@ -265,7 +266,7 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 
 * **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-08.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-08.md)**
 
-  **Letztstand 08.12.2026** (Globale `SimRacer`-Host-Default-Regel für `@light`+`@rig` &amp; `@dark`-Sandbox-Ausnahme, `@rick` ausgenommen, `start_light_terminal.ps1`-Routing-Fix für negierte Sandbox-Hinweise, `AI test setup` VR-Optik-/Clipping-Fix `NEAR_PLANE=0.06` / `MIP_LOD_BIAS=0` / `CMAA` / `FSR` &amp; verbindliche **Erste Anlaufstelle Doku + Wissensdatenbank `docs_knowledge`**).
+  **Letztstand 08.12.2026** (Globale `SimRacer`-Host-Default-Regel für `@light`+`@rig` &amp; `@dark`-Sandbox-Ausnahme, `@rick` ausgenommen, `start_light_terminal.ps1`-Routing-Fix für negierte Sandbox-Hinweise, `AI test setup` VR-Optik-/Clipping-Fix `NEAR_PLANE=0.06` / `MIP_LOD_BIAS=0` / `CMAA` / `FSR`, **verbindliche Erste Anlaufstelle `docs_knowledge`**, **Abend-Fix `@sarah` / Pitwall auf `gemini-3.8-flash` (Live) + `gemini-4-carbon` Diagnose-/Analyse-Switch** inkl. `sarah_chat.py` TTS-/Log-Fehleralert).
 
 * **[SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-07.md](./05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-07.md)**
 
@@ -433,6 +434,10 @@ Willkommen in der übergeordneten Gesamtdokumentation des **`git-labor` Test- un
 
   `@light` `LIVE_RACE_LOCK`-Fehlrouting (`voice_20261208_013012` / `013114`, negiertes *„nicht in der Sandbox“*), `start_light_terminal.ps1`-Fix, `AI test setup` + Live-VR-Fix (`NEAR_PLANE=0.06`, `MIP_LOD_BIAS=0`, `CMAA`/`FSR`, `[VideoGuard]`) &amp; Wissensdatenbank First-Stop (`08.12.2026`).
 
+* **[03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md](./09_Troubleshootings_und_Fixes/03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md)**
+
+  `@sarah` stumm im VR-Boxenfunk (`gemini-4-argon` `404`/`502` &amp; stille Fehlerbehandlung in `sarah_chat.py`), Modellbereinigung auf **`gemini-3.8-flash`** (Live-Standard) + automatischen/manuellen Diagnose-/Analyse-Switch auf **`gemini-4-carbon`** über StrikerPi-Proxy, Pitwall Web-UI, `ollama_router.py` &amp; `@sarah` Voice/Slash (`08.12.2026`).
+
 </details>
 
 <details>
@@ -589,7 +594,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="doku-arch-card-title">🩹 <a href="./09_Troubleshootings_und_Fixes/README.md">09_Troubleshootings_und_Fixes (Incidents &amp; Runbooks)</a></div>
 <ul class="doku-arch-lines">
 <li>├─ <a href="./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">01 • SimRacer BSOD 0x7E (FrameViewKM_x64.sys &amp; 10s-Loop)</a> <a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">Fix</a></li>
-<li>└─ <a href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">02 • VR-Glitzern, Clipping &amp; @light Sandbox-Routing</a> <a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">Fix 08.12.</a></li>
+<li>├─ <a href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">02 • VR-Glitzern, Clipping &amp; @light Sandbox-Routing</a> <a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">Fix 08.12.</a></li>
+<li>└─ <a href="./09_Troubleshootings_und_Fixes/03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md">03 • @sarah Stille (Argon 404) &amp; Flash/Carbon Switch</a> <a class="doku-arch-badge" href="./09_Troubleshootings_und_Fixes/03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md">Fix 08.12.</a></li>
 </ul>
 </div>
 </div>

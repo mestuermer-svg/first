@@ -11,6 +11,7 @@
 **Module in `09_Troubleshootings_und_Fixes/`:**
 - [01 • SimRacer BSOD `0x7E`, `FrameViewKM_x64.sys` &amp; 10s-`FvKMDSvc`-Ladeschleife](./01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md)
 - 👉 **[02 • VR-Glitzern, 15-cm-Clipping &amp; `@light` Sandbox-Fehlrouting (`08.12.2026`)](./02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md)** *(aktuell)*
+- [03 • `@sarah` stumm im VR-Funk (`gemini-4-argon` `404`/`502`) &amp; `3.8 Flash` / `4 Carbon` Switch (`08.12.2026`)](./03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md)
 
 **Weitere Rubriken:** [🐧 01 Linux &amp; Bash](../01_Linux_Bash/README.md) · [🧩 02 VS Code &amp; MCP](../02_VSCode_Env/README.md) · [🐍 03 Python](../03_Python_Coding/README.md) · [🌐 04 JS/TS Web](../04_JS_TS_Web/README.md) · [🤖 05 Agents](../05_Agents/README.md) · [🏎️ 06 AC KN5 Modding](../06_AC_KN5_Modding/README.md) · [🥽 07 VR Engineering](../07_VR_Engineering/README.md) · [🌐 08 Heimnetzwerk &amp; VPN](../08_Heimnetzwerk_VPN/README.md)
 
@@ -232,7 +233,8 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="doku-arch-card-title">🩹 <a href="./README.md">09_Troubleshootings_und_Fixes (Incidents &amp; Runbooks)</a></div>
 <ul class="doku-arch-lines">
 <li>├─ <a href="./01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">01 • SimRacer BSOD 0x7E (FrameViewKM_x64.sys &amp; 10s-Loop)</a> <a class="doku-arch-badge" href="./01_simracer-bsod-0x7e-frameview-sdk-10s-loop.md">Fix</a></li>
-<li>└─ <a href="./02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">02 • VR-Glitzern, Clipping &amp; @light Sandbox-Routing</a> <a class="doku-arch-badge" href="./02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">Fix</a></li>
+<li>├─ <a href="./02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">02 • VR-Glitzern, Clipping &amp; @light Sandbox-Routing</a> <a class="doku-arch-badge" href="./02_vr-glitzern-clipping-und-light-sandbox-routing-2026-12-08.md">Fix</a></li>
+<li>└─ <a href="./03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md">03 • @sarah Stille (Argon 404) &amp; 3.8 Flash/Carbon Switch</a> <a class="doku-arch-badge" href="./03_sarah-gemini-argon-404-und-flash-carbon-switch-2026-12-08.md">Fix 08.12.</a></li>
 </ul>
 </div>
 </div>
