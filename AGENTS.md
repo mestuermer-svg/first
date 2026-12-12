@@ -39,13 +39,14 @@ Dieses Repository dient als zentraler **Test- und Lern-Workspace** auf dem Haupt
 - **Python-Umgebungen:** Verwende niemals globales `pip install`, sondern immer die lokale `.venv` oder `uv` (`uv add`, `uv run`).
 - **Geheimnisschutz:** Schreibe niemals echte API-Keys oder Passwörter in versionierte Dateien; nutze Umgebungsvariablen (`GEMINI_API_KEY`) oder `sbx secret`.
 
-## 4. Verbindlicher Selbstschutz der Agenten (Change-Freeze)
+## 4. Verbindlicher Selbstschutz der Agenten (Change-Freeze & `IMMUTABLE_CORE`)
 - **Normale Projektarbeit bleibt erlaubt:** Agenten dürfen im Rahmen konkreter Aufträge weiterhin Code, Skripte, Setups/Pitfiles (`.ini`), Logs und Doku bearbeiten.
-- **Selbständerungs-Sperre für Konfigurationen:** Kein Agent darf ohne ausdrückliche vorherige Nutzer-Freigabe (nach Diff-Vorschau) seine eigene oder fremde Agenten- und System-Konfigurationen ändern, überschreiben oder löschen (`*.agent.md`, `AGENTS.md`, `*.instructions.md`, `SKILL.md`, `approval_policy.json`, `*.code-workspace`, `settings.json`, `mcp.json`, `tasks.json`).
+- **Unveränderbare Freeze-Einheit (`IMMUTABLE_CORE`):** Kein Agent darf ohne ausdrückliche vorherige Nutzer-Freigabe (nach Diff-Vorschau) Agenten-, System- oder Core-Dateien ändern, überschreiben oder löschen (`*.agent.md`, `AGENTS.md`, `*.instructions.md`, `SKILL.md`, `approval_policy.json`, `pitwall_control_policy.json`, `wheel_write_release.json`, `*.code-workspace`, `settings.json`, `mcp.json`, `tasks.json`, `character_manifest.sha256.json`, `agents/core/*`, `antigravity_safety_policies.py`, `agent_ollama_tool_runtime.py`, `light_verifier.py`, `dark_character_dojo.py`, `toolbox_manager.py`, `sarah_worker.py`, `rick_worker.py`, `general_sim_terminal.py`, `leitstand_db.py`, `telemetry_relay.py`, `leitstand.db`, `leitstand_api.token`).
+- **Einzige Werkstattausnahme (`@dark`):** Nicht-Core-Rollendateien (`characters/*.json`, `skills/*.md`, `priming_profile.*`, `toolbox.json`) dürfen ausschließlich mit aktivem Lock `"In Bearbeitung"` innerhalb von `ac-win11-sandbox` bearbeitet werden und erfordern danach Dual-Freigabe (`User + @General Cyborg`).
 
 ## 5. Einheitlicher Strukturvertrag (`FrozenAgentCore` & `AgentCharacter`)
-- **Pflicht-Rückmeldung:** Ein Auftrag gilt erst nach erfolgreicher `@light`-2-Stufen-QA **und** Leitstand-Bestätigung durch `General Sim` (`leitstand_confirmed=1` in `/opt/general-sim/data/leitstand.db`) als abgeschlossen (`VerifiedSuccess`).
-- **Berufstausch mit Auto-Revert & Wipe:** `General Sim` darf ausschließlich vorab freigegebene (`approved`) `AgentCharacter`-Profile zuweisen; nach Auftragsende erfolgt per `finally` sofortiger Rückfall auf `default_character` inklusive `wipe_ephemeral_state()`.
+- **Pflicht-Rückmeldung:** Alle 6 Verbund-Agenten (`@general-sim`, `@light`, `@rig`, `@dark`, `@sarah`, `@rick`) arbeiten über `FrozenAgentCore`. Ein Auftrag gilt erst nach erfolgreicher `@light`-2-Stufen-QA **und** Leitstand-Bestätigung durch `General Sim` (`leitstand_confirmed=1` in `/opt/general-sim/data/leitstand.db`) als abgeschlossen (`VerifiedSuccess`).
+- **1 Hauptaufgabe + Berufstausch mit Auto-Revert & Wipe:** Jeder Agent besitzt genau einen Primärberuf (`DEFAULT_CHARACTER_BY_AGENT`); sämtliche Zusatzaufgaben laufen als vorab freigegebene (`approved`) `AgentCharacter`-Tauschrollen (`try ... finally` sofortiger Rückfall auf `default_character`, `/api/leitstand/characters/revert` und `wipe_ephemeral_state()`).
 
 <!-- DOKU-MINIMAP-START -->
 <style>
@@ -97,7 +98,7 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <div class="minimap-preview-strip"><span><i class="dot r1"></i>Linux</span><span><i class="dot r2"></i>VSCode</span><span><i class="dot r3"></i>Python</span><span><i class="dot r4"></i>JS/TS</span><span><i class="dot r5"></i>Agents</span><span><i class="dot r6"></i>KN5</span><span><i class="dot r7"></i>VR</span></div>
 <div class="minimap-body">
 <div class="doku-arch-flow">
-<div class="doku-arch-root"><span>🏛️ <a href="Doku/README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="README.md">Repo-README</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="notebook-agent-environments/README.md">Notebooks</a> · <a href="Doku/05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md">Letztstand 30.11.</a></div>
+<div class="doku-arch-root"><span>🏛️ <a href="Doku/README.md">VanstrikeCyborg — git-labor Doku-Index</a></span> · <a href="README.md">Repo-README</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="notebook-agent-environments/README.md">Notebooks</a> · <a href="Doku/05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-10.md">Letztstand 10.12.</a></div>
 <div class="doku-arch-grid">
 <div class="doku-arch-card r1">
 <div class="doku-arch-card-title">🐧 <a href="Doku/01_Linux_Bash/README.md">01_Linux_Bash (Linux, Shell &amp; Container)</a></div>
@@ -145,7 +146,9 @@ details.doku-minimap .minimap-body { padding: 4px 12px 6px 12px; }
 <li>├─ <a href="Doku/05_Agents/05_workspace-schnittstelle-simracer-und-agenten-terminals.md">05 • Schnittstelle, Terminals &amp; XOR-Mutex</a> <a class="doku-arch-badge" href="labs/03_python/sim_agent_bridge.py">Bridge</a></li>
 <li>├─ <a href="Doku/05_Agents/06_agentenverbund-kommunikation-und-testlaeufe.md">06 • Verbund-Kommunikation &amp; Test-Suite T1–T6</a></li>
 <li>├─ <a href="Doku/05_Agents/ANALYSE_LOGFILES_UND_DOKU_ABGLEICH_2026-11-29.md">Forensik 29.11. (L1–L8 &amp; Q1–Q6)</a></li>
-<li>└─ <a href="Doku/05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md">Letztstand 30.11. (T1–T6, Host-4K &amp; Dedup)</a></li>
+<li>├─ <a href="Doku/05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-11-30.md">Stand 30.11. (T1–T6, Host-4K &amp; Dedup)</a></li>
+<li>├─ <a href="Doku/05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-08.md">Stand 08.12. (Host-Default, VR &amp; KB)</a></li>
+<li>└─ <a href="Doku/05_Agents/SYSTEM_ARCHITEKTUR_AENDERUNGEN_2026-12-10.md">Letztstand 10.12. (Freeze-Einheit, Rollen &amp; DB v5)</a></li>
 </ul>
 </div>
 <div class="doku-arch-card r6">

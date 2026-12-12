@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Workspace, Agenten-Ablage &amp; Werkzeugwechsel-Übersicht</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-idle {
+      background: var(--card);
+      color: var(--muted-foreground);
+      border-color: var(--border);
+    }
+    .tab-idle:hover {
+      color: var(--foreground);
+      border-color: var(--primary);
+    }
+    .badge-ok {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 40%, transparent);
+    }
+    .badge-warn {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+    .badge-err {
+      background: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+    }
+    .badge-info {
+      background: color-mix(in srgb, var(--chart-2) 16%, transparent);
+      color: var(--chart-2);
+      border: 1px solid color-mix(in srgb, var(--chart-2) 40%, transparent);
+    }
+    .badge-muted {
+      background: color-mix(in srgb, var(--muted-foreground) 14%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+    }
+    .svg-card-1 { fill: color-mix(in srgb, var(--chart-1) 14%, var(--card)); stroke: var(--chart-1); }
+    .svg-card-2 { fill: color-mix(in srgb, var(--chart-2) 14%, var(--card)); stroke: var(--chart-2); }
+    .svg-card-3 { fill: color-mix(in srgb, var(--chart-3) 14%, var(--card)); stroke: var(--chart-3); }
+    .svg-card-4 { fill: color-mix(in srgb, var(--chart-4) 14%, var(--card)); stroke: var(--chart-4); }
+    .svg-card-5 { fill: color-mix(in srgb, var(--chart-5) 14%, var(--card)); stroke: var(--chart-5); }
+    .svg-warn   { fill: color-mix(in srgb, var(--warning) 14%, var(--card)); stroke: var(--warning); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 sm:p-6">
+  <div class="max-w-7xl mx-auto space-y-5">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">
+            Multi-Workspace &amp; Agenten-System: Ablage, Rollenverteilung &amp; Werkzeugwechsel
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Verifizierter Ist-Stand auf <span class="font-mono text-[var(--foreground)]">VanstrikeCyborg</span> (inkl. Workspace-Repos, Global-Home, Runtime-Katalog &amp; Remote-Spiegel) als Grundlage für die spätere Konsolidierung auf einen Ablageplatz.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full badge-info font-medium">5 Multi-Root Repos</span>
+          <span class="px-2.5 py-1 rounded-full badge-ok font-medium">7 Agenten · 11 Charaktere</span>
+          <span class="px-2.5 py-1 rounded-full badge-warn font-medium">4 Agent-Ablageebenen · Drift erkannt</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-2 pt-2 border-t border-[var(--card-border)] text-xs" role="tablist">
+        <button id="tab-btn-storage" onclick="switchTab('storage')" class="px-3 py-1.5 rounded-lg border font-medium cursor-pointer tab-active">
+          1. Ablage-Topologie &amp; Multi-Workspace
+        </button>
+        <button id="tab-btn-roles" onclick="switchTab('roles')" class="px-3 py-1.5 rounded-lg border font-medium cursor-pointer tab-idle">
+          2. Rollenverteilung (7 Agenten × 11 Charaktere)
+        </button>
+        <button id="tab-btn-tools" onclick="switchTab('tools')" class="px-3 py-1.5 rounded-lg border font-medium cursor-pointer tab-idle">
+          3. Werkzeugwechsel-Simulator (4B / 9B / Cloud)
+        </button>
+        <button id="tab-btn-drift" onclick="switchTab('drift')" class="px-3 py-1.5 rounded-lg border font-medium cursor-pointer tab-idle">
+          4. Drift-Funde &amp; Transfer-Vorbereitung
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: ABLAGE & MULTI-WORKSPACE -->
+    <section id="tab-storage" class="space-y-5">
+      <!-- Topologie Diagramm -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold">Zusammenspiel der 4 Ablage-Ebenen (IDE → Repos → Runtime → Produktiv-Knoten)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Klicke unten auf eine Ebene für Details</span>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 980 330" class="w-full min-w-[760px] h-auto">
+            <defs>
+              <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1)" />
+              </marker>
+              <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warning)" />
+              </marker>
+              <marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
+              </marker>
+            </defs>
+
+            <!-- Ebene 1: IDE & Global Home -->
+            <rect x="10" y="12" width="250" height="148" rx="10" class="svg-card-1" stroke-width="1.6" />
+            <text x="22" y="34" font-size="13" font-weight="700" fill="var(--foreground)">Ebene A: IDE Global (AKTIV)</text>
+            <text x="22" y="54" font-size="12" fill="var(--foreground)">• C:\Users\strik\.copilot\agents\ (7)</text>
+            <text x="22" y="72" font-size="12" fill="var(--muted-foreground)">  Schlanke Dispatcher (2,3–4,1 KB)</text>
+            <text x="22" y="92" font-size="12" fill="var(--foreground)">• .copilot\instructions\ (3) + skills\ (41)</text>
+            <text x="22" y="110" font-size="12" fill="var(--foreground)">• .gemini\config\rules\ (2) + skills\ (40)</text>
+            <text x="22" y="128" font-size="12" fill="var(--foreground)">• .gemini\agents\acp-hub-copilot\</text>
+            <text x="22" y="146" font-size="12" fill="var(--warning)">• Sidecar cyborg-gitler (argon-404)</text>
+
+            <!-- Ebene 2: Repo-lokale Agenten -->
+            <rect x="10" y="172" width="250" height="146" rx="10" class="svg-warn" stroke-width="1.6" />
+            <text x="22" y="194" font-size="13" font-weight="700" fill="var(--foreground)">Ebene B: Repo .github (DEAKTIVIERT)</text>
+            <text x="22" y="214" font-size="12" fill="var(--foreground)">• git-labor\.github\agents\ (6, 6–20 KB)</text>
+            <text x="22" y="232" font-size="12" fill="var(--foreground)">• assetto-corsa-content\.github\agents\ (6)</text>
+            <text x="22" y="250" font-size="12" fill="var(--muted-foreground)">  + .github\agents.backup\ (5 Altdateien)</text>
+            <text x="22" y="268" font-size="12" fill="var(--foreground)">• local_Cyborg\Gemini\Bewerbung\.github\</text>
+            <text x="22" y="286" font-size="12" fill="var(--foreground)">• git-labor\.agents\ &amp; .gemini\skills\</text>
+            <text x="22" y="304" font-size="12" fill="var(--warning)">Per workspace chat.agentFilesLocations=false</text>
+
+            <!-- Ebene 3: Bridge & Shared Master -->
+            <rect x="305" y="12" width="320" height="306" rx="10" class="svg-card-2" stroke-width="1.8" />
+            <text x="318" y="34" font-size="13" font-weight="700" fill="var(--foreground)">Ebene C: Bridge &amp; Shared Master (Repo 1 &amp; 4)</text>
+            <rect x="318" y="46" width="294" height="58" rx="6" fill="var(--card)" stroke="var(--border)" />
+            <text x="328" y="65" font-size="12" font-weight="600" fill="var(--foreground)">git-labor\labs\ (Leitstand-Bridge)</text>
+            <text x="328" y="83" font-size="12" fill="var(--muted-foreground)">Send-SimAgentTask.ps1 · Agent-Terminals.ps1</text>
+            <text x="328" y="98" font-size="12" fill="var(--muted-foreground)">Switch-LlmBackend.ps1 · XOR-Mutex</text>
+
+            <rect x="318" y="114" width="294" height="192" rx="6" fill="var(--card)" stroke="var(--chart-2)" />
+            <text x="328" y="134" font-size="12" font-weight="600" fill="var(--foreground)">assetto-corsa-content\ac-sandbox\shared\</text>
+            <text x="328" y="154" font-size="12" fill="var(--foreground)">• agents\core\ (FrozenAgentCore, 9 Dateien)</text>
+            <text x="328" y="172" font-size="12" fill="var(--foreground)">• agents\{general-SIM,light,rig,dark}\</text>
+            <text x="328" y="190" font-size="12" fill="var(--foreground)">• memories\characters\ (11 JSON + HMAC v2)</text>
+            <text x="328" y="208" font-size="12" fill="var(--foreground)">• memories\characters\skills\ (6 Playbooks)</text>
+            <text x="328" y="226" font-size="12" fill="var(--foreground)">• memories\{host\*,sandbox}\priming + toolbox</text>
+            <text x="328" y="244" font-size="12" fill="var(--foreground)">• scripts\ (ollama_router, runtime, recorder)</text>
+            <text x="328" y="262" font-size="12" fill="var(--foreground)">• docs_knowledge\ (JSON-Wissensindex)</text>
+            <text x="328" y="282" font-size="12" fill="var(--warning)">• Deploy-AcStructure.ps1 -&gt; AC/CM Junctions</text>
+            <text x="328" y="298" font-size="12" fill="var(--muted-foreground)">• cm-github-sync &lt;-&gt; ac-cm-csp-sandbox (10 Pak.)</text>
+
+            <!-- Ebene 4: Zielknoten -->
+            <rect x="672" y="12" width="298" height="94" rx="10" class="svg-card-3" stroke-width="1.6" />
+            <text x="684" y="34" font-size="13" font-weight="700" fill="var(--foreground)">Ebene D1: StrikerPi (.86 · Repo 5)</text>
+            <text x="684" y="54" font-size="12" fill="var(--foreground)">• /opt/general-sim/ (leitstand.db v5, chars)</text>
+            <text x="684" y="72" font-size="12" fill="var(--foreground)">• /opt/telemetry-relay/ (:8080, :80/pitwall)</text>
+            <text x="684" y="90" font-size="12" fill="var(--foreground)">• /opt/rick-agent/ (@rick · MQTT :1883)</text>
+
+            <rect x="672" y="118" width="298" height="96" rx="10" class="svg-card-4" stroke-width="1.6" />
+            <text x="684" y="140" font-size="13" font-weight="700" fill="var(--foreground)">Ebene D2: SimRacer (.68) &amp; Sandbox</text>
+            <text x="684" y="160" font-size="12" fill="var(--foreground)">• C:\ac-sandbox\shared\ (NTFS RX Sperre)</text>
+            <text x="684" y="178" font-size="12" fill="var(--foreground)">• @light + @rig nativ (AC/CM/SteamVR)</text>
+            <text x="684" y="196" font-size="12" fill="var(--foreground)">• \\host.lan\Data\ -&gt; @dark (:2222, WARP)</text>
+
+            <rect x="672" y="226" width="298" height="92" rx="10" class="svg-card-5" stroke-width="1.6" />
+            <text x="684" y="248" font-size="13" font-weight="700" fill="var(--foreground)">Ebene D3: Archibald (.98 · @sarah)</text>
+            <text x="684" y="268" font-size="12" fill="var(--foreground)">• ~/ac-pitwall/memories/ (chmod 444)</text>
+            <text x="684" y="286" font-size="12" fill="var(--foreground)">• Parakeet+Whisper STT, UDP :9996, Kiosk</text>
+            <text x="684" y="304" font-size="12" fill="var(--warning)">• /mnt/ac-sandbox (teils unmounted -> Drift)</text>
+
+            <!-- Verbindungen -->
+            <path d="M 260 75 L 305 75" stroke="var(--chart-1)" stroke-width="2" fill="none" marker-end="url(#m1)" />
+            <path d="M 260 245 L 305 245" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#m3)" />
+            <path d="M 625 75 L 672 58" stroke="var(--chart-1)" stroke-width="2" fill="none" marker-end="url(#m1)" />
+            <path d="M 625 168 L 672 168" stroke="var(--chart-1)" stroke-width="2" fill="none" marker-end="url(#m1)" />
+            <path d="M 625 258 L 672 272" stroke="var(--warning)" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#m2)" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 5 Multi-Root Workspace Repos -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-sm font-semibold">Die 5 Multi-Root Workspace-Repositories (git-labor.code-workspace)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">1. 1_Git-Labor</span>
+              <span class="px-2 py-0.5 rounded badge-info">Leitstand-Master</span>
+            </div>
+            <div class="font-mono text-[var(--muted-foreground)] break-all">C:\Users\strik\git-labor</div>
+            <div class="text-[var(--muted-foreground)]">Remote: <span class="font-mono">mestuermer-svg/first</span></div>
+            <p>Doku (9 Rubriken), Labs (`Send-SimAgentTask.ps1`, `Switch-LlmBackend.ps1`), `.github/agents/` (6, deaktiviert), `.agents/skills/`, `.gemini/skills/`, `.mcp.json`, `AGENTS.md`.</p>
+          </div>
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">2. 2_Local-Cyborg</span>
+              <span class="px-2 py-0.5 rounded badge-muted">Laptop-Doku</span>
+            </div>
+            <div class="font-mono text-[var(--muted-foreground)] break-all">C:\local_Cyborg</div>
+            <div class="text-[var(--muted-foreground)]">Remote: <span class="font-mono">mestuermer-svg/local_Cyborg</span></div>
+            <p>Lokale Hardware-/Treiber-/VIVE-Referenzen (`Gemini/`, `Opencode/`, `Tool-Box/`). Enthält alten Einzelagenten `Gemini\Bewerbung\.github\agents\dokumenten-architekt.agent.md`.</p>
+          </div>
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">3. 3_AC-CM-CSP-Lab</span>
+              <span class="px-2 py-0.5 rounded badge-muted">10 AC-Pakete</span>
+            </div>
+            <div class="font-mono text-[var(--muted-foreground)] break-all">C:\Users\strik\ac-cm-csp-sandbox</div>
+            <div class="text-[var(--muted-foreground)]">Remote: <span class="font-mono">mestuermer-svg/ac-cm-csp-sandbox</span></div>
+            <p>Schlanke AC/CM/CSP-Core-Pakete (`01_` bis `10_`, ~181 MB). Keine eigenen Agenten; `.vscode/settings.json` + altes `doku-minimap.css`. Auch in `assetto-corsa-content.code-workspace`.</p>
+          </div>
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">4. 4_Assetto-Corsa-Content</span>
+              <span class="px-2 py-0.5 rounded badge-ok">Runtime-Kern</span>
+            </div>
+            <div class="font-mono text-[var(--muted-foreground)] break-all">C:\Users\strik\assetto-corsa-content</div>
+            <div class="text-[var(--muted-foreground)]">Remote: <span class="font-mono">mestuermer-svg/assetto-corsa-content</span></div>
+            <p>Trägt `ac-sandbox/shared/` (Core, 11 Charaktere, 6 Playbooks, 4 Toolboxes, `docs_knowledge`, Router/Runtime), Teilband `docs/`, `.github/agents/` (deaktiviert) + `.github/agents.backup/`.</p>
+          </div>
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">5. 5_StrikerPi-Hub</span>
+              <span class="px-2 py-0.5 rounded badge-info">Leitstand &amp; Edge</span>
+            </div>
+            <div class="font-mono text-[var(--muted-foreground)] break-all">C:\Users\strik\strikerpi-hub</div>
+            <div class="text-[var(--muted-foreground)]">Remote: <span class="font-mono">git@192.168.178.86:/srv/git/simrig.git</span></div>
+            <p>`general-sim/` (`leitstand_db.py` Schema v5), `telemetry-relay/` (`agent_registry.json`, `telemetry_relay.py`, Pitwall `web/`, Caddy `:80`/`:8080`), `rick-agent/`.</p>
+          </div>
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5 bg-[var(--content)]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">6. Global User Home (außerhalb Git!)</span>
+              <span class="px-2 py-0.5 rounded badge-warn">Aktiv in IDE</span>
+            </div>
+            <div class="font-mono text-[var(--muted-foreground)] break-all">C:\Users\strik\{.copilot, .gemini, AppData\...\Code\User}</div>
+            <p>Hier liegen die in VS Code aktiv geladenen Agenten (`~/.copilot/agents/`), globale Copilot-Instructions, Antigravity Rules/Plugins/Sidecars und `User\settings.json`.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vollständiges Ablage-Inventar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold">Exakte Ablageorte aller Agenten, Skills, Regeln &amp; MCP-Configs</h2>
+          <input id="storage-filter" type="search" oninput="renderStorageTable()" placeholder="Pfad oder Typ filtern..." class="px-2.5 py-1 text-xs rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] w-56" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">Kategorie</th>
+                <th class="py-2 pr-3">Pfad</th>
+                <th class="py-2 pr-3">Bestand (verifiziert)</th>
+                <th class="py-2 pr-3">IDE-/Laufzeit-Status</th>
+              </tr>
+            </thead>
+            <tbody id="storage-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ROLLENVERTEILUNG -->
+    <section id="tab-roles" class="space-y-5 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Die 11 HMAC-v2-signierten Charakterprofile &amp; Host-Kompatibilität</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Quelle: <span class="font-mono">characters/*.json</span> &amp; <span class="font-mono">character_manifest.sha256.json</span> (v2, 11 Charaktere + 12 Priming/Skill-Dateien). Alle Namen sind durch <span class="font-mono">FrozenAgentCore</span> geschützt.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button onclick="setRoleFilter('all')" class="role-filter px-2.5 py-1 rounded border cursor-pointer tab-active" data-filter="all">Alle (11)</button>
+            <button onclick="setRoleFilter('default')" class="role-filter px-2.5 py-1 rounded border cursor-pointer tab-idle" data-filter="default">Stammrollen (6)</button>
+            <button onclick="setRoleFilter('swap')" class="role-filter px-2.5 py-1 rounded border cursor-pointer tab-idle" data-filter="swap">Tauschberufe (5)</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">Character ID</th>
+                <th class="py-2 pr-3">Typ</th>
+                <th class="py-2 pr-3">Default-Agent</th>
+                <th class="py-2 pr-3">Erlaubte Hosts (<span class="font-mono">allowed_hosts</span>)</th>
+                <th class="py-2 pr-3">Toolbox Tool-IDs (Charakter-Scope)</th>
+                <th class="py-2 pr-3">Hinweis</th>
+              </tr>
+            </thead>
+            <tbody id="roles-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3 Schutzschranken -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+          <div class="font-bold text-sm">Schranke 1: Host-Whitelist &amp; Dojo</div>
+          <p class="text-[var(--muted-foreground)]"><span class="font-mono text-[var(--foreground)]">supports_host(host_node)</span> blockiert unpassende Knoten hart mit <span class="font-mono">host_incompatible_blocked</span>. Ausnahme: <span class="font-mono">@dark</span> darf über <span class="font-mono">allow_sandbox_dojo</span> im Airgap (<span class="font-mono">sandbox_simulated_dry_run</span>) alle 11 Rollen trainieren.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+          <div class="font-bold text-sm">Schranke 2: HMAC-v2 &amp; Werkstatt-Lock</div>
+          <p class="text-[var(--muted-foreground)]">Jede Rolle braucht <span class="font-mono">approval_status == "approved"</span> und gültige HMAC-SHA256-Signatur. Steht eine Rolle in <span class="font-mono">workshop_role_locks.json</span> auf „In Bearbeitung“, wird sie für Live-Agenten gesperrt (<span class="font-mono">role_in_editing_locked</span>).</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+          <div class="font-bold text-sm">Schranke 3: Auto-Revert &amp; Wipe</div>
+          <p class="text-[var(--muted-foreground)]"><span class="font-mono">run_task_scoped</span> erzwingt per <span class="font-mono">try ... finally</span> den sofortigen Rücksprung auf <span class="font-mono">DEFAULT_CHARACTER_BY_AGENT</span>, Standby-Rückbau und <span class="font-mono">wipe_ephemeral_state()</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WERKZEUGWECHSEL-SIMULATOR -->
+    <section id="tab-tools" class="space-y-5 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Interaktiver Werkzeugwechsel-Simulator (<span class="font-mono">FrozenAgentCore</span> &amp; <span class="font-mono">ollama_router.py</span>)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Simuliert exakt anhand der realen <span class="font-mono">toolbox.json</span>-Dateien und <span class="font-mono">agent_core_framework.py</span>: Host-Check, Standby-Aktivierung, LIFO-Verdrängung und GPU-/Gemini-Routing.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)] font-medium">1. Ausführender Agent</span>
+            <select id="sim-agent" onchange="runToolSim()" class="w-full px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="light">@light (SimRacer .68 — 10 active / 2 standby)</option>
+              <option value="rig">@rig (SimRacer .68 — 10 active / 2 standby)</option>
+              <option value="dark">@dark (Sandbox :2222 — 12 active / 5 standby / 6 disabled)</option>
+              <option value="sarah">@sarah (Archibald .98 — 5 active / 0 standby)</option>
+              <option value="general-sim">@general-sim (StrikerPi .86 — 4 Core-Tools)</option>
+              <option value="rick">@rick (StrikerPi .86 — 3 Core-Tools)</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)] font-medium">2. Ziel-Charakter (Rollenwechsel)</span>
+            <select id="sim-char" onchange="runToolSim()" class="w-full px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"></select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)] font-medium">3. KI-Backend / Modell-Tier</span>
+            <select id="sim-tier" onchange="runToolSim()" class="w-full px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="4b">qwen3.5:4b (Cyborg 5060 · max 12 Tools · compact_4b)</option>
+              <option value="9b" selected>qwen3.5:9b (SimRacer 5070 Ti · max 20 Tools · medium_9b)</option>
+              <option value="flash">gemini-3.8-flash (Cloud Live · max 64 Tools · full_cloud)</option>
+              <option value="carbon">gemini-4-carbon (Cloud Diagnose/Audit · max 64 Tools)</option>
+            </select>
+          </label>
+          <div class="space-y-1">
+            <span class="text-[var(--muted-foreground)] font-medium block">4. Laufzeit-Schalter</span>
+            <label class="flex items-center gap-2 pt-1.5 cursor-pointer">
+              <input id="sim-vr-lock" type="checkbox" onchange="runToolSim()" class="accent-[var(--primary)]" />
+              <span>SteamVR / LIVE_RACE aktiv (5070 Ti 0 %)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Ergebnis-Boxen -->
+        <div id="sim-output" class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs pt-2 border-t border-[var(--card-border)]"></div>
+      </div>
+
+      <!-- 3 Ebenen Referenz -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="font-bold text-sm">Ebene 1: Magazin-Swap (<span class="font-mono">toolbox.json</span>)</div>
+          <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><span class="text-[var(--foreground)] font-medium">Pflicht-Kern:</span> <span class="font-mono">lookup_system_docs</span> + <span class="font-mono">report_capability_gap</span> + Host-Comms-Tools.</li>
+            <li><span class="text-[var(--foreground)] font-medium">Standby → Active:</span> <span class="font-mono">_activate_character_standby_tools()</span> via General Sim.</li>
+            <li><span class="text-[var(--foreground)] font-medium">LIFO-Eviction:</span> Bei vollem 12er-Magazin (<span class="font-mono">@dark</span>) werden hinterste Stammtools temporär pausiert.</li>
+          </ul>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="font-bold text-sm">Ebene 2: KI- &amp; GPU-Schaltweiche</div>
+          <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><span class="text-[var(--foreground)] font-medium">Policy:</span> <span class="font-mono">ollama</span> | <span class="font-mono">auto</span> | <span class="font-mono">gemini</span> via <span class="font-mono">Switch-LlmBackend.ps1</span> / Pitwall.</li>
+            <li><span class="text-[var(--foreground)] font-medium">50/50 Balancer:</span> <span class="font-mono">SimRacer 9B</span> ↔ <span class="font-mono">Cyborg 4B</span>; bei VR-Lock strikt 0 % auf 5070 Ti.</li>
+            <li><span class="text-[var(--foreground)] font-medium">Gemini Switch:</span> <span class="font-mono">3.8-flash</span> (Live) → <span class="font-mono">4-carbon</span> (Diagnose).</li>
+          </ul>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="font-bold text-sm">Ebene 3: Transport- &amp; Voice-Weiche</div>
+          <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+            <li><span class="text-[var(--foreground)] font-medium">Transport:</span> <span class="font-mono">HttpLeitstand (:8080)</span> ↔ <span class="font-mono">DirectLegacy (SMB/SSH)</span> mit XOR-Mutex.</li>
+            <li><span class="text-[var(--foreground)] font-medium">@sarah Voice:</span> Pitwall (VAD) ↔ VIVE Headset (:8092) ↔ Text/F9.</li>
+            <li><span class="text-[var(--foreground)] font-medium">IDE-Dispatcher:</span> <span class="font-mono">@light</span> absichtlich auf 2 Terminal-Tools begrenzt.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DRIFT-FUNDE & TRANSFER-PLANUNG -->
+    <section id="tab-drift" class="space-y-5 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-sm font-semibold">Nachgewiesene Ablage-Streuung &amp; Drift (wichtig für den späteren Umzug auf einen Ablageplatz)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between"><span class="font-bold">1. Drei getrennte .agent.md-Orte (0 Hash-Match)</span><span class="px-2 py-0.5 rounded badge-warn">Konsolidieren</span></div>
+            <p class="text-[var(--muted-foreground)]"><span class="font-mono">~/.copilot/agents/</span> (7 Dateien, 2,3–4,1 KB, aktiv) vs. <span class="font-mono">git-labor/.github/agents/</span> (6 Dateien, 6–20 KB, aus) vs. <span class="font-mono">assetto-corsa-content/.github/agents/</span> (6 Dateien, 15–19 KB, aus + <span class="font-mono">agents.backup/</span>). Zusätzlich <span class="font-mono">User\settings.json</span> hat <span class="font-mono">.github/agents: true</span>, was ohne Workspace-Override greift.</p>
+          </div>
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between"><span class="font-bold">2. Vier Skill-Ablagen &amp; 3 Versionen von live-transfer</span><span class="px-2 py-0.5 rounded badge-warn">Drift</span></div>
+            <p class="text-[var(--muted-foreground)]"><span class="font-mono">live-transfer-status-monitor/SKILL.md</span> existiert in 3 Größen: <span class="font-mono">git-labor/.agents</span> (12.812 B), <span class="font-mono">git-labor/.gemini</span> (2.815 B), <span class="font-mono">.copilot/skills</span> (2.767 B). Ordner <span class="font-mono">sarah-interchange-preload</span> &amp; <span class="font-mono">assetto-corsa-content/{.agents,.gemini}/skills</span> sind leer.</p>
+          </div>
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between"><span class="font-bold">3. Veraltete ollama_gpu_profiles.json &amp; doku-minimap.css</span><span class="px-2 py-0.5 rounded badge-warn">Veraltet</span></div>
+            <p class="text-[var(--muted-foreground)]"><span class="font-mono">assetto-corsa-content/.../scripts/</span> &amp; <span class="font-mono">strikerpi-hub/telemetry-relay/</span> sind synchron (<span class="font-mono">5.044 B</span>, <span class="font-mono">05.12.</span>), aber <span class="font-mono">git-labor/labs/ollama_gpu_profiles.json</span> ist älter (<span class="font-mono">3.416 B</span>, <span class="font-mono">04.12.</span>). <span class="font-mono">doku-minimap.css</span> liegt in 3 Ständen vor (17,7 KB / 19,4 KB / 7,8 KB).</p>
+          </div>
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between"><span class="font-bold">4. Sechs MCP-Configs &amp; Gemini-4-Argon Altlasten</span><span class="px-2 py-0.5 rounded badge-err">Bereinigen</span></div>
+            <p class="text-[var(--muted-foreground)]">6 MCP-Dateien (<span class="font-mono">git-labor/.mcp.json</span>, <span class="font-mono">git-labor/.vscode/mcp.json</span>, <span class="font-mono">assetto-corsa-content/.vscode/mcp.json</span> — entgegen Doku nicht leer, enthält <span class="font-mono">geminiDocs</span> —, <span class="font-mono">User/mcp.json</span>, <span class="font-mono">.copilot/mcp-config.json</span>, <span class="font-mono">.gemini/config/mcp_config.json</span> mit PAT). Sidecar <span class="font-mono">cyborg-gitler/sidecar.json</span> &amp; <span class="font-mono">settings.json</span> führen noch <span class="font-mono">gemini-4-argon</span>.</p>
+          </div>
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between"><span class="font-bold">5. Runtime Toolbox-Lücken &amp; Altlasten</span><span class="px-2 py-0.5 rounded badge-info">Runtime</span></div>
+            <p class="text-[var(--muted-foreground)]"><span class="font-mono">@general</span> &amp; <span class="font-mono">@rick</span> sind in <span class="font-mono">toolbox_manager.py</span> definiert, haben aber keine <span class="font-mono">toolbox.json</span> unter <span class="font-mono">memories/host/</span>. <span class="font-mono">setup_and_preset_qa</span> &amp; <span class="font-mono">sandbox/toolbox.json</span> tragen noch 6 <span class="font-mono">disabled</span> Sandbox-AC-Altlasten.</p>
+          </div>
+          <div class="border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+            <div class="flex items-center justify-between"><span class="font-bold">6. Doku-Realitäts-Abweichungen</span><span class="px-2 py-0.5 rounded badge-info">Stand 10.12.</span></div>
+            <p class="text-[var(--muted-foreground)]">Auf Disk hat <span class="font-mono">light</span> &amp; <span class="font-mono">rig</span> inzwischen je <span class="font-mono">10 active / 2 standby</span> (nicht mehr 9/8), <span class="font-mono">sarah</span> <span class="font-mono">5 active</span>, <span class="font-mono">dark</span> <span class="font-mono">12 active / 5 standby / 6 disabled</span>, und Manifest v2 signiert <span class="font-mono">11</span> Charaktere + <span class="font-mono">12</span> Markdown-Dateien.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_ROWS = [
+      { cat: "Aktive IDE-Agenten", path: "C:\\Users\\strik\\.copilot\\agents\\*.agent.md", count: "7 aktiv + 1 .bak (2,3–13 KB)", status: "ok", label: "Aktiv (Workspace true)" },
+      { cat: "Repo-Agenten (Labor)", path: "C:\\Users\\strik\\git-labor\\.github\\agents\\*.agent.md", count: "6 Dateien (6–20 KB, inkl. general-sim)", status: "warn", label: "Deaktiviert (false) · Drift" },
+      { cat: "Repo-Agenten (AC)", path: "C:\\Users\\strik\\assetto-corsa-content\\.github\\agents\\*.agent.md", count: "6 Dateien (15–19 KB, inkl. general) + 5 .backup", status: "warn", label: "Deaktiviert (false) · Drift" },
+      { cat: "Alt-Agent (Cyborg)", path: "C:\\local_Cyborg\\Gemini\\Bewerbung\\.github\\agents\\", count: "1 Datei (dokumenten-architekt.agent.md)", status: "muted", label: "Einzelprojekt" },
+      { cat: "Antigravity ACP & Sidecar", path: "C:\\Users\\strik\\.gemini\\{agents, config\\sidecars}\\", count: "acp-hub-copilot/agent.md + cyborg-gitler/sidecar.json", status: "err", label: "Sidecar nutzt argon-404" },
+      { cat: "Rules & Instructions", path: "~/.gemini/config/rules/ (2) & ~/.copilot/instructions/ (3) & git-labor/.github/instructions/ (1)", count: "6 Regeldateien + Root AGENTS.md", status: "ok", label: "Aktiv (Untersch. Hashes)" },
+      { cat: "Skills (Global & Repos)", path: "~/.gemini/skills (40), ~/.copilot/skills (41), git-labor/{.agents,.gemini}/skills, assetto-corsa-content/{.agents,.gemini}/skills", count: "DAK/Plugin-Skills + 3× live-transfer Drift + 3 leere Ordner", status: "warn", label: "Verstreut (4 Orte)" },
+      { cat: "Runtime Core & Worker", path: "assetto-corsa-content\\ac-sandbox\\shared\\agents\\{core,general-SIM,light,rig,dark}\\", count: "FrozenAgentCore (9 Dateien), Worker-PS1, Dojo, Workshop", status: "ok", label: "Master (gespiegelt nach .68)" },
+      { cat: "Charaktere & Playbooks", path: "assetto-corsa-content\\ac-sandbox\\shared\\memories\\characters\\", count: "11 Character-JSONs + 6 skills/*.md + HMAC-v2 Manifest", status: "ok", label: "Signiert (v2 · 11+12)" },
+      { cat: "Toolboxes & Priming", path: "assetto-corsa-content\\ac-sandbox\\shared\\memories\\{host/*,sandbox}\\", count: "6× priming_profile.{md,json} + 4× toolbox.json (light,rig,sarah,dark)", status: "info", label: "general & rick ohne JSON" },
+      { cat: "MCP-Konfigurationen", path: "git-labor/.mcp.json, git-labor/.vscode/mcp.json, assetto-corsa-content/.vscode/mcp.json, User/mcp.json, .copilot/mcp-config.json, .gemini/config/mcp_config.json", count: "6 verschiedene Dateien", status: "warn", label: "Verstreut" },
+      { cat: "StrikerPi Hub & DB", path: "strikerpi-hub\\{general-sim,telemetry-relay,rick-agent}\\", count: "leitstand_db.py v5, agent_registry.json, Pitwall web/, Caddy", status: "ok", label: "Git-Quelle für .86" }
+    ];
+
+    const CHARACTERS = [
+      { id: "leitstand_commander", type: "default", def: "general-sim", hosts: ["strikerpi", "cyborg", "simracer"], tools: ["query_leitstand_protocol", "review_missing_tools_digest", "lookup_system_docs", "report_capability_gap"], note: "Leitstand-Master" },
+      { id: "qa_orchestrator", type: "default", def: "light", hosts: ["simracer", "cyborg"], tools: ["verify_worker_result", "delegate_to_rig", "delegate_to_dark", "manage_sim_session", "manage_docker_sandbox", "manage_sw_tasks", "export_leitstand_protocol", "lookup_system_docs", "report_capability_gap"], note: "Host-Orchestrator & 2-Stufen-QA" },
+      { id: "vr_rig_specialist", type: "default", def: "rig", hosts: ["simracer"], tools: ["inspect_display_and_nvidia", "apply_display_sharpness_profile", "analyze_vr_telemetry", "apply_vr_stufe3_fixes", "manage_rig_hub", "inspect_wheel_ffb_safety", "propose_or_apply_wheel_ffb_setting", "lookup_system_docs", "report_capability_gap"], note: "Strikt nur SimRacer-Host" },
+      { id: "sandbox_validator", type: "default", def: "dark", hosts: ["sandbox", "ac-sandbox"], tools: ["workshop_set_role_editing", "workshop_test_and_submit_role", "workshop_apply_released_role", "manage_academy_software", "practice_character_skill", "draft_character_profile", "get_sandbox_status", "list_sandbox_and_host_content", "read_sandbox_logs", "lookup_system_docs", "query_gemini_docs", "report_capability_gap"], note: "Nur Sandbox (+ Dojo Airgap)" },
+      { id: "pitwall_race_engineer", type: "default", def: "sarah", hosts: ["archibald", "cyborg"], tools: ["live_race_coach_and_tts", "optimize_pitfile_setup", "delegate_sw_to_light", "lookup_system_docs", "report_capability_gap"], note: "Pitwall Voice & Telemetrie" },
+      { id: "edge_infra_guardian", type: "default", def: "rick", hosts: ["strikerpi"], tools: ["edge_relay_and_mqtt_status", "lookup_system_docs", "report_capability_gap"], note: "Nur StrikerPi (24/7 Edge)" },
+      { id: "cm_csp_operator", type: "swap", def: "", hosts: ["simracer", "sandbox", "ac-sandbox", "cyborg"], tools: ["manage_cm_csp_config", "manage_sim_session", "analyze_track_kn5_mips", "optimize_track_vr_mips", "verify_worker_result", "manage_docker_sandbox", "export_leitstand_protocol", "lookup_system_docs", "report_capability_gap"], note: "CM & CSP Konfiguration" },
+      { id: "cm_track_architect", type: "swap", def: "", hosts: ["simracer", "sandbox", "ac-sandbox", "cyborg"], tools: ["analyze_track_kn5_mips", "optimize_track_vr_mips", "lookup_system_docs", "report_capability_gap"], note: "Aktiviert Standby KN5/Mip-Tools" },
+      { id: "vivehub_vr_expert", type: "swap", def: "", hosts: ["simracer", "sandbox", "ac-sandbox", "cyborg"], tools: ["manage_vivehub_vr", "analyze_vr_telemetry", "apply_vr_stufe3_fixes", "manage_rig_hub", "inspect_display_and_nvidia", "lookup_system_docs", "report_capability_gap"], note: "VIVE Hub & OpenXR" },
+      { id: "telemetry_diagnostics_specialist", type: "swap", def: "", hosts: ["simracer", "cyborg"], tools: ["analyze_vr_telemetry", "manage_rig_hub", "inspect_display_and_nvidia", "lookup_system_docs", "report_capability_gap"], note: "Reiner Priming-Fokus für @rig/@light" },
+      { id: "setup_and_preset_qa", type: "swap", def: "", hosts: ["sandbox", "ac-sandbox", "simracer"], tools: ["get_sandbox_status", "validate_setups", "apply_sandbox_preset", "lookup_system_docs", "report_capability_gap"], note: "Altlast: enthält disabled Sandbox-Tools" }
+    ];
+
+    const AGENT_TOOLBOXES = {
+      "light": {
+        host: "simracer", defaultChar: "qa_orchestrator",
+        active: ["verify_worker_result", "delegate_to_rig", "delegate_to_dark", "manage_sim_session", "manage_cm_csp_config", "manage_docker_sandbox", "export_leitstand_protocol", "lookup_system_docs", "report_capability_gap", "manage_sw_tasks"],
+        standby: ["analyze_track_kn5_mips", "optimize_track_vr_mips"]
+      },
+      "rig": {
+        host: "simracer", defaultChar: "vr_rig_specialist",
+        active: ["inspect_display_and_nvidia", "apply_display_sharpness_profile", "analyze_vr_telemetry", "apply_vr_stufe3_fixes", "manage_rig_hub", "inspect_wheel_ffb_safety", "propose_or_apply_wheel_ffb_setting", "lookup_system_docs", "report_capability_gap", "manage_vivehub_vr"],
+        standby: ["analyze_track_kn5_mips", "optimize_track_vr_mips"]
+      },
+      "dark": {
+        host: "sandbox", defaultChar: "sandbox_validator",
+        active: ["get_sandbox_status", "list_sandbox_and_host_content", "read_sandbox_logs", "lookup_system_docs", "report_capability_gap", "manage_academy_software", "practice_character_skill", "draft_character_profile", "query_gemini_docs", "workshop_set_role_editing", "workshop_test_and_submit_role", "workshop_apply_released_role"],
+        standby: ["analyze_track_kn5_mips", "optimize_track_vr_mips", "workshop_test_tool_change", "workshop_export_portable_draft", "workshop_inspect_role_diff"]
+      },
+      "sarah": {
+        host: "archibald", defaultChar: "pitwall_race_engineer",
+        active: ["live_race_coach_and_tts", "optimize_pitfile_setup", "delegate_sw_to_light", "lookup_system_docs", "report_capability_gap"],
+        standby: []
+      },
+      "general-sim": {
+        host: "strikerpi", defaultChar: "leitstand_commander",
+        active: ["query_leitstand_protocol", "review_missing_tools_digest", "lookup_system_docs", "report_capability_gap"],
+        standby: []
+      },
+      "rick": {
+        host: "strikerpi", defaultChar: "edge_infra_guardian",
+        active: ["edge_relay_and_mqtt_status", "lookup_system_docs", "report_capability_gap"],
+        standby: []
+      }
+    };
+
+    let currentRoleFilter = "all";
+
+    function switchTab(tab) {
+      ["storage", "roles", "tools", "drift"].forEach((k) => {
+        document.getElementById("tab-" + k).classList.toggle("hidden", k !== tab);
+        const btn = document.getElementById("tab-btn-" + k);
+        btn.classList.toggle("tab-active", k === tab);
+        btn.classList.toggle("tab-idle", k !== tab);
+      });
+    }
+
+    function renderStorageTable() {
+      const q = (document.getElementById("storage-filter").value || "").trim().toLowerCase();
+      const tbody = document.getElementById("storage-tbody");
+      tbody.innerHTML = "";
+      STORAGE_ROWS.filter((r) => !q || (r.cat + r.path + r.count + r.label).toLowerCase().includes(q)).forEach((r) => {
+        const badgeCls = r.status === "ok" ? "badge-ok" : r.status === "warn" ? "badge-warn" : r.status === "err" ? "badge-err" : r.status === "info" ? "badge-info" : "badge-muted";
+        tbody.innerHTML += `
+          <tr>
+            <td class="py-2 pr-3 font-medium whitespace-nowrap">${r.cat}</td>
+            <td class="py-2 pr-3 font-mono text-[var(--muted-foreground)] break-all">${r.path}</td>
+            <td class="py-2 pr-3">${r.count}</td>
+            <td class="py-2 pr-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full ${badgeCls}">${r.label}</span></td>
+          </tr>`;
+      });
+    }
+
+    function setRoleFilter(f) {
+      currentRoleFilter = f;
+      document.querySelectorAll(".role-filter").forEach((el) => {
+        const active = el.dataset.filter === f;
+        el.classList.toggle("tab-active", active);
+        el.classList.toggle("tab-idle", !active);
+      });
+      renderRolesTable();
+    }
+
+    function renderRolesTable() {
+      const tbody = document.getElementById("roles-tbody");
+      tbody.innerHTML = "";
+      CHARACTERS.filter((c) => currentRoleFilter === "all" || c.type === currentRoleFilter).forEach((c) => {
+        const typeBadge = c.type === "default" ? `<span class="px-2 py-0.5 rounded-full badge-info">Stamm</span>` : `<span class="px-2 py-0.5 rounded-full badge-ok">Tausch</span>`;
+        tbody.innerHTML += `
+          <tr>
+            <td class="py-2 pr-3 font-mono font-semibold whitespace-nowrap">${c.id}</td>
+            <td class="py-2 pr-3">${typeBadge}</td>
+            <td class="py-2 pr-3 font-mono">${c.def ? "@" + c.def : "—"}</td>
+            <td class="py-2 pr-3 font-mono">${c.hosts.join(", ")}</td>
+            <td class="py-2 pr-3 font-mono text-[var(--muted-foreground)]">${c.tools.join(", ")}</td>
+            <td class="py-2 pr-3">${c.note}</td>
+          </tr>`;
+      });
+    }
+
+    function initSimSelect() {
+      const sel = document.getElementById("sim-char");
+      sel.innerHTML = CHARACTERS.map((c) => `<option value="${c.id}">${c.id} (${c.type === "default" ? "Stamm @" + c.def : "Tausch"})</option>`).join("");
+      sel.value = "cm_track_architect";
+    }
+
+    function runToolSim() {
+      const agentId = document.getElementById("sim-agent").value;
+      const charId = document.getElementById("sim-char").value;
+      const tier = document.getElementById("sim-tier").value;
+      const vrLock = document.getElementById("sim-vr-lock").checked;
+
+      const ag = AGENT_TOOLBOXES[agentId];
+      const ch = CHARACTERS.find((c) => c.id === charId);
+      const defCh = CHARACTERS.find((c) => c.id === ag.defaultChar);
+
+      // Schranke 1: Host-Check & Dojo
+      const nativeCompatible = ch.hosts.includes(ag.host);
+      const dojoAirgap = agentId === "dark" && !nativeCompatible;
+      const allowed = nativeCompatible || dojoAirgap;
+
+      // Budget & Routing
+      let maxTools = tier === "4b" ? 12 : tier === "9b" ? 20 : 64;
+      let includeStandby = tier === "flash" || tier === "carbon";
+      let routeDesc = "";
+      let routeBadge = "badge-ok";
+      let primingBudget = "";
+
+      if (tier === "4b") {
+        routeDesc = "VanstrikeCyborg RTX 5060 (qwen3.5:4b, think=False)";
+        primingBudget = "compact_4b (700 Core + 1.800 Skill)";
+      } else if (tier === "9b") {
+        if (vrLock) {
+          maxTools = 12;
+          routeDesc = "LIVE_RACE Sperre! SimRacer 5070 Ti = 0 % -> Failover auf Cyborg 5060 (qwen3.5:4b, Limit fällt auf 12!)";
+          routeBadge = "badge-warn";
+          primingBudget = "compact_4b (Failover von 9B -> 4B)";
+        } else {
+          routeDesc = "SimRacer RTX 5070 Ti (qwen3.5:9b, keep_alive=-1)";
+          primingBudget = "medium_9b (1.000 Core + 3.000 Skill)";
+        }
+      } else if (tier === "flash") {
+        routeDesc = "Google Cloud Hybrid: gemini-3.8-flash (Live-Standard)";
+        primingBudget = "full_cloud (1.400 Core + 6.600 Skill)";
+      } else {
+        routeDesc = "Google Cloud Diagnose-Switch: gemini-4-carbon (task_kind=diagnosis)";
+        primingBudget = "full_cloud (1.400 Core + 6.600 Skill)";
+      }
+
+      // Werkzeug-Berechnung nach select_tools_for_character + _activate_character_standby_tools
+      const allByName = {};
+      ag.active.forEach((t) => { allByName[t] = "active"; });
+      ag.standby.forEach((t) => { allByName[t] = "standby"; });
+
+      const orderedIds = [...ch.tools];
+      if (!orderedIds.includes("lookup_system_docs") && allByName["lookup_system_docs"]) orderedIds.push("lookup_system_docs");
+      if (!orderedIds.includes("report_capability_gap") && allByName["report_capability_gap"]) orderedIds.push("report_capability_gap");
+      if (ch.id !== defCh.id) {
+        defCh.tools.forEach((t) => { if (!orderedIds.includes(t)) orderedIds.push(t); });
+      }
+      ag.active.forEach((t) => { if (!orderedIds.includes(t)) orderedIds.push(t); });
+
+      const activatedStandby = [];
+      const loaded = [];
+      const missingInToolbox = [];
+      const evicted = [];
+
+      orderedIds.forEach((tid) => {
+        const st = allByName[tid];
+        if (!st) {
+          if (ch.tools.includes(tid)) missingInToolbox.push(tid);
+          return;
+        }
+        if (st === "standby") {
+          if (!includeStandby && ch.tools.includes(tid)) activatedStandby.push(tid);
+          else if (!includeStandby) return;
+        }
+        if (loaded.length < maxTools) {
+          loaded.push({ id: tid, via: st === "standby" ? (includeStandby ? "cloud-standby" : "activated-standby") : "active" });
+        } else {
+          evicted.push(tid);
+        }
+      });
+
+      const out = document.getElementById("sim-output");
+      const gateHtml = allowed
+        ? (dojoAirgap
+            ? `<span class="px-2 py-0.5 rounded-full badge-warn">Dojo-Airgap aktiv (sandbox_simulated_dry_run)</span>`
+            : `<span class="px-2 py-0.5 rounded-full badge-ok">Freigegeben (${ag.host} ∈ allowed_hosts)</span>`)
+        : `<span class="px-2 py-0.5 rounded-full badge-err">BLOCKIERT: host_incompatible_blocked (${ag.host} ∉ [${ch.hosts.join(", ")}])</span>`;
+
+      out.innerHTML = `
+        <div class="border border-[var(--border)] rounded-lg p-3 space-y-2">
+          <div class="font-bold">Gate &amp; GPU-/Cloud-Routing</div>
+          <div>${gateHtml}</div>
+          <div class="pt-1"><span class="px-2 py-0.5 rounded-full ${routeBadge}">${routeDesc}</span></div>
+          <div class="text-[var(--muted-foreground)]">Priming: <span class="text-[var(--foreground)] font-mono">${primingBudget}</span></div>
+          <div class="text-[var(--muted-foreground)]">Auto-Revert in <span class="font-mono">finally</span>: zurück auf <span class="text-[var(--foreground)] font-mono">${defCh.id}</span> + <span class="font-mono">wipe_ephemeral_state()</span></div>
+        </div>
+        <div class="border border-[var(--border)] rounded-lg p-3 space-y-2">
+          <div class="font-bold">Geladene Tools (${allowed ? loaded.length : 0} / ${maxTools} Limit)</div>
+          ${allowed ? `<div class="flex flex-wrap gap-1">${loaded.map((t) => `<span class="px-1.5 py-0.5 rounded font-mono ${t.via === "active" ? "badge-info" : "badge-ok"}">${t.id}${t.via !== "active" ? " ★" : ""}</span>`).join("")}</div>` : `<p class="text-[var(--error)]">Kein Rollenwechsel durchgeführt — Agent bleibt auf ${defCh.id}.</p>`}
+          ${allowed && activatedStandby.length ? `<div class="text-[var(--success)]">★ Standby → Active via General Sim: <span class="font-mono">${activatedStandby.join(", ")}</span></div>` : ""}
+        </div>
+        <div class="border border-[var(--border)] rounded-lg p-3 space-y-2">
+          <div class="font-bold">Verdrängung (LIFO) &amp; Fähigkeitslücken</div>
+          ${allowed ? `
+            <div><span class="text-[var(--muted-foreground)]">Über Budget (${maxTools}) verdrängt / pausiert:</span> ${evicted.length ? `<span class="font-mono text-[var(--warning)]">${evicted.join(", ")}</span>` : `<span class="text-[var(--success)]">0 Werkzeuge verdrängt</span>`}</div>
+            <div><span class="text-[var(--muted-foreground)]">Fehlt in lokaler toolbox.json (→ <span class="font-mono">report_capability_gap</span>):</span> ${missingInToolbox.length ? `<span class="font-mono text-[var(--warning)]">${missingInToolbox.join(", ")}</span>` : `<span class="text-[var(--success)]">Alle Rollen-Tools vorhanden</span>`}</div>
+          ` : `<p class="text-[var(--muted-foreground)]">Host-Schranke verhindert Werkzeug-Magazin-Tausch.</p>`}
+        </div>`;
+    }
+
+    renderStorageTable();
+    renderRolesTable();
+    initSimSelect();
+    runToolSim();
+  </script>
+</body>
+</html>

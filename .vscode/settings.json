@@ -27,8 +27,8 @@
                 "agent-host-copilotcli:Google Agent/claude-sonnet-5-5",
                 "agent-host-copilotcli:Google Agent/gemini-3.8-flash",
                 "agent-host-copilotcli:google-acp/gemini-3.8-flash",
-                "agent-host-copilotcli:Google Agent/gemini-4-argon",
-                "agent-host-copilotcli:google-acp/gemini-4-argon",
+                "agent-host-copilotcli:Google Agent/gemini-4-carbon",
+                "agent-host-copilotcli:google-acp/gemini-4-carbon",
                 "agent-host-copilotcli:Google Agent/gpt-oss-120b-medium"
             ]
         },

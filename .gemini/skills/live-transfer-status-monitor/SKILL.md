@@ -41,3 +41,18 @@ Bei jeder Übertragung ist im Chat folgender Statusblock auszugeben:
   ```powershell
   powershell.exe -NoProfile -ExecutionPolicy Bypass -File "c:\Users\strik\assetto-corsa-content\ac-sandbox\shared\scripts\watch-transfer-status.ps1" -IntervalSeconds 5 -TotalSizeGB <GesamtgroesseInGB>
   ```
+
+### Funktionsweise (WMI/CIM Byte-Counter)
+Da `robocopy.exe` mit `/NP` (oder beim Kopieren einzelner riesiger Dateien wie `.img`/`.vhdx`) keine zeilenweisen Prozentwerte in Echtzeit ausgibt, liest der Monitor die exakt geschriebenen Bytes direkt über `Win32_Process` (`WriteTransferCount`) aus:
+
+```powershell
+$p = Get-CimInstance Win32_Process -Filter "Name='robocopy.exe'"
+$currBytes = ($p.WriteTransferCount | Measure-Object -Sum).Sum
+```
+
+### Unicode-Sicherheit in Windows PowerShell 5.1
+Um Darstellungsfehler (Mojibake) bei Umlauten und Block-Symbolen zu vermeiden, werden Sonderzeichen über `[char]`-Codes erzeugt:
+- `█` = `[char]0x2588`
+- `░` = `[char]0x2591`
+- `Ø` = `[char]0x00D8`
+- `Ü` / `ü` / `ä` / `ö` = `0x00DC` / `0x00FC` / `0x00E4` / `0x00F6`
